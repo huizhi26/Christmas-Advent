@@ -80,8 +80,10 @@ p{margin:0 0 14px}
 #composer:focus-within{border-color:rgba(232,180,90,.6)}
 #jt{display:block;width:100%;min-height:56px;font:16px/1.5 var(--sans);color:var(--ink);background:transparent;border:0;padding:12px 14px 4px;resize:none;overflow:hidden}
 #jt:focus{outline:none}
-#jbar{display:flex;align-items:center;gap:8px;padding:4px 6px 6px 14px}
+#jbar{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:4px 6px 6px 14px}
 #jstat{font-size:.78rem;color:var(--dim);margin-right:auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#jname{width:120px;min-height:32px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:16px var(--sans);font-size:16px}
+#jname:focus{outline:none;border-color:var(--gold)}#jname.off{opacity:.35}#jname[hidden]{display:none}
 #anonl{font-size:.8rem;color:var(--dim);min-height:32px;padding:0 10px;border-radius:999px;border:1px solid var(--line)}
 #anonl b{color:var(--gold);font-weight:600}
 #anonl:hover{border-color:var(--gold)}
@@ -222,6 +224,7 @@ footer button{color:var(--gold);text-decoration:underline;text-underline-offset:
         <textarea id="jt" rows="2" placeholder="Write your thoughts and prayers here"></textarea>
         <div id="jbar">
           <span id="jstat"></span>
+          <input id="jname" type="text" maxlength="40" placeholder="Your name" autocomplete="name" hidden>
           <button id="anonl" type="button" hidden aria-pressed="false">as <b id="anonn">you</b></button>
           <span id="jbtns"><button id="jsave" type="button">Save</button><button id="jshare" type="button" hidden>Share</button></span>
         </div>
@@ -1059,31 +1062,60 @@ $('#rdx').addEventListener('click', closeReader); $('#rdbk').addEventListener('c
 $('#rdprev').addEventListener('click', () => stepCh(-1)); $('#rdnext').addEventListener('click', () => stepCh(1));
 $('#rdtoday').addEventListener('click', () => { if (rd.home) { rd.hl = rd.home; rd.b = rd.home.b; rd.c = rd.home.c; drawChapter(true); } });
 document.addEventListener('keydown', e => { if ($('#rd').hidden) return; if (e.key === 'Escape') closeReader(); if (e.key === 'ArrowLeft') { e.stopImmediatePropagation(); stepCh(-1); } if (e.key === 'ArrowRight') { e.stopImmediatePropagation(); stepCh(1); } }, true);
-/* ---------- shared reflections wall ---------- */
+/* ---------- shared reflections wall ----------
+   On claude.ai it uses the artifact database. Anywhere else (GitHub Pages), paste your Firebase web config below. */
+const FIREBASE_CONFIG = { apiKey: "AIzaSyCGL9DdKSB7MYOimKaFF4W5KTeoki5KOk0", authDomain: "kic-advent.firebaseapp.com", projectId: "kic-advent", storageBucket: "kic-advent.firebasestorage.app", messagingSenderId: "1006552048646", appId: "1:1006552048646:web:c31ecf47689e756ed4cf87" }; /* e.g. { apiKey: "...", authDomain: "...", projectId: "...", appId: "..." } */
 let wasLocked = {}, lastShared = null;
-let DB = null, USR = null, ME = null, posting = false, wallDocs = [], wallReady = false, seenPosts = new Set(), firstWall = true, isOwn = false;
+let BK = null, USR = null, ME = null, posting = false, allPosts = [], wallReady = false, seenPosts = new Set(), firstWall = true, isOwn = false;
 const uidKey = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+const loadScript = src => new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = src; sc.onload = ok; sc.onerror = no; document.head.append(sc); });
+function showShareUI(canPost, needName) {
+  if (canPost) { $('#jshare').hidden = false; $('#anonl').hidden = false; $('#sharenote').hidden = false; $('#sharenote').textContent = 'Save keeps it in your private journal on this device. Share posts it for friends who have shared theirs today.'; $('#jname').hidden = !needName; }
+  else { $('#sharenote').hidden = false; $('#sharenote').textContent = 'You can read everyone’s reflections. To share your own, ask the page owner for Contributor access.'; }
+}
+async function claudeBackend() {
+  let DB, U; try { [DB, U] = await Promise.all([claude.use('db'), claude.use('user')]); } catch (e) { return null; }
+  if (!DB) return null; USR = U;
+  try { ME = U ? await U.id() : null; isOwn = U ? !!(await U.isOwner()) : false; } catch (e) {}
+  let canW = null; try { canW = U ? await U.can('data.write') : null; } catch (e) {}
+  showShareUI(!!ME && canW !== false, false);
+  const write = async (uid, fn) => { const ref = DB.doc('wall/' + uid), snap = await ref.get(); const items = snap.exists && Array.isArray(snap.data().items) ? snap.data().items.map(x => Object.assign({}, x)) : []; await ref.set({ items: fn(items) }); };
+  return {
+    listen(cb, err) { return DB.collection('wall').onSnapshot(snap => { const out = []; for (const d of snap.docs) { const it = d.data() && Array.isArray(d.data().items) ? d.data().items : []; for (const x of it) out.push(Object.assign({ uid: d.id }, x)); } cb(out, !snap.metadata.fromCache); }, err); },
+    post: item => write(ME, items => items.concat(item)),
+    remove: p => write(p.uid, items => items.filter(x => x.k !== p.k)),
+    async names(ids) { try { const ps = USR && ids.length ? await USR.profiles(ids) : {}; const o = {}; for (const i of ids) o[i] = { name: (ps[i] && ps[i].name) || '', avatar: ps[i] && ps[i].avatarUrl }; return o; } catch (e) { return {}; } }
+  };
+}
+async function firebaseBackend() {
+  const v = 'https://www.gstatic.com/firebasejs/10.12.2/';
+  await loadScript(v + 'firebase-app-compat.js'); await loadScript(v + 'firebase-auth-compat.js'); await loadScript(v + 'firebase-firestore-compat.js');
+  firebase.initializeApp(FIREBASE_CONFIG);
+  const cred = await firebase.auth().signInAnonymously(); ME = cred.user.uid;
+  const fs = firebase.firestore();
+  showShareUI(true, true);
+  $('#jname').value = store.get('advent26-name', '');
+  return {
+    listen(cb, err) { return fs.collection('posts').orderBy('t', 'desc').limit(1000).onSnapshot(snap => cb(snap.docs.map(d => Object.assign({}, d.data(), { k: d.id })), !snap.metadata.fromCache), err); },
+    post: item => fs.collection('posts').doc(item.k).set({ uid: ME, d: item.d, text: item.text, t: item.t, anon: !!item.anon, name: item.anon ? '' : (item.name || '').slice(0, 40) }),
+    remove: p => fs.collection('posts').doc(p.k).delete(),
+    async names(ids, posts) { const o = {}; for (const p of posts) o[p.uid] = { name: p.name || '' }; return o; }
+  };
+}
 async function initWall() {
-  if (!window.claude || !claude.use) return;
-  try { [DB, USR] = await Promise.all([claude.use('db'), claude.use('user')]); } catch (e) { return; }
-  if (!DB) return;
+  try {
+    if (window.claude && claude.use) BK = await claudeBackend();
+    else if (FIREBASE_CONFIG) BK = await firebaseBackend();
+  } catch (e) { BK = null; }
+  if (!BK) return;
   $('#wallsec').hidden = false; $('#wallstat').textContent = 'Loading reflections…';
-  try { ME = USR ? await USR.id() : null; isOwn = USR ? !!(await USR.isOwner()) : false; } catch (e) {}
-  let canW = null; try { canW = USR ? await USR.can('data.write') : null; } catch (e) {}
-  if (ME && canW !== false) { $('#jshare').hidden = false; $('#anonl').hidden = false; $('#sharenote').hidden = false; $('#sharenote').textContent = 'Save keeps it in your private journal on this device. Share posts it for friends who have shared theirs today.'; }
-  else if (ME) { $('#sharenote').hidden = false; $('#sharenote').textContent = 'You can read everyone’s reflections. To share your own, ask the page owner for Contributor access.'; }
   const tmr = setTimeout(() => { if (!wallReady) $('#wallstat').textContent = 'Reflections can’t be reached yet. They will appear when the connection returns.'; }, 10000);
-  DB.collection('wall').onSnapshot(snap => {
-    if (!snap.metadata.fromCache) { wallReady = true; clearTimeout(tmr); }
-    wallDocs = snap.docs.map(d => ({ uid: d.id, items: (d.data() && Array.isArray(d.data().items)) ? d.data().items : [] }));
-    renderWall();
-  }, err => { clearTimeout(tmr); $('#wallstat').textContent = 'Reflections are not available right now.'; });
+  BK.listen((posts, fresh) => { if (fresh) { wallReady = true; clearTimeout(tmr); } allPosts = posts; renderWall(); },
+    () => { clearTimeout(tmr); $('#wallstat').textContent = 'Reflections are not available right now.'; });
 }
 async function renderWall() {
-  if (!DB || !cur) return;
-  const posts = [];
-  for (const w of wallDocs) for (const it of w.items) if (it && it.d === cur.d && typeof it.text === 'string') posts.push(Object.assign({ uid: w.uid }, it));
-  posts.sort((a, b) => (b.t || 0) - (a.t || 0));
+  if (!BK || !cur) return;
+  const posts = allPosts.filter(p => p && p.d === cur.d && typeof p.text === 'string').sort((a, b) => (b.t || 0) - (a.t || 0));
   const mine = !!ME && posts.some(p => p.uid === ME);
   if (!mine) {
     const W0 = $('#wall'); W0.querySelectorAll('.hw').forEach(h => clearTimeout(h._t)); W0.innerHTML = '';
@@ -1096,15 +1128,14 @@ async function renderWall() {
   }
   $('#wlock').hidden = true; $('#wallstat').textContent = '';
   if (wasLocked[cur.d]) { for (const p of posts) if (p.k !== lastShared) seenPosts.add(p.uid + '/' + p.k); wasLocked[cur.d] = false; firstWall = false; }
-  let names = {};
-  try { const ids = [...new Set(posts.filter(p => !p.anon).map(p => p.uid))]; if (USR && ids.length) names = await USR.profiles(ids) || {}; } catch (e) {}
+  const names = await BK.names([...new Set(posts.filter(p => !p.anon).map(p => p.uid))], posts);
   const W = $('#wall'); W.querySelectorAll('.hw').forEach(h => clearTimeout(h._t)); W.innerHTML = '';
   for (const p of posts) {
     const el = document.createElement('article'); el.className = 'post';
     const who = document.createElement('div'); who.className = 'who';
-    const pr = p.anon ? null : names[p.uid], nm = p.anon ? 'A friend' : ((pr && pr.name) || 'Someone');
+    const pr = p.anon ? null : names[p.uid], nm = p.anon ? 'A friend' : ((p.name || (pr && pr.name)) || 'Someone');
     const av = document.createElement('span'); av.className = 'av';
-    if (pr && pr.avatarUrl && /^https:\/\//.test(pr.avatarUrl)) { const im = document.createElement('img'); im.src = pr.avatarUrl; im.alt = ''; av.append(im); } else av.textContent = nm.trim().charAt(0).toUpperCase() || '·';
+    if (pr && pr.avatar && /^https:\/\//.test(pr.avatar)) { const im = document.createElement('img'); im.src = pr.avatar; im.alt = ''; av.append(im); } else av.textContent = nm.trim().charAt(0).toUpperCase() || '·';
     const n = document.createElement('span'); n.textContent = nm + (p.uid === ME ? ' (you)' : '');
     const tm = document.createElement('time'); tm.textContent = p.t ? fmt(p.t) : '';
     who.append(av, n, tm); el.append(who);
@@ -1117,18 +1148,16 @@ async function renderWall() {
   }
   if (wallReady) firstWall = false;
 }
-async function writeMine(uid, fn) {
-  const ref = DB.doc('wall/' + uid), snap = await ref.get();
-  const items = snap.exists && Array.isArray(snap.data().items) ? snap.data().items.map(x => Object.assign({}, x)) : [];
-  await ref.set({ items: fn(items) });
-}
-$('#anonl').addEventListener('click', () => { const on = !$('#anon').checked; $('#anon').checked = on; $('#anonl').setAttribute('aria-pressed', String(on)); $('#anonn').textContent = on ? 'a friend' : 'you'; });
+$('#anonl').addEventListener('click', () => { const on = !$('#anon').checked; $('#anon').checked = on; $('#anonl').setAttribute('aria-pressed', String(on)); $('#anonn').textContent = on ? 'a friend' : 'you'; $('#jname').classList.toggle('off', on); });
+$('#jname').addEventListener('input', e => store.set('advent26-name', e.target.value.trim()));
 $('#jshare').addEventListener('click', async () => {
-  const v = $('#jt').value.trim(); if (!v || !DB || !ME || posting) return;
+  const v = $('#jt').value.trim(); if (!v || !BK || !ME || posting) return;
+  const anon = $('#anon').checked, name = $('#jname').hidden ? '' : $('#jname').value.trim();
+  if (!$('#jname').hidden && !anon && !name) { $('#jname').focus(); $('#sharenote').textContent = 'Please type your name, or tap “as you” to share as a friend.'; return; }
   posting = true; updJ(); $('#jshare').textContent = '…';
-  const item = { k: uidKey(), d: cur.d, text: v.slice(0, 4000), t: Date.now(), anon: $('#anon').checked }; lastShared = item.k;
+  const item = { k: uidKey(), d: cur.d, text: v.slice(0, 4000), t: Date.now(), anon, name }; lastShared = item.k;
   try {
-    await writeMine(ME, items => items.concat(item));
+    await BK.post(item);
     const list = jour[cur.d] = jour[cur.d] || []; list.push({ t: item.t, text: v, shared: 1 }); store.set('advent26-journal', jour);
     delete drafts[cur.d]; store.set('advent26-draft', drafts); $('#jt').value = ''; editing = null; drawPages(list.length - 1);
     $('#jshare').textContent = 'Shared'; setTimeout(() => $('#jshare').textContent = 'Share', 1600);
@@ -1142,7 +1171,7 @@ $('#wall').addEventListener('click', async e => {
   const b = e.target.closest('button'); if (!b) return;
   if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Tap again to remove'; return; }
   b.disabled = true;
-  try { await writeMine(b.dataset.u, items => items.filter(x => x.k !== b.dataset.k)); } catch (err) { b.textContent = 'Could not remove'; }
+  try { await BK.remove({ uid: b.dataset.u, k: b.dataset.k }); } catch (err) { b.textContent = 'Could not remove'; }
 });
 initWall();
 const peekBtn = $('#peek');
