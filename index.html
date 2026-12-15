@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Advent: The Road to Bethlehem</title>
+<meta name="claude:search" content="A daily Bible devotion for the last days of Advent, December 14 to Christmas Day. Each day opens an animated, film-like scene set in a sunlit first-century Judean village, with people walking, praying and gesturing of the Christmas story that you tap through like a short film, followed by a memory verse, historical background, a meditation drawing on the original words of Scripture, a tap-to-open reader for the whole Bible chapter, a reflection question with a private journal and a shared wall where everyone's reflections stack up, prayer and an application. Limestone houses, palms, dusty roads, lamplit nights, a growing star and an Advent wreath that lights as the days pass. Also known as an Advent calendar, nativity storybook or Christmas devotional.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Nunito+Sans:wght@400;600;700&family=Great+Vibes&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#1b140e;--panel:#2a2018;--line:rgba(243,234,216,.14);--ink:#f3ead8;--dim:#c4b59c;--gold:#e8b45a;--rose:#e9a2bb;--plum:#7a5bb3;
+--serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;--sans:"Nunito Sans",system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+
+/* the film */
+#film{position:relative;background:#1b140e;cursor:pointer;user-select:none;-webkit-user-select:none}
+#stage{position:relative;height:min(60vh,600px);min-height:280px;overflow:hidden;background:#1b140e}
+#stage::after{content:"";position:absolute;inset:auto 0 0 0;height:60px;z-index:1;background:linear-gradient(to top,#1b140e,rgba(27,20,14,0));pointer-events:none}
+#scene,#figs,#fx,#grain{position:absolute;inset:0;width:100%;height:100%;display:block}
+#grain{opacity:.13;mix-blend-mode:overlay;pointer-events:none}
+.kb{transform-origin:62% 70%;animation:kb 26s ease-in-out infinite alternate;will-change:transform}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.11) translate(-1.2%,-.6%)}}
+.bar{position:absolute;left:0;right:0;height:4.5%;background:#000;z-index:1}.bar.t{top:0}.bar.b{bottom:0}
+#stage::before{content:"";position:absolute;inset:0;background:#000;opacity:0;transition:opacity .5s;z-index:1;pointer-events:none}#stage.dip::before{opacity:1}
+#film::before{content:"";position:absolute;inset:0 0 auto 0;height:34%;background:linear-gradient(to bottom,rgba(22,15,9,.7),rgba(22,15,9,0));z-index:1;pointer-events:none}
+#top{position:absolute;z-index:2;top:calc(env(safe-area-inset-top,0px) + 18px);left:max(20px,env(safe-area-inset-left,0px));right:max(20px,env(safe-area-inset-right,0px));display:flex;justify-content:space-between;align-items:flex-start;gap:16px;pointer-events:none}
+#date{font-family:var(--serif);font-weight:600;font-size:clamp(2rem,6vw,3rem);line-height:1;text-shadow:0 2px 18px rgba(0,0,0,.6)}
+#week{margin-top:8px;font-size:.88rem;color:var(--dim);text-shadow:0 0 10px rgba(0,0,0,.8)}
+#week b{color:var(--gold);font-weight:700}
+#wreath{width:92px;height:70px;flex:none}
+#cap{position:relative;z-index:2;max-width:1240px;margin:0 auto;padding:4px max(20px,env(safe-area-inset-left,0px)) 20px;display:flex;flex-direction:column;gap:12px}
+#line{margin:0;font-family:var(--serif);font-weight:500;font-size:clamp(1.5rem,4.2vw,2.3rem);line-height:1.15;max-width:24em;min-height:2.3em;display:flex;align-items:flex-start}
+#line span{display:inline}
+#line .w{display:inline-block;opacity:0;transform:translateY(.25em);filter:blur(5px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.7,.2,1),filter .7s ease;white-space:pre}
+#line .w.on{opacity:1;transform:none;filter:none}
+#nav{display:flex;align-items:center;gap:14px}
+#pips{display:flex;gap:7px}
+#pips i{width:7px;height:7px;border-radius:50%;background:var(--ink);opacity:.3;transition:.4s}
+#pips i.on{opacity:1;background:var(--gold)}
+#cue{font-size:.8rem;color:var(--gold);opacity:.9}
+.round{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:1.25rem;background:rgba(22,15,9,.45);color:var(--ink)}
+.round:disabled{opacity:.25;cursor:default}
+#navbtns{margin-left:auto;display:flex;gap:8px}
+
+/* calendar doors */
+#doors{background:#231a12;border-bottom:1px solid var(--line)}
+#doorrow{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:16px max(20px,env(safe-area-inset-left,0px));max-width:1240px;margin:0 auto;scrollbar-width:none}
+#doorrow::-webkit-scrollbar{display:none}
+.door{scroll-snap-align:start;flex:none;width:104px;min-height:96px;border-radius:12px;padding:10px 10px 9px;text-align:left;background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;gap:3px;position:relative;transition:transform .2s,border-color .2s}
+.door:hover{transform:translateY(-2px)}
+.door .n{font-family:var(--serif);font-weight:600;font-size:1.9rem;line-height:1}
+.door .t{font-size:.8rem;line-height:1.25;color:var(--dim)}
+.door.cur{border-color:var(--gold);background:#3a2b1c}
+.door.lock{opacity:.5}
+.door.lock .t{font-style:italic}
+.door.done{box-shadow:inset 0 0 22px rgba(242,180,80,.22)}
+.door.xmas{background:linear-gradient(160deg,#5a3a18,#2a2018)}
+
+/* devotion */
+main{max-width:760px;margin:0 auto;padding:44px max(20px,env(safe-area-inset-left,0px)) 30px}
+#ref{font-size:.95rem;color:var(--gold);font-weight:700;margin:0 0 6px}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(2.2rem,6vw,3.3rem);line-height:1.05;margin:0 0 6px}
+#means{color:var(--dim);margin:0 0 30px;font-size:1.02rem}
+blockquote{margin:0 0 32px;padding:24px 26px;border-radius:16px;background:var(--panel);border:1px solid var(--line);font-family:var(--serif);font-size:clamp(1.35rem,3.6vw,1.7rem);line-height:1.35}
+blockquote cite{display:block;margin-top:12px;font-family:var(--sans);font-style:normal;font-size:.86rem;color:var(--dim)}
+h2{font-family:var(--serif);font-weight:600;font-size:1.7rem;line-height:1.1;margin:34px 0 10px}
+p{margin:0 0 14px}
+.card{border-left:3px solid var(--gold);padding:4px 0 4px 18px;margin:8px 0 20px}
+.card.pr{border-color:var(--rose);font-style:italic;font-family:var(--serif);font-size:1.3rem;line-height:1.4}
+.step{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;background:linear-gradient(135deg,#3a2b1c,#2a2018);border:1px solid var(--line);border-radius:16px;padding:20px}
+.step svg{width:44px;height:44px}
+.step p{margin:0}
+.step b{display:block;color:var(--gold);margin-bottom:2px}
+#jr{margin:4px 0 10px}
+#composer{border:1px solid var(--line);border-radius:14px;background:var(--panel);transition:border-color .2s}
+#composer:focus-within{border-color:rgba(232,180,90,.6)}
+#jt{display:block;width:100%;min-height:56px;font:16px/1.5 var(--sans);color:var(--ink);background:transparent;border:0;padding:12px 14px 4px;resize:none;overflow:hidden}
+#jt:focus{outline:none}
+#jbar{display:flex;align-items:center;gap:8px;padding:4px 6px 6px 14px}
+#jstat{font-size:.78rem;color:var(--dim);margin-right:auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#anonl{font-size:.8rem;color:var(--dim);min-height:32px;padding:0 10px;border-radius:999px;border:1px solid var(--line)}
+#anonl b{color:var(--gold);font-weight:600}
+#anonl:hover{border-color:var(--gold)}
+#anonl[hidden],#sharenote[hidden]{display:none}
+#jbtns{display:flex;gap:6px}
+#jsave,#jshare{min-height:34px;padding:0 14px;border-radius:999px;font-size:.85rem;font-weight:700}
+#jsave{color:var(--dim)}#jsave:hover:not(:disabled){color:var(--gold)}
+#jshare{background:var(--gold);color:#1a1530}
+#jsave:disabled,#jshare:disabled{opacity:.35;cursor:default}
+#sharenote{margin:6px 2px 0;font-size:.78rem;color:var(--dim);opacity:.8}
+
+#pages{display:grid;gap:14px;margin-bottom:14px}
+.page{position:relative;background:linear-gradient(#0000 41px,rgba(120,90,50,.16) 42px) 0 20px/100% 42px,radial-gradient(120% 90% at 30% 20%,#f6ecd4,#e6d4ac);color:#2e2216;border-radius:6px 14px 10px 8px;padding:20px 22px 16px;box-shadow:0 10px 24px rgba(0,0,0,.35),inset 0 0 40px rgba(140,100,40,.25);transform:rotate(-.6deg);animation:inkin .7s ease}
+.page:nth-child(even){transform:rotate(.5deg)}
+.page time{display:block;font:600 .78rem var(--sans);color:#8a6a3a;margin-bottom:4px}
+.page .hw{position:relative;font:400 clamp(1.7rem,4.6vw,2.05rem)/42px "Great Vibes","Snell Roundhand","Apple Chancery",cursive;color:#24160c;white-space:pre-wrap;overflow-wrap:anywhere;text-shadow:0 0 .6px rgba(36,22,12,.6);padding-bottom:2px}
+.page .hw .c{display:inline;animation:ink .55s ease-out both}
+@keyframes ink{0%{opacity:0;filter:blur(2.5px);color:#6a4a2a}60%{opacity:1;filter:blur(.3px);color:#1a0d05}100%{opacity:1;filter:none}}
+.quill{position:absolute;width:38px;height:54px;pointer-events:none;transform:translate(-4px,-44px) rotate(-8deg);transform-origin:4px 52px;transition:left .07s linear,top .12s ease;animation:nib .28s ease-in-out infinite alternate;z-index:2}
+@keyframes nib{to{transform:translate(-2px,-46px) rotate(-14deg)}}
+.page.writing .pa{visibility:hidden}
+.page .pa{display:flex;gap:4px;justify-content:flex-end;margin-top:6px}
+.page .pa button{font:600 .8rem var(--sans);color:#8a6a3a;min-height:36px;padding:0 10px;border-radius:8px}
+.page .pa button:hover{background:rgba(138,106,58,.15)}
+@keyframes inkin{from{opacity:0;transform:translateY(10px) rotate(-2deg)}}
+#altar{display:flex;align-items:center;gap:18px;margin-top:30px;padding:14px 18px;border-radius:18px;background:radial-gradient(80% 120% at 15% 50%,rgba(242,180,80,.0),transparent);transition:background 1.2s}
+#altar.lit{background:radial-gradient(70% 140% at 12% 50%,rgba(242,180,80,.18),transparent 70%)}
+#candle{width:84px;height:140px;flex:none;cursor:pointer;overflow:visible}
+#flame,#halo{opacity:0;transform-box:fill-box;transform-origin:50% 100%;transition:opacity .9s ease}
+#altar.lit #flame,#altar.lit #halo{opacity:1}
+#altar.lit #flame{animation:fl 1.7s ease-in-out infinite}
+#altar.lit #halo{animation:ha 3s ease-in-out infinite;transform-origin:50% 50%}
+#altar.ign #flame{animation:ign .9s cubic-bezier(.2,.8,.2,1),fl 1.7s ease-in-out .9s infinite}
+#altar.out #smoke{animation:sm 2.2s ease-out}
+@keyframes fl{25%{transform:scale(.94,1.05) skewX(2deg)}55%{transform:scale(1.04,.95) skewX(-2deg)}80%{transform:scale(.97,1.03) skewX(1deg)}}
+@keyframes ha{50%{opacity:.75}}
+@keyframes ign{0%{transform:scale(.1,.05)}60%{transform:scale(1.15,1.2)}}
+@keyframes sm{0%{opacity:.8;transform:translateY(0)}100%{opacity:0;transform:translateY(-30px)}}
+#donep{margin:8px 0 0;font-size:.88rem;color:var(--dim)}
+.door .fl{position:absolute;top:8px;right:10px;width:14px;height:22px}
+#med p{margin:0 0 14px}
+#mvb{display:block;width:100%;text-align:left;margin:0 0 32px;border-radius:16px;cursor:pointer}
+#mvb blockquote{margin:0;transition:border-color .25s,background .25s}
+#mvb:hover blockquote{border-color:var(--gold);background:#30251b}
+#mvhint{display:block;margin-top:8px;font-size:.88rem;color:var(--gold)}
+#rd{position:fixed;inset:0;z-index:20;display:flex;justify-content:center;align-items:flex-end}
+#rd[hidden]{display:none}
+#rdbk{position:absolute;inset:0;background:rgba(10,7,4,.72);backdrop-filter:blur(3px);animation:fd .3s}
+#rdp{position:relative;width:min(760px,100%);height:min(92vh,900px);background:#f3ead6;color:#2a1f16;border-radius:20px 20px 0 0;display:flex;flex-direction:column;box-shadow:0 -20px 60px rgba(0,0,0,.5);animation:up .35s cubic-bezier(.2,.8,.2,1)}
+@media(min-width:800px){#rd{align-items:center}#rdp{border-radius:20px}}
+@keyframes up{from{transform:translateY(40px);opacity:0}}@keyframes fd{from{opacity:0}}
+#rdh{display:flex;align-items:center;gap:8px;padding:14px 14px 12px;border-bottom:1px solid rgba(80,55,30,.18)}
+#rdh .round{background:transparent;border-color:rgba(80,55,30,.25);color:#5a3e22}
+#rdh .round:disabled{opacity:.25}
+#rdtw{flex:1;text-align:center}
+#rdt{margin:0;font-size:1.7rem;color:#2a1f16}
+#rdv{font-size:.78rem;color:#8a6a3a}
+#rdb{flex:1;overflow-y:auto;padding:18px clamp(18px,5vw,44px) 30px;font:1.25rem/1.75 var(--serif);overscroll-behavior:contain}
+#rdb p{margin:0 0 14px;text-indent:1em}
+#rdb sup{font:700 .62rem var(--sans);color:#a07a3e;margin:0 3px 0 2px;vertical-align:.5em}
+#rdb .hl{background:linear-gradient(transparent 12%,rgba(232,180,90,.38) 12%,rgba(232,180,90,.38) 92%,transparent 92%);border-radius:3px}
+#rdb .ld{font:16px var(--sans);color:#8a6a3a;text-align:center;padding:40px 0;text-indent:0}
+#rdf{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 18px calc(env(safe-area-inset-bottom,0px) + 12px);border-top:1px solid rgba(80,55,30,.18);font-size:.88rem}
+#rdf button,#rdf a{color:#8a5a22;min-height:44px;display:inline-flex;align-items:center}
+#rdf a{text-decoration:underline;text-underline-offset:3px}
+.ref{font:inherit;color:var(--gold);text-decoration:underline;text-decoration-color:rgba(232,180,90,.45);text-underline-offset:3px;padding:0;cursor:pointer;display:inline;white-space:nowrap}
+.ref:hover{text-decoration-color:var(--gold)}
+#wallstat{font-size:.85rem;color:var(--dim);margin:6px 0 0}
+#wallsec{max-width:760px;margin:0 auto;padding:10px max(20px,env(safe-area-inset-left,0px)) calc(env(safe-area-inset-bottom,0px) + 60px);border-top:1px solid var(--line)}
+#wallsec h2{margin-top:30px}
+#wlock{display:flex;gap:14px;align-items:center;margin-top:14px;padding:18px 20px;border-radius:16px;border:1px dashed rgba(232,180,90,.45);background:rgba(232,180,90,.06);color:var(--dim)}
+#wlock[hidden],#wallsec[hidden]{display:none}
+#wlock svg{width:34px;height:34px;flex:none}
+#wlock b{color:var(--ink);display:block;font-weight:700}
+#wall{display:grid;gap:14px;margin-top:12px}
+.post{position:relative;background:radial-gradient(120% 90% at 70% 10%,#f3e7cc,#dcc79c);color:#2e2216;border-radius:10px 6px 12px 8px;padding:16px 20px 12px;box-shadow:0 8px 20px rgba(0,0,0,.3),inset 0 0 36px rgba(140,100,40,.22);animation:inkin .6s ease}
+.post:nth-child(odd){transform:rotate(.35deg)}.post:nth-child(even){transform:rotate(-.35deg)}
+.post .who{display:flex;align-items:center;gap:10px;font:700 .86rem var(--sans);color:#5a3e22}
+.post .av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#8a6a3a;color:#f6ecd4;font:700 .8rem var(--sans);flex:none;overflow:hidden}
+.post .av img{width:100%;height:100%;object-fit:cover}
+.post time{font:600 .74rem var(--sans);color:#8a6a3a;margin-left:auto}
+.post .hw{font:400 clamp(1.6rem,4.4vw,1.9rem)/40px "Great Vibes","Snell Roundhand","Apple Chancery",cursive;color:#24160c;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:6px;position:relative}
+.post .pa{display:flex;justify-content:flex-end}
+.post .pa button{font:600 .8rem var(--sans);color:#8a6a3a;min-height:36px;padding:0 10px;border-radius:8px}
+.post .pa button:hover{background:rgba(138,106,58,.15)}
+#doneBtn{min-height:52px;padding:0 24px;border-radius:999px;border:1px solid var(--gold);color:var(--ink);font-weight:700;display:inline-flex;align-items:center;gap:10px;transition:background .25s,color .25s}
+#doneBtn:hover{background:var(--gold);color:#1a1530}
+#doneBtn.is{background:var(--gold);color:#1a1530}
+#locked{display:none;text-align:center;padding:40px 0}
+#locked h1{margin-bottom:12px}
+body.locked #dev{display:none}
+body.locked #locked{display:block}
+#nextday{display:flex;justify-content:space-between;gap:12px;margin-top:40px;border-top:1px solid var(--line);padding-top:20px;flex-wrap:wrap}
+#nextday button{color:var(--dim);min-height:44px}
+#nextday button:hover{color:var(--gold)}
+footer{max-width:760px;margin:0 auto;padding:10px max(20px,env(safe-area-inset-left,0px)) calc(env(safe-area-inset-bottom,0px) + 40px);font-size:.85rem;color:var(--dim)}
+footer button{color:var(--gold);text-decoration:underline;text-underline-offset:3px;min-height:44px}
+
+/* scene motion */
+@media (min-width:800px){#cap{padding-left:44px;padding-right:44px;padding-bottom:24px}#top{left:44px;right:44px;top:30px}#wreath{width:120px;height:90px}}
+@media (prefers-reduced-motion:reduce){.kb,#altar #flame,#altar #halo,.page{animation:none!important}#line .w{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<section id="film" aria-label="Story scene. Tap to continue the story.">
+  <div id="stage"><svg id="scene" class="kb" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg><svg id="figs" class="kb" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg><canvas id="fx" class="kb" aria-hidden="true"></canvas><canvas id="grain" aria-hidden="true"></canvas><i class="bar t"></i><i class="bar b"></i></div>
+  <div id="top">
+    <div><div id="date">December 14</div><div id="week">Third week of Advent · <b>Joy</b></div></div>
+    <svg id="wreath" viewBox="0 0 120 90" aria-label="Advent wreath"></svg>
+  </div>
+  <div id="cap">
+    <p id="line" aria-live="polite"></p>
+    <div id="nav"><div id="pips"></div><span id="cue"></span>
+      <div id="navbtns"><button class="round" id="prevL" type="button" aria-label="Previous line">&#8249;</button><button class="round" id="nextL" type="button" aria-label="Next line">&#8250;</button></div>
+    </div>
+  </div>
+</section>
+
+<nav id="doors" aria-label="Advent days"><div id="doorrow"></div></nav>
+
+<main>
+  <div id="dev">
+    <p id="ref">Luke 1:39–45</p>
+    <h1 id="title">Elizabeth's Joy</h1>
+    <p id="means"></p>
+    <h2>Verse of the day</h2>
+    <button id="mvb" type="button" aria-label="Read the whole chapter"><blockquote id="mv"></blockquote><span id="mvhint">Read the whole chapter ›</span></button>
+    <h2>Background</h2>
+    <p id="bg"></p>
+    <h2>Meditation</h2>
+    <div id="med"></div>
+    <h2>Reflect</h2>
+    <p class="card" id="ask"></p>
+    <div id="jr">
+      <div id="pages"></div>
+      <div id="composer">
+        <textarea id="jt" rows="2" placeholder="Write your thoughts and prayers here"></textarea>
+        <div id="jbar">
+          <span id="jstat"></span>
+          <button id="anonl" type="button" hidden aria-pressed="false">as <b id="anonn">you</b></button>
+          <span id="jbtns"><button id="jsave" type="button">Save</button><button id="jshare" type="button" hidden>Share</button></span>
+        </div>
+        <input type="checkbox" id="anon" hidden>
+      </div>
+      <p id="sharenote" hidden></p>
+    </div>
+    <h2>Pray</h2>
+    <p class="card pr" id="pray"></p>
+    <h2>Application this week</h2>
+    <div class="step"><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="17" y="18" width="10" height="22" rx="2" fill="#efe6cf"/><path d="M22 4c5 6 5 10 0 13c-5-3-5-7 0-13z" fill="#f2c75c"/><circle cx="22" cy="12" r="9" fill="#f2c75c" opacity=".18"/></svg><p id="stepTxt"></p></div>
+    <div id="altar">
+      <svg id="candle" viewBox="0 0 120 200" aria-hidden="true">
+        <defs><radialGradient id="cg"><stop offset="0" stop-color="#fff2c0" stop-opacity=".95"/><stop offset=".3" stop-color="#f6b54a" stop-opacity=".45"/><stop offset="1" stop-color="#f6b54a" stop-opacity="0"/></radialGradient>
+        <linearGradient id="wax" x1="0" x2="1"><stop offset="0" stop-color="#d9cdb4"/><stop offset=".45" stop-color="#f6efe0"/><stop offset="1" stop-color="#c9bc9f"/></linearGradient>
+        <radialGradient id="fl" cx=".5" cy=".7" r=".6"><stop offset="0" stop-color="#fffbe6"/><stop offset=".35" stop-color="#ffd76a"/><stop offset=".8" stop-color="#f08a24"/><stop offset="1" stop-color="#c2410c" stop-opacity="0"/></radialGradient></defs>
+        <circle id="halo" cx="60" cy="56" r="58" fill="url(#cg)"/>
+        <ellipse cx="60" cy="190" rx="44" ry="7" fill="#000" opacity=".35"/>
+        <path d="M22 186h76l-6-8H28z" fill="#8a6a3a"/><path d="M28 178h64v-4H28z" fill="#a8844a"/>
+        <rect x="38" y="84" width="44" height="92" rx="4" fill="url(#wax)"/>
+        <path d="M38 90q6 6 4 16q-2 6 2 10M82 88q-4 8 -2 14" stroke="#efe6d2" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <ellipse cx="60" cy="85" rx="22" ry="4" fill="#efe6d2"/>
+        <path d="M60 86v-12" stroke="#2a1a10" stroke-width="2.2" stroke-linecap="round"/>
+        <g id="flame"><path d="M60 22c12 16 15 30 8 42c-3 5 -13 5 -16 0c-7 -12 -4 -26 8 -42z" fill="url(#fl)"/><path d="M60 46c4 6 5 11 2 16c-1 2 -3 2 -4 0c-3 -5 -2 -10 2 -16z" fill="#fff8de"/></g>
+        <g id="smoke" opacity="0"><path d="M60 72q-6 -10 2 -20q8 -10 0 -22" stroke="#bdb6a8" stroke-width="2" fill="none"/></g>
+      </svg>
+      <div><button id="doneBtn" type="button"></button><p id="donep"></p></div>
+    </div>
+    <div id="nextday"><button id="prevD" type="button"></button><button id="nextD" type="button"></button></div>
+  </div>
+  <div id="locked">
+    <h1 id="lockT">Not yet</h1>
+    <p id="lockP"></p>
+  </div>
+</main>
+
+<footer>
+  <p>Verses of the day are quoted from the ESV® Bible (The Holy Bible, English Standard Version®), © 2001 by Crossway, a publishing ministry of Good News Publishers. Used by permission. All rights reserved. Whole chapters in the reader are from the World English Bible, which is in the public domain. The dates follow a devotional arrangement, not the historical dates of these events. In 2026, Advent began on November 29; the third candle (rose, for joy) is lit from December 13 and the fourth (love) from December 20.</p>
+  <button id="peek" type="button">Preview every day</button>
+</footer>
+<section id="wallsec" hidden>
+      <h2>Reflections from everyone</h2>
+      <p id="wallstat"></p>
+  <div id="wlock" hidden><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="7" y="15" width="20" height="15" rx="3" fill="#e8b45a"/><path d="M11 15v-4a6 6 0 0 1 12 0v4" stroke="#e8b45a" stroke-width="3" fill="none"/></svg><div><b id="wlt"></b><span id="wls"></span></div></div>
+      <div id="wall"></div>
+</section>
+
+
+<div id="rd" role="dialog" aria-modal="true" aria-labelledby="rdt" hidden>
+  <div id="rdbk"></div>
+  <section id="rdp">
+    <header id="rdh">
+      <button class="round" id="rdprev" type="button" aria-label="Previous chapter">&#8249;</button>
+      <div id="rdtw"><h2 id="rdt">Luke 1</h2><span id="rdv">World English Bible</span></div>
+      <button class="round" id="rdnext" type="button" aria-label="Next chapter">&#8250;</button>
+      <button class="round" id="rdx" type="button" aria-label="Close">&#215;</button>
+    </header>
+    <div id="rdb"></div>
+    <footer id="rdf"><button id="rdtoday" type="button">Back to today's verse</button><a id="rdesv" href="https://www.esv.org/" target="_blank" rel="noopener">Read this chapter in the ESV ›</a></footer>
+  </section>
+</div>
+
+<script>
+{
+const DAYS = [
+ {d:14,title:"Elizabeth's Joy",ref:"Luke 1:39–45",means:"Elizabeth recognizes God's blessing upon Mary.",scene:"visit",
+  lines:["Mary hurries into the hill country of Judea.","At her cousin's door, she calls a greeting.","Inside Elizabeth, the unborn John leaps for joy."],
+  mv:"And blessed is she who believed that there would be a fulfillment of what was spoken to her from the Lord.",mvref:"Luke 1:45",
+  bg:"After Gabriel's announcement (1:26–38), Mary travels “with haste” from Nazareth to a town in the hill country of Judah, a journey of several days. Elizabeth is in her sixth month (1:36). Luke sets the two pregnancies side by side on purpose: an elderly woman who had been barren and a young virgin, the forerunner and the Messiah, the old covenant giving way to the new.",
+  med:["Mary had just received the most overwhelming news any person has ever heard, and the first thing she did was go to someone who would understand. God did not leave her to carry His word alone. Before Mary said a single word about the angel, Elizabeth already knew. The Holy Spirit confirmed in Elizabeth what He had spoken to Mary.", "Luke uses two different words for “blessed” in this passage. In 1:42 Elizabeth says Mary is eulogēmenē, spoken well of by God. In 1:45 she says Mary is makaria, happy, the word Jesus will use in the Beatitudes. The first is about God's favor resting on Mary. The second is about the joy of a person who believes. Mary is blessed not because she is better than others, but because she trusted that God would do what He said.", "Notice Elizabeth's humility. She is older, the wife of a priest, carrying her own miracle, and yet she asks, “Why is this granted to me?” Envy compares. Faith rejoices. When we see God at work in someone else, we can either measure ourselves against them or join them in joy. Elizabeth shows us the second way, and her joy was so deep that even the child in her womb leaped."],
+  ask:"Is there someone whose blessing you have been measuring yourself against, instead of rejoicing with them?",
+  pray:"Lord, make me quick to see Your hand in other people's lives. Let my words carry blessing, never comparison. Amen.",
+  step:"Pick one verse from Luke 1:39–45 to carry this week, and write a short message to someone naming one way you see God at work in them."},
+ {d:15,title:"Mary's Song",ref:"Luke 1:46–55",means:"Mary praises God's mercy and faithfulness.",scene:"song",
+  lines:["Mary's heart is too full for silence.","She sings of a God who lifts up the lowly,","and fills the hungry with good things."],
+  mv:"My soul magnifies the Lord, and my spirit rejoices in God my Savior.",mvref:"Luke 1:46\u201347",
+  bg:"Mary's song is traditionally called the Magnificat, from the first word of its Latin translation. Almost every line echoes the Old Testament, especially Hannah's prayer in 1 Samuel 2:1–10. Mary, probably a teenager from a small village, sings as someone whose heart is full of Scripture.",
+  med:["Mary's song is almost entirely made of older Scripture. She echoes Hannah (1 Samuel 2), the Psalms and the promises to Abraham. When the greatest moment of her life arrived, the words that came out of her were God's words, because she had been storing them up for years. Praise is not something we invent in the moment. It flows from a heart that has been filled.", "“My soul magnifies the Lord.” The word megalynei means “to make great.” We cannot make God any greater than He is. But we can make Him greater in our own sight, the way a magnifying glass does not change the size of a star but brings it close enough to see. Mary's soul was turned toward God so fully that He filled her whole view, and her own small situation became part of His great story.", "Mary also sings of things that have not happened yet as if they were already done: the proud scattered, the hungry filled. The child is not yet born, but she is so certain of God's faithfulness that she speaks in the past tense. This is what faith looks like. It sees God's promise as already settled, because the One who promised cannot fail."],
+  ask:"If you were to write your own song of praise for this year, what would be its first line?",
+  pray:"Mighty God, holy is Your name. Teach my heart to praise You for what You have done, and to trust You for what You have promised. Amen.",
+  step:"Memorize Luke 1:46–47 this week and pray it each morning before you start your work or study."},
+ {d:16,title:"Joseph's Obedience",ref:"Matthew 1:18–24",means:"Joseph trusts God's message and takes Mary as his wife.",scene:"dream",
+  lines:["Joseph plans to send Mary away quietly.","In a dream, an angel speaks: do not fear.","He wakes, and does what the Lord commands."],
+  mv:"She will bear a son, and you shall call his name Jesus, for he will save his people from their sins.",mvref:"Matthew 1:21",
+  bg:"A Jewish marriage had two stages. Betrothal was legally binding: the couple could be called husband and wife (1:19–20), and it could only be ended by divorce. About a year later came the wedding, when the bride moved into her husband's home. During the betrothal Mary was found to be with child. For Joseph this meant public shame, and under the Law the situation could be treated as adultery (Deuteronomy 22:23–24).",
+  med:["Joseph had every right, by the standards of his time, to walk away. Matthew calls him “a just man,” and yet his first decision was not to protect his own reputation but to protect Mary from shame. Justice and mercy already lived together in his heart before the angel ever spoke. God chose a man whose character had been shaped long before this moment.", "Then came the hardest word: “Do not fear.” Obedience would cost Joseph his good name in a small village. People would count the months. They would whisper about Mary, and about him. The angel did not promise that this would go away. He gave Joseph something greater to hold on to: this child would be called Jesus, Yeshua, “the LORD saves,” because He would save His people from their sins.", "The Gospels record no spoken word from Joseph. Not one. His faith is written entirely in what he did. “When Joseph woke from sleep, he did as the angel of the Lord commanded him.” Four times in Matthew 1–2 God speaks to Joseph in a dream, and every time he obeys at once. Quiet obedience rarely gets attention, but it carried the Son of God safely into the world."],
+  ask:"Where is God asking you to obey even though it may cost you your reputation or comfort?",
+  pray:"Father, give me Joseph's quiet courage. When You speak, help me rise and obey, even before I understand everything. Amen.",
+  step:"Pick one thing you know God is asking of you and do it this week. Write down what happened and share it with your group."},
+ {d:17,title:"John's Birth",ref:"Luke 1:57–66",means:"The promised forerunner of Jesus is born.",scene:"naming",
+  lines:["Elizabeth gives birth to a son.","The neighbours expect him to be named Zechariah.","His father writes on a tablet: “His name is John.”"],
+  mv:"And immediately his mouth was opened and his tongue loosed, and he spoke, blessing God.",mvref:"Luke 1:64",
+  bg:"A Jewish boy was circumcised and named on the eighth day (Genesis 17:12; Leviticus 12:3). A firstborn son was often named after his father or a relative. The name John (Hebrew Yohanan) means “the LORD has been gracious.” Zechariah had been unable to speak for about nine months because he did not believe Gabriel's message (1:20).",
+  med:["For nine months Zechariah could not speak. He had spent his whole life serving in the temple, and when God finally answered his prayer he asked for proof. Silence became his teacher. He watched Elizabeth's body change, watched God keep every word the angel had said, and had time to listen instead of talk.", "When the day came to name the child, everyone expected the familiar choice: name him after his father. But Zechariah wrote, “His name is John.” Not “will be,” but “is.” The question was already settled in his heart, because God had settled it. The name John, Yohanan, means “the LORD has been gracious.” His whole family story was summed up in that one name.", "The moment he wrote it, his mouth was opened, and the first thing he did was bless God. Nine months earlier his last words were a doubt: “How shall I know this?” Now his first words are praise. Sometimes God lets us sit in silence not to punish us, but to bring us to the place where our first response to Him is worship."],
+  ask:"What has a season of waiting or silence taught you about God?",
+  pray:"Gracious Lord, where I have doubted You, forgive me. Open my mouth to bless You again. Amen.",
+  step:"Look up the meaning of your own name, and write a short prayer thanking God for His grace over your life."},
+ {d:18,title:"Zechariah's Prophecy",ref:"Luke 1:67–79",means:"God has come to redeem His people.",scene:"dawn",
+  lines:["Filled with the Holy Spirit, Zechariah prophesies.","God has remembered His promise to Abraham.","The sunrise from on high is about to visit us."],
+  mv:"Blessed be the Lord God of Israel, for he has visited and redeemed his people.",mvref:"Luke 1:68",
+  bg:"Zechariah's prophecy is traditionally called the Benedictus, from its first word in Latin. A priest who had served in the temple now speaks as a prophet. The prophecy has two parts: praise for what God is doing through the Messiah from David's house (1:68–75), and words addressed to his own son John (1:76–79).",
+  med:["Zechariah, now filled with the Holy Spirit, does something surprising. Before he says a word about his own son, he praises God for the coming Messiah from the house of David. John's birth was a miracle, but Zechariah understood that his son was not the center of the story. Every gift God gives us points beyond itself to Jesus.", "He calls the Messiah “the sunrise from on high.” The Greek word anatolē means the rising of a light in the sky. In the Greek Old Testament the same word is used for the “Branch,” a title for the Messiah (Jeremiah 23:5; Zechariah 6:12). Both pictures meet in Jesus: a living shoot growing from David's family tree, and a light breaking over people who have been sitting in the dark for a long time.", "No one earns a sunrise. No one can make it come sooner. It comes from above and reaches those who are still sitting in darkness, the tired, the grieving, the afraid. Zechariah says it comes “because of the tender mercy of our God.” Advent is an honest season. It lets us admit where we still sit in shadow, and it teaches us to look east and wait, because morning has been promised."],
+  ask:"Where in your life, or in the life of someone you love, do you most long for the sunrise from on high?",
+  pray:"God of tender mercy, shine on the dark places in me and in our world, and guide our feet into the way of peace. Amen.",
+  step:"Step outside at first light one morning this week and pray Luke 1:78–79 slowly for someone you know who is in a dark season."},
+ {d:19,title:"The Census",ref:"Luke 2:1–3",means:"A Roman decree sets the journey to Bethlehem in motion.",scene:"decree",
+  lines:["In Rome, Caesar Augustus issues a decree.","Across the empire, families pack up and travel.","An emperor's order moves a carpenter toward Bethlehem."],
+  mv:"But you, O Bethlehem Ephrathah, who are too little to be among the clans of Judah, from you shall come forth for me one who is to be ruler in Israel.",mvref:"Micah 5:2",
+  bg:"Caesar Augustus (Octavian) ruled the Roman Empire from 27 BC to AD 14. He was honored as “son of god” and “savior” and credited with bringing peace to the world (the Pax Romana). An inscription from Priene in Asia Minor (9 BC) calls his birthday the beginning of “good news” for the world. Into this world Luke places the birth of another King.",
+  med:["Caesar Augustus was called “son of god” and “savior” across the empire. An inscription from 9 BC even called his birthday the beginning of “good news” for the world. When he issued a decree, the whole world moved. He had no idea that his census was moving a young carpenter and his pregnant fiancée toward a small town in Judea.", "Seven hundred years earlier, the prophet Micah had named Bethlehem as the birthplace of Israel's ruler. Mary and Joseph lived in Nazareth. Humanly speaking, there was no reason for the Messiah to be born in Bethlehem. But an emperor in Rome signed a paper, and God's word was fulfilled to the letter. The most powerful man in the world became a servant of God's plan without knowing it.", "This is a quiet comfort for us. We also live under decisions we did not make: visa rules, lab policies, deadlines, governments. They can feel like they are in control of our lives. Luke reminds us that they are not. The true King was born under the shadow of an earthly emperor, and in the end it is Augustus who is remembered mainly because of the child born during his reign."],
+  ask:"What decision made by someone else is weighing on you right now, and can you entrust it to God's hands?",
+  pray:"Sovereign Lord, the powers of this world are not beyond Your hand. Give me peace when plans are not mine to make. Amen.",
+  step:"This week, pray by name for one leader whose decisions affect your life."},
+ {d:20,title:"Journey to Bethlehem",ref:"Luke 2:4–5",means:"Mary and Joseph travel to David's city.",scene:"journey",
+  lines:["Joseph and Mary leave Nazareth.","Days of road lie ahead, and her time is near.","They go, because they belong to David's family."],
+  mv:"And Joseph also went up from Galilee, from the town of Nazareth, to Judea, to the city of David, which is called Bethlehem, because he was of the house and lineage of David.",mvref:"Luke 2:4",
+  bg:"Nazareth to Bethlehem is about 150 km by the usual route, which avoided Samaria by going down the Jordan valley and up past Jericho. On foot this took four to seven days. Joseph “went up” both in direction and in height, since Bethlehem sits in the hills of Judea at about 750 m.",
+  med:["The road from Nazareth to Bethlehem was about 150 kilometers, several days on foot, most of it uphill. Mary was close to giving birth. Obedience did not make the road shorter or smoother. Sometimes we imagine that if we are truly in God's will, things will go easily. The journey to Bethlehem tells a different story.", "Bethlehem means “house of bread.” It was the town of Ruth, who also once walked there as a stranger, and of David, the shepherd boy who became king. Now the Bread of Life was on His way to be born there. God was weaving together centuries of small stories into one great story, and Joseph and Mary were walking it out one dusty step at a time.", "We are now in the fourth week of Advent, the week of love. Love is not only a feeling. On the road to Bethlehem, love looked like Joseph walking beside the donkey, protecting Mary, keeping his promise. Love looked like Mary trusting him and trusting God. Faithful love is often simply staying beside someone on a long road."],
+  ask:"Who is walking a long road near you this Christmas, and how could you walk beside them?",
+  pray:"Lord, walk with everyone on a long road tonight. Give strength to tired feet and hope to weary hearts. Amen.",
+  step:"Take a walk this week and pray for people who are far from home this Christmas, including international students and workers around you."},
+ {d:21,title:"The Humble Manger",ref:"Luke 2:6–7",means:"Jesus' humble birth reveals God's extraordinary grace.",scene:"manger",
+  lines:["While they are in Bethlehem, the time comes.","There is no place for them in the inn.","The Son of God is laid in a manger."],
+  mv:"For you know the grace of our Lord Jesus Christ, that though he was rich, yet for your sake he became poor, so that you by his poverty might become rich.",mvref:"2 Corinthians 8:9",
+  bg:"A manger was a feeding trough for animals, in that region often cut from stone. Village houses commonly had a family room with a lower area at one end where animals were brought in at night, and sometimes a guest room. A tradition reaching back to the second century (Justin Martyr) places the birth in a cave near Bethlehem used as a stable.",
+  med:["Luke describes the birth of the Son of God in one simple sentence. No fanfare, no palace, no crowd. A young mother wraps her firstborn in strips of cloth and lays Him in a feeding trough, because there was no place for them. The Creator of the universe entered His own world and found no room.", "The word Luke uses for “inn” is katalyma, the same word he later uses for the “guest room” where Jesus ate the Last Supper (Luke 22:11). The baby who had no guest room at His birth would one day prepare a room and a table for His friends, and give them His own body and blood. The manger and the cross belong to the same story.", "Paul says that “though he was rich, yet for your sake he became poor, so that you by his poverty might become rich” (2 Corinthians 8:9). The manger shows us what God is like. He does not wait for us to climb up to Him. He comes all the way down, to the lowest place, so that no one can ever say they are too poor, too ordinary or too far away for Him to reach."],
+  ask:"Is there a part of your life you have kept full, with no room left for Jesus?",
+  pray:"Lord Jesus, You were laid in a manger. Make room in my heart, and help me make room for others. Amen.",
+  step:"Give something this week to a person or a group serving those without a home or a place to belong."},
+ {d:22,title:"Good News of Great Joy",ref:"Luke 2:8–14",means:"Angels proclaim the Savior's birth.",scene:"angels",
+  lines:["Shepherds keep watch over their flocks by night.","The glory of the Lord shines all around them.","Then a multitude of angels fills the sky with praise."],
+  mv:"Fear not, for behold, I bring you good news of great joy that will be for all the people. For unto you is born this day in the city of David a Savior, who is Christ the Lord.",mvref:"Luke 2:10\u201311",
+  bg:"Shepherds were at the bottom of society. Their work kept them outdoors and often unable to keep the ceremonial laws, and later rabbinic writings list them among those whose testimony was not trusted. Yet the fields near Bethlehem were David's fields, and God Himself is called the Shepherd of Israel (Psalm 23; 80:1).",
+  med:["The first people to hear the news of the Savior's birth were not priests or kings but shepherds on the night shift. They were people others looked down on, people whose word was not trusted in court. God chose them on purpose. The good news was announced first to those who most needed to hear that it was for them.", "Then the glory of the Lord shone around them. In the Old Testament this glory filled the tabernacle and the temple, and the prophet Ezekiel watched it leave the temple because of Israel's sin. Now, after centuries, the glory returns, not to the temple in Jerusalem but to a field outside Bethlehem, around ordinary working men. God's presence had come back, and it came wrapped in a baby.", "The angel's first words were “Fear not.” His message was good news of great joy “for all the people,” and the heart of it was three titles: Savior, Christ, Lord. The angels sang of peace, eirēnē, shalom, not just the absence of war but the deep wholeness that comes when we are reconciled to God. That peace was lying in a manger, a few minutes' walk away."],
+  ask:"Who in your life feels like an outsider, and needs to hear that this good news is for them too?",
+  pray:"Glory to You, God in the highest. Let Your peace rest on our homes, our cities and our world this Christmas. Amen.",
+  step:"Sing or listen to one carol each day this week, and write down one line that teaches true doctrine about Jesus."},
+ {d:23,title:"The Shepherds' Faith",ref:"Luke 2:15–20",means:"The shepherds go to see Jesus and spread the news.",scene:"shepherds",
+  lines:["The angels return to heaven.","“Let us go over to Bethlehem,” the shepherds say.","They find the child, and tell everyone what they heard."],
+  mv:"And the shepherds returned, glorifying and praising God for all they had heard and seen, as it had been told them.",mvref:"Luke 2:20",
+  bg:"Having seen the angels, the shepherds now test the sign they were given. The sign was very ordinary and easy to check: a newborn baby lying in a feeding trough. Luke records three responses to their report: wonder (2:18), pondering (2:19) and praise (2:20).",
+  med:["The shepherds did not wait until morning. They did not form a committee or ask for more evidence. “Let us go over to Bethlehem,” they said, and they went with haste. Mary had also gone “with haste” to Elizabeth. In Luke, people who hear God's word move quickly toward it.", "When they spoke of “this thing that has happened,” they used the Greek word rhēma, which means both “word” and “event.” With God there is no gap between what He says and what happens. His word becomes reality. The shepherds found everything exactly “as it had been told them.” The sign was simple and humble, and it was true.", "Then they went back to their fields. They did not become priests or leave their flocks. They returned to the same work, the same hills, the same cold nights, but now they were glorifying and praising God. Meeting Jesus does not always change where we are. It changes how we live there. Your lab, your classroom, your office can become a place of praise."],
+  ask:"How could your ordinary daily work this week become a place where you glorify and praise God?",
+  pray:"Lord, give me the eagerness of the shepherds: to come to You quickly, and to speak of You gladly. Amen.",
+  step:"Invite one person to a Christmas service this week, or tell one person what Christmas means to you."},
+ {d:24,title:"Treasuring God's Work",ref:"Luke 2:19",means:"Mary reflects on everything God has done.",scene:"ponder",
+  lines:["The shepherds leave, still praising God.","The stable grows quiet again.","Mary treasures up all these things, pondering them in her heart."],
+  mv:"But Mary treasured up all these things, pondering them in her heart.",mvref:"Luke 2:19",
+  bg:"Luke tells us that he “carefully investigated” accounts from “eyewitnesses” (1:1–4). Many scholars think that Mary herself may be one source behind Luke 1–2, since these chapters describe what only she could know. Luke 2:19 gives us a view into her inner life.",
+  med:["After all the noise, the angels and the shepherds and the excitement, Luke turns quietly to Mary. “Mary treasured up all these things, pondering them in her heart.” The word for “treasured” means to keep safe, to protect something precious. The word for “pondering,” symballō, means literally to throw things together, to place them side by side and see how they fit.", "Mary had many pieces to put together: an angel's message, Elizabeth's blessing, Joseph's dream, a long journey, a stable, and shepherds talking about a sky full of angels. Not all of it made sense yet. Twelve years later Luke will tell us she still did not fully understand (2:50–51). But she did not throw away what she could not explain. She kept it, and she kept thinking about it in God's presence.", "Faith grows like that. We do not always see the whole picture, but we can treasure what God has shown us and wait for Him to make it clear. On this Christmas Eve, before the celebrations, take a moment to do what Mary did. Look back over this year. Place the moments side by side, the joys and the losses, and ask God to show you how He was there in all of them."],
+  ask:"Which moment from this year do you want to treasure and keep pondering before God?",
+  pray:"Faithful God, quiet my heart tonight. Help me remember Your goodness and treasure Your work in my life. Amen.",
+  step:"Tonight, sit quietly for ten minutes and write down three things God has done for you this year."},
+ {d:25,title:"The Word Became Flesh",ref:"John 1:1–18 · Luke 2:1–20",means:"Jesus Christ, God's Son, comes into the world to dwell among us.",scene:"nativity",
+  lines:["The promise made in a garden is kept in a stable.","God's own Son has come to live among us.","Merry Christmas. Immanuel, God with us."],
+  mv:"And the Word became flesh and dwelt among us, and we have seen his glory, glory as of the only Son from the Father, full of grace and truth.",mvref:"John 1:14",
+  bg:"Luke tells the Christmas story from earth: an emperor, a census, a manger and shepherds. John tells it from eternity: “In the beginning was the Word.” Read together, they show both sides of the incarnation, the eternal Son and the newborn child.",
+  med:["Luke told the story from earth: an emperor, a census, a manger, shepherds. John tells the same story from eternity. “In the beginning was the Word.” The child in the manger is the same Word through whom all things were made. The One who holds the stars in place was held in Mary's arms.", "“The Word became flesh and dwelt among us.” The verb John uses, skēnoō, means “to pitch a tent.” It recalls the tabernacle in the wilderness, where God's glory came down to live among His people. Now God has pitched His tent in a human body. He did not visit humanity from a distance. He became one of us, hungry, tired, able to suffer and to die.", "Long ago Moses asked to see God's glory, and God passed by proclaiming that He is “abounding in steadfast love and faithfulness” (Exodus 34:6). John says that in Jesus we have finally seen that glory, “full of grace and truth.” Every promise of this Advent, from the garden to Abraham to David to Bethlehem, pointed here. Christmas is not only a memory of something beautiful. It is God's answer to our deepest need: God with us."],
+  ask:"How will you welcome Jesus today, not only as a story but as God with you?",
+  pray:"Jesus, Word made flesh, thank You for coming to live among us. Be born in my heart today, and fill this day with Your grace and truth. Amen.",
+  step:"Read Luke 2:1–20 aloud with family or friends today, then share one thing you learned in this study."}
+];
+
+/* ---------- state ---------- */
+const $ = s => document.querySelector(s);
+const store = { get(k, f) { try { const v = localStorage.getItem(k); return v == null ? f : JSON.parse(v); } catch (e) { return f; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+let done = store.get('advent26-done', {}), peek = store.get('advent26-peek', false), ans = store.get('advent26-ans', {}), jour = store.get('advent26-journal', {}), drafts = store.get('advent26-draft', {});
+for (const k in ans) if (ans[k] && typeof ans[k] === 'string' && !jour[k]) { jour[k] = [{ t: Date.now(), text: ans[k] }]; }
+store.set('advent26-journal', jour);
+const now = new Date(), MON = now.getMonth(), DAY = now.getDate();
+const openTo = MON === 11 ? DAY : 25;          /* December: open up to today; any other month: all open */
+const isOpen = d => peek || d <= openTo;
+let cur = null, li = 0;
+
+/* ---------- drawing: a cinematic first-century Judea ---------- */
+let SUN = { x: 900, y: 150 }, MODE = 'day', LT = [], FX = null;
+function rng(seed) { let a = seed >>> 0; return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const f1 = n => Math.round(n * 10) / 10;
+const TONE = {
+  day: { sky: ['#5b88b8', '#a9c4d6', '#e9dcc0'], haze: '#e4e2d4', far: '#9fa8ae', cloud: '1 .99 .97', shade: '.92 .9 .95', grade: ['#2b5566', '#d08a44'], light: '#fff4dc' },
+  gold: { sky: ['#5d78a0', '#d9a978', '#f7d59a'], haze: '#f2d3a0', far: '#b49a86', cloud: '1 .9 .74', shade: '.78 .62 .6', grade: ['#3a3c6a', '#e8903a'], light: '#ffe2a8' },
+  dawn: { sky: ['#232c5e', '#a0648a', '#f4b47a'], haze: '#eaa58a', far: '#7a5f7a', cloud: '1 .78 .66', shade: '.55 .4 .55', grade: ['#2a2a60', '#f08a50'], light: '#ffd0a0' },
+  night: { sky: ['#050a22', '#14204e', '#2c3466'], haze: '#2a3466', far: '#1c2348', cloud: '.5 .56 .75', shade: '.2 .22 .35', grade: ['#0a1a50', '#c06a2a'], light: '#ffc070' },
+  cave: { sky: ['#1a0f08', '#2a1a10', '#3a2414'], haze: '#3a2414', far: '#2a1a10', cloud: '0 0 0', shade: '0 0 0', grade: ['#1a1040', '#e08a3a'], light: '#ffc070' }
+};
+function makeDefs(seed) {
+  const t = TONE[MODE], az = SUN.x > 600 ? 320 : 220;
+  const cl = (id, c, o) => `<filter id="${id}" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".0024 .0085" numOctaves="5" seed="${seed + o}"/><feColorMatrix type="matrix" values="0 0 0 0 ${c.split(' ')[0]}  0 0 0 0 ${c.split(' ')[1]}  0 0 0 0 ${c.split(' ')[2]}  2.3 0 0 0 -1.15"/><feGaussianBlur stdDeviation="1.2"/></filter>`;
+  const lit = (id, freq, oct, sc, dc) => `<filter id="${id}" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="${freq}" numOctaves="${oct}" seed="${seed}" result="n"/><feDiffuseLighting in="n" surfaceScale="${sc}" diffuseConstant="${dc}" lighting-color="#fff" result="l"><feDistantLight azimuth="${az}" elevation="52"/></feDiffuseLighting><feComposite in="l" in2="SourceGraphic" operator="arithmetic" k1="1" result="c"/><feComposite in="c" in2="SourceAlpha" operator="in"/></filter>`;
+  return `<defs>
+ <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${t.sky[0]}"/><stop offset=".5" stop-color="${t.sky[1]}"/><stop offset=".76" stop-color="${t.sky[2]}"/></linearGradient>
+ <linearGradient id="skyFade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#fff" stop-opacity=".8"/><stop offset=".72" stop-color="#fff" stop-opacity="0"/></linearGradient>
+ <mask id="skyM"><rect width="1200" height="640" fill="url(#skyFade)"/></mask>
+ <linearGradient id="hazeG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${t.haze}" stop-opacity="0"/><stop offset=".45" stop-color="${t.haze}" stop-opacity=".75"/><stop offset="1" stop-color="${t.haze}" stop-opacity="0"/></linearGradient>
+ <linearGradient id="gradeG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${t.grade[0]}"/><stop offset="1" stop-color="${t.grade[1]}"/></linearGradient>
+ <radialGradient id="vig" cx=".5" cy=".55" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="${MODE === 'day' ? .45 : .7}"/></radialGradient>
+ <linearGradient id="shL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#140a04" stop-opacity=".55"/><stop offset=".62" stop-color="#140a04" stop-opacity="0"/></linearGradient>
+ <linearGradient id="shR" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#140a04" stop-opacity=".55"/><stop offset=".62" stop-color="#140a04" stop-opacity="0"/></linearGradient>
+ <linearGradient id="shB" x1="0" y1="0" x2="0" y2="1"><stop offset=".6" stop-color="#140a04" stop-opacity="0"/><stop offset="1" stop-color="#140a04" stop-opacity=".45"/></linearGradient>
+ <linearGradient id="trunk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4a3420"/><stop offset=".45" stop-color="#8a6a44"/><stop offset="1" stop-color="#3a2818"/></linearGradient>
+ <linearGradient id="cave" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#120a05"/><stop offset="1" stop-color="#3a2412"/></linearGradient>
+ <radialGradient id="glow"><stop offset="0" stop-color="#fff8dc" stop-opacity=".95"/><stop offset=".2" stop-color="#ffd98a" stop-opacity=".5"/><stop offset="1" stop-color="#f2b85c" stop-opacity="0"/></radialGradient>
+ <radialGradient id="glowW"><stop offset="0" stop-color="#ffffff" stop-opacity="1"/><stop offset=".3" stop-color="#fff6e0" stop-opacity=".45"/><stop offset="1" stop-color="#ffe6b8" stop-opacity="0"/></radialGradient>
+ <radialGradient id="warm"><stop offset="0" stop-color="#ffd890" stop-opacity="1"/><stop offset=".4" stop-color="#ec9840" stop-opacity=".45"/><stop offset="1" stop-color="#a04a20" stop-opacity="0"/></radialGradient>
+ <radialGradient id="sunG"><stop offset="0" stop-color="#fffaf0"/><stop offset=".06" stop-color="#fff2c8" stop-opacity=".95"/><stop offset=".3" stop-color="${t.light}" stop-opacity=".35"/><stop offset="1" stop-color="${t.light}" stop-opacity="0"/></radialGradient>
+ <radialGradient id="moonG"><stop offset="0" stop-color="#f4f2ea"/><stop offset=".08" stop-color="#e8ecf4" stop-opacity=".9"/><stop offset=".2" stop-color="#9fb0d8" stop-opacity=".25"/><stop offset="1" stop-color="#6070a0" stop-opacity="0"/></radialGradient>
+ ${cl('cloud', t.cloud, 0)}${cl('cloudS', t.shade, 0)}
+ <filter id="mw" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".006 .02" numOctaves="5" seed="${seed}"/><feColorMatrix type="matrix" values="0 0 0 0 .75  0 0 0 0 .8  0 0 0 0 1  1.6 0 0 0 -.85"/></filter>
+ ${lit('sand', '.018 .05', 4, 1.8, 1.2)}${lit('stone', '.05 .11', 4, 2.6, 1.25)}${lit('rock', '.012 .02', 5, 7, 1.3)}${lit('cloth', '.2 .02', 2, 1.2, 1.15)}
+ <filter id="ridge" x="-5%" y="-30%" width="110%" height="160%"><feTurbulence type="fractalNoise" baseFrequency=".008 .03" numOctaves="3" seed="${seed}" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="34" xChannelSelector="R" yChannelSelector="G"/></filter>
+ <filter id="leaf" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".12" numOctaves="2" seed="${seed}" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G"/></filter>
+ <filter id="soft" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="3.5"/></filter>
+ <filter id="dof" x="-5%" y="-10%" width="110%" height="120%"><feGaussianBlur stdDeviation="1.3"/></filter>
+ <filter id="ray" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9"/></filter>
+ <filter id="bloom" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+ <filter id="nite" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".26 .06 .02 0 0  .05 .28 .06 0 0  .06 .12 .52 0 .02  0 0 0 1 0"/></filter>
+ <filter id="dusk" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".78 .1 0 0 .02  .05 .58 .05 0 0  .08 .08 .62 0 .03  0 0 0 1 0"/></filter>
+ <filter id="lamp" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".66 .14 .02 0 .02  .07 .44 .04 0 0  .02 .06 .27 0 0  0 0 0 1 0"/></filter>
+</defs>`;
+}
+const wrap = (f, c) => f ? `<g filter="url(#${f})">${c}</g>` : c;
+function lights() { const s = LT.map(l => `<circle cx="${f1(l.x)}" cy="${f1(l.y)}" r="${f1(l.r)}" fill="url(#warm)" style="mix-blend-mode:screen"/>${l.d || ''}`).join(''); LT = []; return s; }
+const glow = (x, y, r, k) => { FX.glows.push([x, y, r, k || 1]); return ''; };
+
+/* sky, clouds, sun, moon, stars */
+function sky(seed) {
+  const t = TONE[MODE]; let s = `<rect width="1200" height="640" fill="url(#skyG)"/>`;
+  if (MODE === 'night') {
+    s += `<rect width="1200" height="640" filter="url(#mw)" opacity=".22" transform="rotate(-24 600 320)" mask="url(#skyM)"/>`;
+    const r = rng(seed); for (let i = 0; i < 380; i++) { const rr = r() < .05 ? 1.6 : .35 + r() * .8, c = ['#ffffff', '#dfe6ff', '#fff1d8'][i % 3]; s += `<circle cx="${(r() * 1200) | 0}" cy="${(r() * 440) | 0}" r="${rr.toFixed(2)}" fill="${c}" opacity="${(.3 + r() * .7).toFixed(2)}"/>`; }
+    s += `<rect width="1200" height="640" filter="url(#cloud)" opacity=".18" mask="url(#skyM)"/>`;
+  } else if (MODE !== 'cave') {
+    s += `<circle cx="${SUN.x}" cy="${SUN.y}" r="620" fill="url(#sunG)"/>`;
+    s += `<g mask="url(#skyM)"><rect y="10" width="1200" height="640" filter="url(#cloudS)" opacity=".75"/><rect width="1200" height="640" filter="url(#cloud)" opacity=".9"/></g>`;
+  }
+  return s;
+}
+function rays(n, op) {
+  if (MODE === 'night' || MODE === 'cave') return '';
+  const r = rng(n || 3), base = Math.atan2(560 - SUN.y, 600 - SUN.x); let d = '';
+  for (let i = 0; i < 9; i++) { const a = base + (r() - .5) * 1.3, w = .02 + r() * .05, L = 1500; d += `<path d="M${SUN.x} ${SUN.y}L${f1(SUN.x + Math.cos(a - w) * L)} ${f1(SUN.y + Math.sin(a - w) * L)}L${f1(SUN.x + Math.cos(a + w) * L)} ${f1(SUN.y + Math.sin(a + w) * L)}Z" fill="${TONE[MODE].light}" opacity="${(.08 + r() * .14).toFixed(2)}"/>`; }
+  return `<g filter="url(#ray)" style="mix-blend-mode:screen" opacity="${op || .9}">${d}</g>`;
+}
+function grade() {
+  return `<rect width="1200" height="640" fill="url(#gradeG)" opacity="${MODE === 'night' ? .18 : .3}" style="mix-blend-mode:soft-light"/><rect width="1200" height="640" fill="url(#vig)"/>`;
+}
+function star(x, y, k) {
+  const L = 16 + k * 40; glow(x, y, 80 + k * 200, .5 + k * .6);
+  return `<g transform="translate(${x} ${y})"><circle r="${f1(40 + k * 120)}" fill="url(#glowW)" opacity="${(.4 + k * .5).toFixed(2)}"/>
+  <g filter="url(#bloom)" opacity=".9"><path d="M0 ${-L * 1.6}L${L * .08} ${-L * .08}L${L * 1.3} 0L${L * .08} ${L * .08}L0 ${L * 2.6}L${-L * .08} ${L * .08}L${-L * 1.3} 0L${-L * .08} ${-L * .08}Z" fill="#fff"/></g>
+  <path d="M0 ${-L}L${L * .06} ${-L * .06}L${L * .8} 0L${L * .06} ${L * .06}L0 ${L * 1.7}L${-L * .06} ${L * .06}L${-L * .8} 0L${-L * .06} ${-L * .06}Z" fill="#fffdf6"/><circle r="${f1(L * .14)}" fill="#fff"/></g>`;
+}
+const moon = (x, y) => `<circle cx="${x}" cy="${y}" r="260" fill="url(#moonG)"/><circle cx="${x}" cy="${y}" r="17" fill="#f3f1e8"/><circle cx="${x + 5}" cy="${y - 4}" r="4" fill="#d9d6cc" opacity=".6"/><circle cx="${x - 6}" cy="${y + 5}" r="3" fill="#d9d6cc" opacity=".5"/>`;
+
+/* terrain */
+function land(seed) {
+  const t = TONE[MODE], r = rng(seed); let s = '';
+  s += `<path d="M0 452L90 418L190 436L300 398L420 426L540 402L660 430L780 396L900 424L1020 400L1120 420L1200 408V540H0Z" fill="${t.far}" filter="url(#ridge)" opacity=".85"/>`;
+  s += `<rect y="380" width="1200" height="140" fill="url(#hazeG)"/>`;
+  s += `<g filter="url(#dof)"><path d="M0 468Q180 428 400 455T820 438T1200 452V640H0Z" fill="#cdb488" filter="url(#sand)"/>`;
+  for (let i = 0; i < 40; i++) { const x = r() * 1200, y = 455 + r() * 50, w = 4 + r() * 8; s += `<ellipse cx="${x | 0}" cy="${(y + w * .4) | 0}" rx="${f1(w * 1.4)}" ry="${f1(w * .3)}" fill="#3a2a14" opacity=".25"/><ellipse cx="${x | 0}" cy="${y | 0}" rx="${f1(w)}" ry="${f1(w * .6)}" fill="${['#6f7a45', '#5f6a3a', '#7e8650'][i % 3]}"/>`; }
+  s += `</g><rect y="440" width="1200" height="60" fill="url(#hazeG)" opacity=".5"/>`;
+  s += `<path d="M0 510Q260 474 560 502T1200 488V640H0Z" fill="#b8996a" filter="url(#sand)"/>`;
+  s += `<path d="M0 565Q380 534 780 560T1200 552V640H0Z" fill="#a0814f" filter="url(#sand)"/>`;
+  s += `<path d="M0 612Q420 594 820 612T1200 606V640H0Z" fill="#86683b" filter="url(#sand)"/>`;
+  let st = '', gr = '';
+  for (let i = 0; i < 70; i++) { const x = r() * 1200, y = 520 + r() * 120, w = 1.5 + (y - 500) / 120 * 5 * r(); st += `<ellipse cx="${f1(x + w * .5)}" cy="${f1(y + w * .35)}" rx="${f1(w * 1.3)}" ry="${f1(w * .35)}" fill="#2a1a0a" opacity=".35"/><ellipse cx="${f1(x)}" cy="${f1(y)}" rx="${f1(w)}" ry="${f1(w * .62)}" fill="${['#cdb894', '#b49a72', '#d8c6a2'][i % 3]}"/>`; }
+  for (let i = 0; i < 46; i++) { const x = r() * 1200, y = 530 + r() * 110, h = 6 + (y - 520) / 110 * 14 * (.5 + r()); let d = ''; for (let k = 0; k < 6; k++) { const a = (k - 2.5) * .22 + (r() - .5) * .2; d += `M${f1(x)} ${f1(y)}q${f1(Math.sin(a) * h * .4)} ${f1(-h * .5)} ${f1(Math.sin(a) * h)} ${f1(-h * Math.cos(a))}`; } gr += `<path d="${d}" stroke="${['#7d7c3e', '#9a8a4a', '#6a6a34'][i % 3]}" stroke-width="1.4" fill="none"/>`; }
+  return s + st + gr;
+}
+const road = d => `<path d="${d}" stroke="#d6bd8e" stroke-width="40" fill="none" stroke-linecap="round" filter="url(#sand)"/><path d="${d}" stroke="#a88a5a" stroke-width="44" fill="none" stroke-linecap="round" opacity=".25" stroke-dasharray="2 10"/>`;
+
+/* architecture */
+function castShadow(x0, x1, y, h, sharp) {
+  const side = SUN.x > (x0 + x1) / 2 ? 1 : -1, L = h * (MODE === 'gold' ? 1.1 : .55), up = h * .12;
+  return `<path d="M${f1(x0)} ${y}L${f1(x1)} ${y}L${f1(x1 - side * L)} ${f1(y - up)}L${f1(x0 - side * L)} ${f1(y - up)}Z" fill="#1e1206" opacity="${MODE === 'night' ? .12 : .32}" filter="url(#soft)"/>`;
+}
+function building(x, y, w, h, o) {
+  o = o || {}; const d = w * .2, st = o.stone || '#e3cfa6', sideLit = SUN.x > x + w;
+  const sd = sideLit ? '#ecdab4' : '#b2956a', fr = sideLit ? '#c8ad80' : st;
+  let s = castShadow(x, x + w + d, y, h) + `<g>`;
+  s += `<path d="M${x + w} ${y}L${f1(x + w + d)} ${f1(y - d * .45)}V${f1(y - h - d * .45)}L${x + w} ${y - h}Z" fill="${sd}" filter="url(#stone)"/>`;
+  s += `<rect x="${x}" y="${y - h}" width="${w}" height="${h}" fill="${fr}" filter="url(#stone)"/>`;
+  s += `<path d="M${x} ${y - h}H${x + w}L${f1(x + w + d)} ${f1(y - h - d * .45)}H${f1(x + d)}Z" fill="#efe0bc" filter="url(#stone)"/>`;
+  s += `<path d="M${x - 2} ${y - h}V${y - h - 9}H${x + w + 2}V${y - h}Z" fill="${fr}" filter="url(#stone)"/>`;
+  for (let i = 0; i < Math.floor(w / 34); i++) { const bx = x + 14 + i * 34; s += `<rect x="${bx}" y="${y - h + 8}" width="9" height="7" fill="#5a3e22"/><path d="M${bx} ${y - h + 15}l9 0l-4 12h-5z" fill="#1e1206" opacity=".25"/>`; }
+  s += `<rect x="${x}" y="${y - h}" width="${w}" height="${h}" fill="url(#shB)"/>`;
+  const r = rng((x * 3 + h) | 0); for (let i = 0; i < 3; i++) s += `<ellipse cx="${f1(x + w * (.15 + r() * .7))}" cy="${f1(y - h * (.2 + r() * .6))}" rx="${f1(8 + r() * 20)}" ry="${f1(5 + r() * 10)}" fill="${r() < .5 ? '#f3e6c6' : '#a98b5e'}" opacity=".35" filter="url(#soft)"/>`;
+  const dw = Math.min(w * .24, 44), dh = Math.min(h * .55, 80), dx = x + w * (o.dx == null ? .5 : o.dx) - dw / 2;
+  const door = `<path d="M${f1(dx)} ${y}V${f1(y - dh + dw / 2)}A${f1(dw / 2)} ${f1(dw / 2)} 0 0 1 ${f1(dx + dw)} ${f1(y - dh + dw / 2)}V${y}Z" fill="${o.lit ? '#f0a850' : '#1c120a'}"/>`;
+  s += `<path d="M${f1(dx - 6)} ${y}V${f1(y - dh + dw / 2)}A${f1(dw / 2 + 6)} ${f1(dw / 2 + 6)} 0 0 1 ${f1(dx + dw + 6)} ${f1(y - dh + dw / 2)}V${y}" fill="none" stroke="#cdb489" stroke-width="7" filter="url(#stone)"/>` + door;
+  if (!o.lit) s += `<path d="M${f1(dx + dw * .55)} ${y}V${f1(y - dh + dw * .45)}L${f1(dx + dw)} ${f1(y - dh + dw * .55)}V${y}Z" fill="#6a4a2a"/><path d="M${f1(dx + dw * .7)} ${f1(y - dh * .55)}v${f1(dh * .3)}" stroke="#3a2614" stroke-width="2"/>`;
+  else LT.push({ x: dx + dw / 2, y: y - dh * .45, r: dh * 1.7, d: door });
+  const wins = o.wins == null ? 2 : o.wins;
+  for (let i = 0; i < wins; i++) { const wx = x + w * (i ? .76 : .13), wy = y - h * .74, ww = Math.min(w * .09, 13); const win = `<rect x="${f1(wx)}" y="${f1(wy)}" width="${f1(ww)}" height="${f1(ww * 1.3)}" fill="${o.lit ? '#f0b458' : '#1c120a'}"/>`; s += `<rect x="${f1(wx - 2)}" y="${f1(wy + ww * 1.3)}" width="${f1(ww + 4)}" height="3" fill="#cdb489"/>` + win; if (o.lit) LT.push({ x: wx + ww / 2, y: wy + ww * .6, r: ww * 3.5, d: win }); }
+  if (o.awn) { s += `<path d="M${f1(dx - 30)} ${f1(y - dh + 24)}H${f1(dx + dw + 30)}" stroke="#000" stroke-opacity=".25" stroke-width="10" filter="url(#soft)"/><path d="M${f1(dx - 20)} ${f1(y - dh - 6)}H${f1(dx + dw + 20)}L${f1(dx + dw + 32)} ${f1(y - dh + 22)}Q${f1(dx + dw / 2)} ${f1(y - dh + 30)} ${f1(dx - 32)} ${f1(y - dh + 22)}Z" fill="${o.awn}" filter="url(#cloth)"/><path d="M${f1(dx - 28)} ${f1(y - dh + 22)}V${y}M${f1(dx + dw + 28)} ${f1(y - dh + 22)}V${y}" stroke="#5a3e22" stroke-width="3.5"/>`; }
+  if (o.stairs) for (let i = 0; i < 7; i++) s += `<rect x="${f1(x - 14 - i * 9)}" y="${f1(y - h + i * (h / 7))}" width="${f1(14 + i * 9)}" height="${f1(h / 7)}" fill="${i % 2 ? st : '#c4a678'}" filter="url(#stone)"/>`;
+  if (o.cloth) s += `<path d="M${f1(x + w * .2)} ${y - h - 8}Q${f1(x + w * .4)} ${y - h + 14} ${f1(x + w * .62)} ${y - h - 8}" stroke="${o.cloth}" stroke-width="7" fill="none"/><path d="M${f1(x + w * .3)} ${y - h + 3}l6 26l10 -24z" fill="#e8dcc0"/>`;
+  if (o.jars) s += `<g><ellipse cx="${x + w * .2}" cy="${y - 2}" rx="20" ry="4" fill="#1e1206" opacity=".3"/><path d="M${x + w * .2 - 10} ${y}q-6 -22 4 -30h12q10 8 4 30z" fill="#a8653a"/><path d="M${x + w * .2 + 4} ${y}q-6 -22 4 -30h4q10 8 4 30z" fill="#1e1206" opacity=".25"/></g>`;
+  return s + '</g>';
+}
+function village(x, y, s, o) {
+  o = o || {}; const r = rng((x * 7 + y) | 0), cols = ['#e3cfa6', '#d9c29a', '#e8d6b0', '#d2b88c'];
+  let out = `<g transform="translate(${x} ${y}) scale(${s})" filter="url(#dof)">`;
+  const hs = [[-150, 70, 52], [-90, 80, 74], [-20, 60, 96], [30, 90, 62], [110, 66, 80], [170, 58, 46], [-60, 50, 40], [70, 44, 36]];
+  hs.forEach(([hx, w, h], i) => out += building(hx, i > 5 ? 22 : 0, w, h, { stone: cols[i % 4], wins: 1 + (r() < .5 ? 1 : 0), lit: o.lit && r() < .8, dx: .3 + r() * .4 }));
+  if (o.palm !== false) out += palm(-175, 6, .6, 11) + palm(230, 4, .55, 12);
+  return out + `</g><rect x="${x - 260 * s}" y="${y - 120 * s}" width="${520 * s}" height="${150 * s}" fill="url(#hazeG)" opacity=".35"/>`;
+}
+
+/* vegetation */
+function frond(x0, y0, cx, cy, x1, y1, L, col) {
+  let d = '';
+  for (let t = .06; t <= 1; t += .04) {
+    const u = 1 - t, px = u * u * x0 + 2 * u * t * cx + t * t * x1, py = u * u * y0 + 2 * u * t * cy + t * t * y1;
+    const tx = 2 * u * (cx - x0) + 2 * t * (x1 - cx), ty = 2 * u * (cy - y0) + 2 * t * (y1 - cy), a0 = Math.atan2(ty, tx), len = L * (1 - t * .6);
+    for (const sg of [1, -1]) { const a = a0 + sg * .95; const lx = Math.cos(a) * len, ly = Math.sin(a) * len + len * .7; d += `M${f1(px)} ${f1(py)}q${f1(lx * .45)} ${f1(ly * .15)} ${f1(lx)} ${f1(ly)}`; }
+  }
+  return `<path d="M${x0} ${y0}Q${f1(cx)} ${f1(cy)} ${f1(x1)} ${f1(y1)}" stroke="${col}" stroke-width="3" fill="none"/><path d="${d}" stroke="${col}" stroke-width="2.3" fill="none" stroke-linecap="round"/>`;
+}
+function palm(x, y, s, seed) {
+  const r = rng(seed || (x | 0)), lean = (r() - .5) * 50, tx = 14 + lean, ty = -200;
+  let o = `<g transform="translate(${x} ${y}) scale(${s})">` + `<ellipse cx="${-60 * (SUN.x > x ? 1 : -1)}" cy="2" rx="90" ry="8" fill="#1e1206" opacity=".25" filter="url(#soft)"/>`;
+  o += `<path d="M-9 0Q${lean * .2 - 12} -100 ${tx - 6} ${ty}L${tx + 6} ${ty}Q${lean * .2 + 8} -100 9 0Z" fill="url(#trunk)"/>`;
+  for (let i = 1; i < 16; i++) { const t = i / 16, px = (1 - t) * (1 - t) * 0 + 2 * (1 - t) * t * (lean * .2) + t * t * tx; o += `<path d="M${f1(px - 9 + t * 3)} ${f1(-t * 200)}q9 -5 ${f1(18 - t * 6)} 0" stroke="#3a2818" stroke-width="2" fill="none" opacity=".7"/>`; }
+  const cols = ['#3f5a24', '#4f6c2c', '#5f7d34', '#6f8c3c', '#557230'];
+  const fr = [[-170, 70], [-140, 20], [-95, -15], [-45, -40], [5, -48], [50, -38], [100, -10], [145, 25], [175, 75], [-110, 90], [120, 95]];
+  fr.forEach(([dx, dy], i) => { const ex = tx + dx, ey = ty + dy + 30; o += frond(tx, ty, tx + dx * .45, ty + dy - 40, ex, ey, 20 - Math.abs(dx) * .03, cols[i % 5]); });
+  o += `<g><circle cx="${tx - 8}" cy="${ty + 12}" r="7" fill="#b06a2a"/><circle cx="${tx + 4}" cy="${ty + 16}" r="7" fill="#9a5a24"/><circle cx="${tx + 12}" cy="${ty + 8}" r="6" fill="#c27a34"/></g>`;
+  return o + '</g>';
+}
+function olive(x, y, s, seed) {
+  const r = rng(seed || (x | 0)), side = SUN.x > x ? 1 : -1;
+  let o = `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="${-50 * side}" cy="2" rx="80" ry="9" fill="#1e1206" opacity=".3" filter="url(#soft)"/>`;
+  o += `<path d="M-14 0Q-20 -30 -2 -52Q-16 -70 -4 -92L6 -92Q2 -74 12 -58Q30 -68 34 -86L42 -84Q40 -60 16 -44Q8 -24 14 0Z" fill="url(#trunk)"/>`;
+  let blobs = '';
+  for (let i = 0; i < 70; i++) { const a = r() * Math.PI * 2, rr = Math.sqrt(r()), bx = Math.cos(a) * 62 * rr, by = -112 + Math.sin(a) * 34 * rr, lit = (bx * side + (-by - 112) * .4) / 60; blobs += `<circle cx="${f1(bx)}" cy="${f1(by)}" r="${f1(7 + r() * 9)}" fill="${lit > .3 ? '#a7ae7c' : lit > -.2 ? '#7f8a55' : '#55603a'}"/>`; }
+  return o + `<g filter="url(#leaf)">${blobs}</g></g>`;
+}
+
+/* people */
+function manger(x, y, s) {
+  glow(x, y - 40 * s, 140 * s, 1);
+  let straw = ''; const r = rng(7); for (let i = 0; i < 40; i++) { const a = r() * 6.28, L = 8 + r() * 16, sx = (r() - .5) * 110; straw += `<path d="M${f1(sx)} ${f1(-36 - r() * 6)}l${f1(Math.cos(a) * L)} ${f1(Math.sin(a) * L * .4)}" stroke="${['#e8c66a', '#c9a24a', '#f3dc8a'][i % 3]}" stroke-width="1.6"/>`; }
+  return `<g transform="translate(${x} ${y}) scale(${s})"><circle cx="0" cy="-40" r="150" fill="url(#glow)" style="mix-blend-mode:screen"/><ellipse cx="0" cy="4" rx="80" ry="8" fill="#000" opacity=".4" filter="url(#soft)"/><path d="M-62 -36L62 -36L52 2L-52 2Z" fill="#c9b08a" filter="url(#stone)"/><path d="M-62 -36L62 -36L52 2L-52 2Z" fill="url(#shB)"/>${straw}<ellipse cx="2" cy="-46" rx="32" ry="13" fill="#f6eedb"/><path d="M-20 -46q20 -10 50 0" stroke="#d8ccb0" stroke-width="2" fill="none"/><circle cx="-24" cy="-50" r="9.5" fill="#c99a72"/><circle cx="-24" cy="-50" r="16" fill="url(#glowW)" opacity=".6"/></g>`;
+}
+function caveStable(x, y, w, h) {
+  const op = `M${x - w * .32} ${y}V${y - h * .46}Q${x} ${y - h * .9} ${x + w * .32} ${y - h * .46}V${y}Z`;
+  LT.push({ x, y: y - h * .3, r: w * .8, d: `<path d="${op}" fill="url(#cave)"/><path d="${op}" fill="url(#warm)" opacity=".95"/>` });
+  return `<path d="M${x - w} ${y}Q${x - w * .98} ${y - h * 1.1} ${x - w * .2} ${y - h * 1.15}Q${x + w * .6} ${y - h * 1.25} ${x + w} ${y - h * .4}L${x + w * 1.1} ${y}Z" fill="#c4a87a" filter="url(#rock)"/><path d="M${x - w} ${y}Q${x - w * .98} ${y - h * 1.1} ${x - w * .2} ${y - h * 1.15}Q${x + w * .6} ${y - h * 1.25} ${x + w} ${y - h * .4}L${x + w * 1.1} ${y}Z" fill="url(#shB)"/>`
+    + `<path d="${op}" fill="url(#cave)"/><path d="M${x - w * .4} ${y - h * .48}H${x + w * .4}" stroke="#4a3220" stroke-width="13"/><path d="M${x - w * .4} ${y - h * .44}H${x + w * .4}" stroke="#000" stroke-opacity=".3" stroke-width="6"/>` + olive(x + w * .95, y - h * .35, .7, 5) + `<path d="M${x - w * .9} ${y - h * .6}q20 -30 50 -20" stroke="#6b7a3e" stroke-width="3" fill="none"/>`;
+}
+function lamp(x, y, s) { FX.flames.push([x + 6 * s, y - 9 * s, 70 * s]); LT.push({ x: x + 6 * s, y: y - 10 * s, r: 110 * s, d: `<path d="M${x - 12 * s} ${y}q${12 * s} ${9 * s} ${24 * s} 0l${4 * s} ${-4 * s}h${-30 * s}z" fill="#9a5a30"/><path d="M${x + 6 * s} ${y - 3 * s}c${4 * s} ${-6 * s} ${4 * s} ${-11 * s} 0 ${-17 * s}c${-4 * s} ${6 * s} ${-4 * s} ${11 * s} 0 ${17 * s}z" fill="#ffe2a0"/>` }); return ''; }
+function fire(x, y) { FX.flames.push([x, y - 26, 240]); FX.embers.push([x, y - 30]); LT.push({ x, y: y - 24, r: 260, d: `<path d="M${x - 30} ${y + 2}l60 -8M${x - 26} ${y - 6}l52 10" stroke="#3a2414" stroke-width="8" stroke-linecap="round"/><path d="M${x} ${y - 54}c18 20 20 40 0 50c-20 -10 -18 -30 0 -50z" fill="#ff9a3a"/><path d="M${x} ${y - 30}c9 11 9 20 0 26c-9 -6 -9 -15 0 -26z" fill="#fff2b8"/>` }); return ''; }
+function colonnade(x, y, n) {
+  let s = castShadow(x, x + n * 90 + 20, y, 140) + `<rect x="${x}" y="${y - 196}" width="${n * 90 + 20}" height="30" fill="#ece0c0" filter="url(#stone)"/><rect x="${x}" y="${y - 166}" width="${n * 90 + 20}" height="8" fill="#000" opacity=".2"/>`;
+  for (let i = 0; i <= n; i++) s += `<rect x="${x + i * 90}" y="${y - 164}" width="22" height="164" fill="#e6d4ac" filter="url(#stone)"/><rect x="${x + i * 90}" y="${y - 164}" width="22" height="164" fill="url(#shL)"/><rect x="${x + i * 90 - 5}" y="${y - 172}" width="32" height="10" fill="#d9c49a" filter="url(#stone)"/><rect x="${x + i * 90 - 4}" y="${y - 10}" width="30" height="10" fill="#cbb48a"/>`;
+  return s;
+}
+/* ---------- living figures: jointed, animated people and animals ---------- */
+let RIG = [], FID = 0;
+const TM = { night: [.66, .14, .02, .07, .44, .04, .02, .06, .27], cave: [.7, .15, .02, .08, .48, .04, .02, .06, .28], dawn: [.82, .1, 0, .05, .62, .05, .08, .08, .64] };
+function tint(hex) {
+  const m = TM[MODE]; if (!m) return hex;
+  const n = parseInt(hex.slice(1), 16), r = n >> 16 & 255, g = n >> 8 & 255, b = n & 255, c = v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0');
+  return '#' + c(m[0] * r + m[1] * g + m[2] * b + 8) + c(m[3] * r + m[4] * g + m[5] * b) + c(m[6] * r + m[7] * g + m[8] * b);
+}
+const figDefs = () => `<defs>
+ <linearGradient id="fL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#120804" stop-opacity=".5"/><stop offset=".6" stop-color="#120804" stop-opacity="0"/></linearGradient>
+ <linearGradient id="fR" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#120804" stop-opacity=".5"/><stop offset=".6" stop-color="#120804" stop-opacity="0"/></linearGradient>
+ <linearGradient id="fB" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="#120804" stop-opacity="0"/><stop offset="1" stop-color="#120804" stop-opacity=".35"/></linearGradient>
+ <radialGradient id="fS"><stop offset="0" stop-color="#140a04" stop-opacity=".55"/><stop offset="1" stop-color="#140a04" stop-opacity="0"/></radialGradient>
+ <radialGradient id="aG"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".3" stop-color="#fff6e0" stop-opacity=".4"/><stop offset="1" stop-color="#ffe6b8" stop-opacity="0"/></radialGradient>
+</defs>`;
+const P = n => Math.round(n * 100) / 100;
+
+/* a person, drawn facing right in a 100-unit-tall frame, feet at 0 */
+function F(x, y, h, o) {
+  o = Object.assign({ pose: 'stand', dir: 1 }, o);
+  const id = 'q' + (FID++), dir = o.dir, s = h / 100, lit = (SUN.x > x ? 1 : -1) * dir, sh = lit > 0 ? 'fL' : 'fR';
+  const C = k => tint(k);
+  const skin = C(o.skin || '#a8714a'), skinD = C('#7a4a2c'), hair = C(o.old ? '#cfc8ba' : (o.hair || '#2a1a10')), tun = C(o.robe || '#c9b38c'), man = o.mantle ? C(o.mantle) : null, belt = C(o.belt || '#5a3a22'), cloth = o.head ? C(o.head) : null, sand = C('#4a2e18');
+  const long = o.long || o.veil, hem = long ? -3 : -22, kneel = o.pose === 'kneel' || o.pose === 'ride', dy = kneel ? 24 : 0;
+  let g = `<g id="${id}r" transform="translate(${x} ${y}) scale(${P(s * dir)} ${P(s)})">`;
+  const shx = -(SUN.x > x ? 1 : -1) * dir * (MODE === 'gold' ? 34 : 16);
+  g += `<ellipse cx="${shx}" cy="0" rx="${MODE === 'gold' ? 46 : 30}" ry="4.5" fill="url(#fS)"/>`;
+  if (!kneel) for (const k of [0, 1]) {
+    const hx = k ? 4 : -4;
+    g += `<g id="${id}l${k}" transform="rotate(0 ${hx} -50)"><path d="M${hx - 2.8} -50L${hx + 2.8} -50L${hx + 2.3} -6L${hx - 2.1} -6Z" fill="${k ? skin : skinD}"/><path d="M${hx - 1} -26q2.6 4 2.2 10" stroke="${skinD}" stroke-width=".7" fill="none" opacity=".6"/><path d="M${hx - 2.6} -6.5L${hx + 4} -6L${hx + 7} -2.5Q${hx + 7.5} 0 ${hx + 5} .3L${hx - 2.8} .3Z" fill="${skin}"/><path d="M${hx - 3} -.6H${hx + 7}V.8H${hx - 3}Z" fill="${sand}"/><path d="M${hx - 2.6} -6L${hx + 3} -2M${hx + 2} -6.5L${hx - 2} -2" stroke="${sand}" stroke-width=".9"/></g>`;
+  }
+  g += `<g id="${id}b"><g transform="translate(0 ${dy})">`;
+  const arm = (k, sx) => {
+    const sl = k ? tun : C(o.robe2 || o.robe || '#c9b38c'), dk = k ? '' : `<path d="M-3.2 0L3.2 0L2.6 16L-2.6 16Z" fill="#000" opacity=".22"/>`;
+    return `<g id="${id}a${k}" transform="translate(${sx} -81) rotate(0)"><path d="M-3.4 0L3.4 0L2.8 16.5L-2.8 16.5Z" fill="${sl}"/>${dk}<g id="${id}f${k}" transform="translate(0 16) rotate(0)"><path d="M-2.8 0L2.8 0L2.4 8L-2.4 8Z" fill="${sl}"/><path d="M-2.4 8L-1.8 8.4M2.4 8" stroke="#000" stroke-opacity=".2"/><path d="M-1.9 8L1.9 8L1.5 14.5L-1.5 14.5Z" fill="${skin}"/><path d="M-2 14C-2.4 18 -.5 19.5 .4 19.4C2.2 19.2 2.6 16 1.8 14Z" fill="${skin}"/><path d="M1.6 14.6l1.8 2.4" stroke="${skin}" stroke-width="1.2" stroke-linecap="round"/>${k && o.staff ? `<g id="${id}s"><path d="M1 -22V96" stroke="${C('#5a3e22')}" stroke-width="2.1" stroke-linecap="round"/><path d="M1 -22q.4 -6 5 -6" stroke="${C('#5a3e22')}" stroke-width="2.1" fill="none"/></g>` : ''}${k && o.tablet ? `<g transform="translate(4 8) rotate(-8)"><rect x="-1" y="-15" width="30" height="20" rx="1" fill="${C('#e2d3ae')}" stroke="${C('#6a4e2e')}" stroke-width="1.2"/><text x="14" y="-6.5" text-anchor="middle" font-family="Cormorant Garamond,serif" font-style="italic" font-size="5.6" fill="#3a2716">His name</text><text x="14" y="-.5" text-anchor="middle" font-family="Cormorant Garamond,serif" font-style="italic" font-size="5.6" fill="#3a2716">is John</text></g>` : ''}${k && o.spear ? `<g id="${id}s"><path d="M1 -40V96" stroke="${C('#4a3220')}" stroke-width="1.6"/><path d="M1 -52l2.4 11h-4.8z" fill="${C('#cfcfcf')}"/></g>` : ''}</g></g>`;
+  };
+  g += arm(0, -9 * 1);
+  /* skirt */
+  if (kneel) g += `<g id="${id}k"><path d="M-13.5 -56Q-22 -36 -24 -26Q-26 -22 -20 -22L24 -22Q28 -22 25 -27Q20 -38 13.5 -56Z" fill="${tun}"/><path d="M-6 -50Q-10 -36 -12 -22M4 -50Q8 -36 12 -22" stroke="#000" stroke-opacity=".18" stroke-width="1" fill="none"/><path d="M-13.5 -56Q-22 -36 -24 -26Q-26 -22 -20 -22L24 -22Q28 -22 25 -27Q20 -38 13.5 -56Z" fill="url(#${sh})"/><path d="M18 -23l9 0q2 2 -1 2.4h-9z" fill="${skin}"/></g>`;
+  else g += `<g id="${id}k" transform="skewX(0)"><path d="M-13.5 -56Q0 -53 13.5 -56L${long ? 17 : 15.5} ${hem}Q8 ${hem + 1.8} 0 ${hem + .6}Q-8 ${hem + 1.8} -${long ? 17 : 15.5} ${hem}Z" fill="${tun}"/><path d="M-5 -54Q-7 -38 -9 ${hem}M3 -54Q4 -36 6 ${hem}M10 -55Q12 -40 13 ${hem}" stroke="#000" stroke-opacity=".17" stroke-width="1" fill="none"/><path d="M-13.5 -56Q0 -53 13.5 -56L${long ? 17 : 15.5} ${hem}L-${long ? 17 : 15.5} ${hem}Z" fill="url(#${sh})"/><path d="M-${long ? 17 : 15.5} ${hem}Q0 ${hem + 2.4} ${long ? 17 : 15.5} ${hem}" stroke="#000" stroke-opacity=".25" stroke-width="1" fill="none" stroke-dasharray="1.5 1"/>${man && !o.veil ? `<path d="M-14 -56L-17 ${hem + 4}L-9 ${hem + 6}L-6 -54Z" fill="${man}"/><path d="M-14 -56L-17 ${hem + 4}L-9 ${hem + 6}L-6 -54Z" fill="url(#fL)"/>` : ''}</g>`;
+  /* torso */
+  const fem = o.fem || o.veil, pg = o.preg || 0;
+  if (fem) {
+    const tor = `M-10 -82Q0 -84.5 10 -82Q12.6 -77 13.2 -72Q13.8 -68 11.6 -65Q12.6 -60 13.6 -56Q0 -53 -13.6 -56Q-12 -64 -11.6 -70Q-11.6 -77 -10 -82Z`;
+    g += `<path d="${tor}" fill="${tun}"/><path d="M-3 -83Q0 -79 3 -83" stroke="#000" stroke-opacity=".3" stroke-width=".9" fill="none"/><path d="M6 -74Q10 -70 12.6 -71" stroke="#000" stroke-opacity=".2" stroke-width="1" fill="none"/><path d="${tor}" fill="url(#${sh})"/>`;
+    if (pg) { const bx = 12 + pg * 13, bel = `M10.8 -65C${P(13 + pg * 9)} -64 ${P(bx + 1)} -56 ${P(bx)} -48C${P(bx - 1)} -41 ${P(10 + pg * 4)} -36 6 -35L6 -64Z`;
+      g += `<path d="${bel}" fill="${tun}"/><path d="M${P(9 + pg * 6)} -62C${P(bx - 2)} -57 ${P(bx - 2)} -46 ${P(8 + pg * 5)} -39" stroke="#000" stroke-opacity=".16" stroke-width="1" fill="none"/><path d="${bel}" fill="url(#fB)"/><path d="M${P(12 + pg * 8)} -63C${P(bx + .6)} -57 ${P(bx + .6)} -50 ${P(bx - .4)} -46" stroke="${tint(TONE[MODE].light)}" stroke-opacity="${lit > 0 ? .5 : .12}" stroke-width="1" fill="none"/>`; }
+    g += `<path d="M-11.8 -66.5Q0 -63.8 ${P(11.8 + pg * 4)} -66.5L${P(11.6 + pg * 4)} -63.8Q0 -61.2 -11.8 -63.8Z" fill="${C(o.sash || '#8a6a3a')}"/><path d="M-6 -64q-1.6 8 -.6 14M-4.4 -64q.4 7 1.6 12" stroke="${C(o.sash || '#8a6a3a')}" stroke-width="1.1" fill="none"/>`;
+  } else {
+  g += `<path d="M-12 -82Q0 -85 12 -82Q14 -70 13.6 -56Q0 -53 -13.6 -56Q-14 -70 -12 -82Z" fill="${tun}"/><path d="M-3.4 -83L0 -76L3.4 -83" stroke="#000" stroke-opacity=".3" stroke-width="1" fill="none"/><path d="M-6 -76Q-5 -66 -7 -57M5 -76Q6 -66 7 -57" stroke="#000" stroke-opacity=".14" stroke-width="1" fill="none"/><path d="M-12 -82Q0 -85 12 -82Q14 -70 13.6 -56Q0 -53 -13.6 -56Q-14 -70 -12 -82Z" fill="url(#${sh})"/>`;
+  g += `<path d="M-14 -57.5Q0 -54 14 -57.5L14 -54Q0 -50.5 -14 -54Z" fill="${belt}"/><path d="M5 -55l1 9M7 -55l2 8" stroke="${belt}" stroke-width="1.2"/>`;
+  }
+  if (man) g += o.veil ? '' : `<path d="M-12.5 -82Q-5 -85 3 -83.5L-3 -70Q-9 -58 -14.5 -47L-14 -66Z" fill="${man}"/><path d="M-6 -78Q-9 -66 -12 -54" stroke="#000" stroke-opacity=".2" stroke-width="1" fill="none"/>`;
+  if (o.strap) g += `<path d="M-10 -82L13 -55" stroke="${C('#6a4426')}" stroke-width="1.8"/><path d="M10 -58q8 0 9 9q-1 6 -9 5q-5 -6 0 -14z" fill="${C('#7a5232')}"/>`;
+  if (o.baby) g += `<g transform="translate(5 -66) rotate(-12)"><ellipse rx="10" ry="4.6" fill="${C('#efe6d2')}"/><path d="M-6 -2q6 4 12 0" stroke="#000" stroke-opacity=".15" fill="none"/><circle cx="9" cy="-1" r="3.2" fill="${C('#c9926a')}"/></g>`;
+  /* head */
+  g += `<g id="${id}h" transform="rotate(0 0 -86)"><path d="M-3 -88L3 -88L3.4 -81L-3.4 -81Z" fill="${skinD}"/>`;
+  if (o.veil) g += `<path d="M-9 -92Q-10 -105 0 -105Q9 -105 9 -95L8.6 -92Q5 -99 -1 -99Q-5 -98 -6 -92L-6 -84Q-6 -78 -13 -72Q-16 -62 -15 -46Q-18 -60 -18 -72Q-15 -82 -9 -92Z" fill="${cloth}"/>`;
+  else g += `<path d="M-8 -94Q-9 -100 -5 -102Q2 -105 7 -100Q9 -96 8 -93Q9 -88 6 -86L-7 -84Q-10 -88 -8 -94Z" fill="${hair}"/>`;
+  if (fem) g += `<path d="M-8 -96Q-9 -86 -6 -80Q-4 -84 -5 -92Z" fill="${hair}"/>`;
+  g += fem ? `<path d="M-5.8 -95C-6 -101 6 -101.6 6.9 -95.5C7.3 -91.4 5 -87.4 1.6 -86.6C-2.4 -86.4 -5.8 -89.4 -5.8 -95Z" fill="${skin}"/>` : `<path d="M-6.2 -95C-6.4 -101 6 -102 7.2 -95.5C7.6 -90.5 5.2 -86.4 1.2 -86C-3 -86 -6.2 -89 -6.2 -95Z" fill="${skin}"/>`;
+  g += `<path d="M-6.2 -95C-6.4 -99 -3 -100.5 -1 -100.5C-3.5 -97 -3.5 -90 -1 -86.2C-3.5 -86.4 -6.2 -89 -6.2 -95Z" fill="#000" opacity="${lit > 0 ? .22 : .05}"/><path d="M7.2 -95.5C7.6 -90.5 5.2 -86.4 1.2 -86C4.5 -88 5.8 -92 5.2 -99Z" fill="#000" opacity="${lit > 0 ? .02 : .2}"/>`;
+  g += `<ellipse cx="-4.2" cy="-93.5" rx="1.3" ry="2.1" fill="${skinD}"/>`;
+  g += `<path d="M.3 -96.4q1.4 -.9 2.8 0M4.6 -96.4q1.1 -.7 2.1 .1" stroke="${hair}" stroke-width=".8" fill="none" stroke-linecap="round"/><ellipse cx="1.8" cy="-94.9" rx=".95" ry=".55" fill="#1a0e08"/><ellipse cx="5.5" cy="-94.8" rx=".7" ry=".5" fill="#1a0e08"/><path d="M5.9 -94.3L7.9 -91.2L5.9 -90.8" fill="${skinD}" opacity=".75"/>${fem ? `<path d="M2.8 -89q1.5 -.6 3 0q-1.5 1.4 -3 0z" fill="${C('#9a4436')}"/><path d="M.7 -95.3q1.2 -.9 2.4 -.1M4.9 -95.2q.8 -.6 1.5 0" stroke="#1a0e08" stroke-width=".55" fill="none"/><ellipse cx="2.2" cy="-91.4" rx="1.4" ry=".8" fill="${C('#c06a5a')}" opacity=".35"/>` : `<path d="M2.6 -88.6q1.7 .6 3.2 -.1" stroke="#5a2a1a" stroke-width=".65" fill="none" stroke-linecap="round"/>`}`;
+  if (o.beard) g += `<path d="M-5.6 -93C-6 -${o.old ? 82 : 85} -1 -${o.old ? 79.5 : 82.6} 2 -${o.old ? 80 : 82.6}C5.8 -83 7.6 -86.5 7 -90L5.6 -89.6Q3.8 -87.6 1.6 -88.1Q-1 -88.2 -3.2 -92.4Z" fill="${hair}"/><path d="M1.8 -89.4q2.2 -1.2 5 .1" stroke="${hair}" stroke-width="1.2" fill="none" stroke-linecap="round"/>`;
+  if (o.veil) g += `<path d="M-8.6 -92.5Q-9.6 -104 0 -104.5Q8.6 -104 8.8 -95.5L7.6 -97Q4 -101.5 -1 -100.5Q-5 -99.5 -6 -93L-6.4 -86Q-7 -82 -10 -80Z" fill="${cloth}"/><path d="M-6 -93Q-8 -86 -10 -80" stroke="#000" stroke-opacity=".25" stroke-width="1" fill="none"/><path d="M-5.6 -96Q-3 -101 1 -100.4Q4.6 -100.2 7 -97.4Q3.6 -99.2 1 -98.6Q-2.6 -98 -4.6 -94.6Z" fill="${hair}"/><path d="M-5.8 -95Q-6.6 -89 -5.2 -84" stroke="${hair}" stroke-width="1.3" fill="none"/>`;
+  else if (o.helmet) g += `<path d="M-7.6 -94Q-7.6 -104.5 0.4 -104.5Q8 -104.5 8 -94Z" fill="${C('#b8893a')}"/><path d="M-6 -99Q-3 -103 2 -103" stroke="${C('#f0d08a')}" stroke-width="1" fill="none"/><path d="M0 -104.5v-5" stroke="${C('#8a2a1e')}" stroke-width="4.5"/><path d="M-7.4 -94L-6 -88" stroke="${C('#b8893a')}" stroke-width="1.5"/>`;
+  else if (cloth) g += `<path d="M-8.6 -93Q-9.6 -105 0 -105.5Q8.6 -105 8.8 -96L7.8 -97Q4 -101.4 -1 -100.6Q-5.4 -99.6 -6 -93L-7 -84Q-9 -80 -12 -79Q-10 -86 -8.6 -93Z" fill="${cloth}"/><path d="M-8.4 -99Q0 -103.4 8.6 -99" stroke="${C(o.band || '#5a3a22')}" stroke-width="1.6" fill="none"/>`;
+  else g += `<path d="M-6.6 -95Q-7.4 -103 0 -103.5Q7 -103.4 7.6 -97Q4 -100.6 0 -99.6Q-3 -99 -4.4 -96Z" fill="${hair}"/><path d="M-6 -98q-2 3 -1 6M-2 -102q-2 2 -1 4" stroke="${hair}" stroke-width="1.4" fill="none" stroke-linecap="round"/>`;
+  g += `</g>`;
+  g += arm(1, 9);
+  g += `<path d="M${lit > 0 ? 12 : -12} -82Q${lit > 0 ? 14 : -14} -70 ${lit > 0 ? 13.6 : -13.6} -56" stroke="${tint(TONE[MODE].light)}" stroke-opacity="${MODE === 'night' || MODE === 'cave' ? .25 : .45}" stroke-width="1.1" fill="none"/>`;
+  g += `</g></g></g>`;
+  RIG.push({ t: 'p', id, x, y, s, dir, o, ph: (FID * 1.37) % 6.28 });
+  return g;
+}
+function sleeper(x, y, s) {
+  const id = 'q' + (FID++), C = tint;
+  RIG.push({ t: 'z', id });
+  return `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="-10" cy="6" rx="130" ry="9" fill="url(#fS)"/><rect x="-108" y="-4" width="206" height="11" rx="3" fill="${C('#7a2e22')}"/><circle cx="-86" cy="-13" r="11" fill="${C('#a8714a')}"/><path d="M-98 -10q12 -24 28 -4" fill="${C('#d8c8a4')}"/><path d="M-90 -4q8 8 18 2" fill="${C('#2a1a10')}"/><g id="${id}c" transform="translate(0 0)"><path d="M-74 -2Q-44 -36 6 -28Q60 -22 84 -2Z" fill="${C('#8a6a48')}"/><path d="M-40 -22Q-10 -10 30 -24M0 -26Q20 -10 60 -12" stroke="#000" stroke-opacity=".2" fill="none"/></g></g>`;
+}
+function D(x, y, s, o) {
+  o = o || {}; const id = 'q' + (FID++), c = tint('#7d6652'), cd = tint('#5a4636'), dir = o.dir || 1;
+  const leg = (k, lx) => `<g id="${id}l${k}" transform="rotate(0 ${lx} -40)"><path d="M${lx - 3.6} -40L${lx + 3.6} -40L${lx + 2.6} -4L${lx - 2.6} -4Z" fill="${k % 2 ? c : cd}"/><path d="M${lx - 3} -5h6.4v5h-6.4z" fill="${tint('#2a1a10')}"/></g>`;
+  let g = `<g id="${id}r" transform="translate(${x} ${y}) scale(${s * dir} ${s})"><ellipse cx="-14" cy="1" rx="80" ry="6" fill="url(#fS)"/>${leg(0, -34)}${leg(1, 22)}<g id="${id}b">`;
+  g += `<g id="${id}t" transform="rotate(0 -46 -54)"><path d="M-46 -54Q-60 -40 -56 -16" stroke="${c}" stroke-width="3.5" fill="none"/><path d="M-57 -20q-2 6 1 9q3 -4 0 -9z" fill="${tint('#2a1a10')}"/></g>`;
+  g += `<path d="M-46 -50Q-48 -72 -10 -72Q30 -74 40 -64L46 -60Q50 -40 36 -30Q0 -24 -36 -30Q-46 -36 -46 -50Z" fill="${c}"/><path d="M-46 -48Q-46 -30 -10 -28Q20 -26 38 -32" stroke="#000" stroke-opacity=".22" stroke-width="10" fill="none"/>`;
+  g += `<g id="${id}h" transform="rotate(0 40 -64)"><path d="M34 -66L58 -100Q72 -106 88 -88Q93 -79 82 -74L64 -72Q52 -52 46 -50Z" fill="${c}"/><ellipse cx="86" cy="-80" rx="8.5" ry="6.5" fill="${tint('#d8cbb6')}"/><circle cx="72" cy="-90" r="2" fill="#111"/><path d="M42 -70L62 -98" stroke="${tint('#3a2a1c')}" stroke-width="4"/><g id="${id}e"><path d="M60 -100L52 -128L66 -104ZM68 -100L70 -127L76 -100Z" fill="${c}"/></g></g>`;
+  g += `<path d="M-28 -76h46l4 24h-54z" fill="${tint('#8a2e22')}"/><path d="M-28 -53h54" stroke="${tint('#d8b060')}" stroke-width="2"/>`;
+  if (o.rider) g += `<g transform="translate(-4 -64) scale(${1 / s} ${1 / s})">${F(0, 0, 100 * s, Object.assign({ pose: 'ride' }, o.rider))}</g>`;
+  g += `</g>${leg(2, -22)}${leg(3, 34)}</g>`;
+  RIG.push({ t: 'd', id, x, y, s, dir, walk: o.walk, ph: FID });
+  return g;
+}
+function S(x, y, s, f) {
+  const id = 'q' + (FID++), r = rng((x * 13 + y) | 0); let wool = '';
+  for (let i = 0; i < 18; i++) { const a = r() * Math.PI * 2, rr = Math.sqrt(r()); wool += `<circle cx="${P(Math.cos(a) * 17 * rr)}" cy="${P(-8 + Math.sin(a) * 9 * rr)}" r="${P(6 + r() * 4)}" fill="${tint(['#efe6d0', '#d9ceb4', '#e6dcc4'][i % 3])}"/>`; }
+  RIG.push({ t: 's', id, ph: r() * 6 });
+  return `<g transform="translate(${x} ${y}) scale(${s * (f ? -1 : 1)} ${s})"><ellipse cx="-6" cy="14" rx="30" ry="4" fill="url(#fS)"/><path d="M-12 0V14M-4 2V15M8 2V15M14 0V14" stroke="${tint('#2a1a10')}" stroke-width="3.2"/><g id="${id}b">${wool}<path d="M-20 -6q20 18 40 0" fill="#000" opacity=".14"/></g><g id="${id}h" transform="rotate(0 16 -8)"><path d="M16 -12q12 -6 18 2q2 8 -8 10q-8 0 -10 -8z" fill="${tint('#3a2a1c')}"/><path d="M20 -12l-5 -5l7 2z" fill="${tint('#3a2a1c')}"/></g></g>`;
+}
+function A(x, y, s) {
+  const id = 'q' + (FID++); glow(x, y, 200 * s, 1.2);
+  let fe = ''; for (let i = 0; i < 14; i++) { const t = i / 13; fe += `<path d="M-6 -28Q${P(-50 - t * 70)} ${P(-90 + t * 40)} ${P(-60 - t * 70)} ${P(-40 + t * 60)}" stroke="#fffaf0" stroke-width="3" fill="none" opacity="${(.45 + t * .45).toFixed(2)}"/>`; }
+  RIG.push({ t: 'a', id, y, ph: FID });
+  return `<g id="${id}r" transform="translate(${x} ${y}) scale(${s})" style="mix-blend-mode:screen"><circle r="210" fill="url(#aG)" opacity=".85"/><g id="${id}w0" transform="rotate(0 -6 -28)">${fe}</g><g id="${id}w1" transform="scale(-1 1) rotate(0 -6 -28)">${fe}</g><g id="${id}k"><path d="M-14 -36Q0 -42 14 -36L34 80Q0 92 -34 80Z" fill="#fffcf2"/><path d="M-4 -30L-12 80M6 -30L14 80M0 -30L1 84" stroke="#e8dcc0" stroke-width="1.6"/></g><path d="M-12 -34L-26 10M12 -34L26 10" stroke="#fffcf2" stroke-width="9" stroke-linecap="round"/><ellipse cy="-52" rx="11" ry="13" fill="#fff6e6"/><path d="M-10 -58q10 -12 20 0q-2 -10 -10 -10q-8 0 -10 10z" fill="#f2e2b8"/><ellipse cy="-71" rx="15" ry="4" fill="none" stroke="#ffe08a" stroke-width="2.5"/></g>`;
+}
+
+/* two-bone arm solver: shoulder at (sx,-81), hand target (tx,ty), returns [upper, fore] angles */
+function ik(sx, tx, ty, bend) {
+  const L = 16, dx = tx - sx, dy = ty + 81, d = Math.min(Math.hypot(dx, dy), 2 * L - .01), ph = Math.atan2(dy, dx), al = Math.acos(d / (2 * L)) * bend;
+  const u = ph + al, ex = Math.cos(u) * L, ey = Math.sin(u) * L, v = Math.atan2(dy - ey, dx - ex);
+  const a1 = Math.atan2(-Math.cos(u), Math.sin(u)) * 180 / Math.PI, a2 = Math.atan2(-Math.cos(v), Math.sin(v)) * 180 / Math.PI;
+  return [a1, a2 - a1];
+}
+const EL = {};
+function bindRig() { for (const k in EL) delete EL[k]; for (const r of RIG) for (const el of document.querySelectorAll(`#figs [id^="${r.id}"]`)) EL[el.id] = el; }
+const setT = (id, v) => { const e = EL[id]; if (e) e.setAttribute('transform', v); };
+let T0 = 0;
+function poseRig(T) {
+  const t = T - T0;
+  for (const r of RIG) {
+    const ph = r.ph || 0;
+    if (r.t === 'p') {
+      const o = r.o, id = r.id, br = Math.sin(t * 1.5 + ph);
+      let walking = false, x = r.x;
+      if (o.walk) { const d = Math.min(o.walk[0] * t, o.walk[1]); x = r.x + d * r.dir; walking = d < o.walk[1]; setT(id + 'r', `translate(${P(x)} ${r.y}) scale(${P(r.s * r.dir)} ${P(r.s)})`); }
+      const p = t * (o.walk ? 5.4 : 0) + ph, sw = walking ? Math.sin(p) : 0;
+      let F0, F1, wind = Math.sin(t * .9 + ph) * 1.6 + Math.sin(t * 2.3 + ph) * .6;
+      setT(id + 'l0', `rotate(${P(sw * 20)} -4 -50)`); setT(id + 'l1', `rotate(${P(-sw * 20)} 4 -50)`);
+      setT(id + 'b', `translate(0 ${P(walking ? -Math.abs(Math.cos(p)) * 1.6 : br * .35)}) rotate(${P(walking ? 1.5 : Math.sin(t * .4 + ph) * .8)} 0 0)`);
+      setT(id + 'k', walking ? `skewX(${P(sw * 5 + wind * .5)})` : `skewX(${P(wind)})`);
+      const look = Math.sin(t * .31 + ph) * 4 + Math.sin(t * .83 + ph * 2) * 2;
+      setT(id + 'h', `rotate(${P(look + (o.look || 0))} 0 -86)`);
+      const pose = walking ? 'walk' : o.pose;
+      if (pose === 'walk') { F1 = [11 + sw * 7, -51 + Math.abs(sw) * 2]; F0 = [-11 - sw * 7, -51]; }
+      else if (pose === 'raise' || pose === 'praise') { const a = Math.sin(t * 1.1 + ph) * 4; F1 = [19 + a, -110 - a]; F0 = [-17 - a, -110 + a]; }
+      else if (pose === 'pray') { F1 = [5, -67 + br * .5]; F0 = [3, -67 + br * .5]; }
+      else if (pose === 'hold') { F1 = [21, -66 + br]; F0 = [-11, -52]; }
+      else if (pose === 'cradle') { F1 = [12, -62]; F0 = [6, -66]; setT(id + 'b', `rotate(${P(Math.sin(t * 1.4) * 2.5)} 0 -40)`); }
+      else if (pose === 'greet') { const a = Math.sin(t * .8 + ph); F1 = [20 + a * 2, -70 + a * 3]; F0 = [-10, -53]; }
+      else if (pose === 'gesture') { const a = (Math.sin(t * .7 + ph) + 1) / 2; F1 = [13 + a * 9, -52 - a * 22]; F0 = [-11, -52]; }
+      else if (pose === 'kneel' || pose === 'ride') { F1 = [9, -40]; F0 = [3, -42]; if (o.pray) { F1 = [8, -38 + br * .5]; F0 = [6, -38]; } }
+      else { F1 = [11 + br * .3, -51]; F0 = [-11, -51]; }
+      if (o.preg && pose !== 'raise' && pose !== 'pray' && !o.pray) F0 = [10 + o.preg * 12, -54 + br * .5];
+      if (o.preg && pose === 'stand') F1 = [12 + o.preg * 12, -48];
+      if (o.staff && pose !== 'walk') F1 = [14, -70 + br * .4];
+      if (o.staff && pose === 'walk') F1 = [15 + sw * 4, -68];
+      if (o.spear) F1 = [14, -66];
+      if (o.tablet) F1 = [20, -64 + br * .6];
+      const sh = o.pose === 'kneel' || o.pose === 'ride' ? 24 : 0;
+      const a = ik(9, F1[0], F1[1] - sh, -1), b = ik(-9, F0[0], F0[1] - sh, 1);
+      setT(id + 'a1', `translate(9 -81) rotate(${P(a[0])})`); setT(id + 'f1', `translate(0 16) rotate(${P(a[1])})`);
+      setT(id + 'a0', `translate(-9 -81) rotate(${P(b[0])})`); setT(id + 'f0', `translate(0 16) rotate(${P(b[1])})`);
+      if (o.staff || o.spear) setT(id + 's', `rotate(${P(-(a[0] + a[1]))} 0 17)`);
+    } else if (r.t === 'd') {
+      const id = r.id; let x = r.x, walking = false;
+      if (r.walk) { const d = Math.min(r.walk[0] * t, r.walk[1]); x = r.x + d * r.dir; walking = d < r.walk[1]; setT(id + 'r', `translate(${P(x)} ${r.y}) scale(${P(r.s * r.dir)} ${P(r.s)})`); }
+      const p = t * 5.4, sw = walking ? Math.sin(p) : 0;
+      setT(id + 'l0', `rotate(${P(sw * 16)} -34 -40)`); setT(id + 'l3', `rotate(${P(sw * 16)} 34 -40)`); setT(id + 'l1', `rotate(${P(-sw * 16)} 22 -40)`); setT(id + 'l2', `rotate(${P(-sw * 16)} -22 -40)`);
+      setT(id + 'b', `translate(0 ${P(walking ? -Math.abs(Math.cos(p)) * 1.8 : Math.sin(t * 1.3) * .4)})`);
+      setT(id + 'h', `rotate(${P(walking ? Math.sin(p * 2) * 3 : Math.sin(t * .5 + 1) * 6 + 4)} 40 -64)`);
+      setT(id + 't', `rotate(${P(Math.sin(t * 2.2) * 10)} -46 -54)`);
+      setT(id + 'e', `rotate(${P(Math.max(0, Math.sin(t * .9)) ** 8 * -14)} 64 -100)`);
+    } else if (r.t === 's') {
+      const g = Math.sin(t * .35 + r.ph), down = g > .2 ? Math.min(1, (g - .2) * 3) : 0;
+      setT(r.id + 'h', `rotate(${P(down * 38 + Math.sin(t * 3 + r.ph) * down * 3)} 16 -8)`); setT(r.id + 'b', `translate(0 ${P(Math.sin(t * 1.2 + r.ph) * .4)})`);
+    } else if (r.t === 'a') {
+      const e = EL[r.id + 'r']; if (e) { const m = e.getAttribute('data-b') || e.getAttribute('transform'); e.setAttribute('data-b', m); e.setAttribute('transform', m.replace(/translate\(([^ ]+) ([^)]+)\)/, (q, a) => `translate(${a} ${P(r.y + Math.sin(t * .8 + r.ph) * 7)})`)); }
+      const f = Math.sin(t * 1.6 + r.ph) * 7; setT(r.id + 'w0', `rotate(${P(f)} -6 -28)`); setT(r.id + 'w1', `scale(-1 1) rotate(${P(f)} -6 -28)`);
+      setT(r.id + 'k', `skewX(${P(Math.sin(t * 1.1 + r.ph) * 3)})`);
+    } else if (r.t === 'z') setT(r.id + 'c', `translate(0 ${P(-Math.max(0, Math.sin(t * 1.1)) * 1.5)})`);
+  }
+}
+
+const MARY = { veil: 1, long: 1, robe: '#d9c9a8', head: '#4f6195', hair: '#2a1a10' };
+const JOSEPH = { beard: 1, robe: '#b39670', mantle: '#6e4a30', head: '#d6c6a0', band: '#5a3a22', staff: 1, strap: 1 };
+const LIZ = { veil: 1, long: 1, robe: '#cbb48e', head: '#8a4434', hair: '#5a4a3a' };
+const ZECH = { beard: 1, old: 1, long: 1, robe: '#e8dcc0', mantle: '#3f4f80', head: '#efe6d0', band: '#3f4f80' };
+const SHEP = (m, h, x) => Object.assign({ beard: 1, robe: '#9c8460', mantle: m, head: h || '#c4b088', staff: 1, strap: 1 }, x);
+const M = (a, b) => Object.assign({}, a, b);
+
+const SCENES = {
+  visit: { mode: 'day', sun: [1020, 120], motes: [600, 250, 600, 330], draw: k => sky(14) + rays(4) + land(14) + village(170, 470, .6) + olive(420, 528, .9, 2) + building(640, 560, 260, 160, { awn: '#c08a2a', wins: 2, cloth: '#8a2e22', jars: 1 }) + palm(990, 566, 1, 9),
+    figs: () => F(735, 582, 136, M(LIZ, { pose: 'greet', dir: -1, preg: .75 })) + F(540, 590, 130, M(MARY, { walk: [14, 140], pose: 'greet', preg: .2 })) },
+  song: { mode: 'gold', sun: [980, 380], motes: [400, 200, 700, 380], draw: k => sky(15) + rays(7, 1) + land(15) + village(1000, 456, .5) + olive(320, 566, 1.15, 3) + olive(860, 576, 1.25, 4),
+    figs: () => F(600, 548, 158, M(MARY, { pose: 'raise', look: -8, preg: .25 })) },
+  dream: { mode: 'night', sun: [720, 240], draw: k => sky(16) + moon(180, 110) + star(1030, 100, k) + wrap('nite', land(16) + village(180, 470, .6) + building(360, 592, 420, 210, { stairs: 1, wins: 2, dx: .72, jars: 1 }) + palm(960, 604, 1.05, 3)) + lamp(470, 604, 1.1) + lights(),
+    figs: () => sleeper(620, 596, 1.25) + A(760, 330, .85) },
+  naming: { mode: 'day', sun: [1100, 120], motes: [300, 300, 800, 280], draw: k => sky(17) + rays(2, .7) + land(17) + building(170, 562, 300, 190, { awn: '#2f3d70', wins: 2, jars: 1 }) + building(640, 562, 320, 170, { awn: '#8a2e22', wins: 2, dx: .35 }) + palm(1040, 584, 1, 5),
+    figs: () => F(370, 594, 136, { beard: 1, robe: '#bea47a', mantle: '#56633a', pose: 'gesture' }) + F(452, 598, 124, { veil: 1, long: 1, robe: '#d4c2a0', head: '#9a5a40' }) + F(560, 600, 130, M(LIZ, { baby: 1, pose: 'cradle' })) + F(700, 602, 154, M(ZECH, { tablet: 1, pose: 'hold' })) + F(905, 604, 128, { beard: 1, robe: '#b39670', mantle: '#7a3a2a', dir: -1, pose: 'gesture' }) },
+  dawn: { mode: 'dawn', sun: [600, 462], motes: [300, 250, 600, 300], draw: k => sky(18) + `<circle cx="600" cy="464" r="46" fill="#fff4d0"/>` + rays(6, 1) + star(1040, 90, k * .35) + wrap('dusk', land(18) + village(960, 502, .6) + olive(240, 584, 1, 6)),
+    figs: () => F(440, 558, 168, M(ZECH, { pose: 'raise', look: -6 })) },
+  decree: { mode: 'day', sun: [1080, 110], motes: [0, 300, 700, 300], draw: k => sky(19) + rays(5, .7) + land(19) + colonnade(-20, 546, 6) + `<g transform="translate(300 420) rotate(-3)"><rect x="-82" y="-72" width="164" height="124" fill="#efe2c2" filter="url(#stone)"/><rect x="-82" y="-72" width="164" height="124" fill="none" stroke="#7a5e3a" stroke-width="3"/>${[0, 1, 2, 3].map(i => `<path d="M-56 ${-24 + i * 20}H${48 - (i % 2) * 30}" stroke="#6a5436" stroke-width="3.5" opacity=".8"/>`).join('')}<text x="0" y="-38" text-anchor="middle" font-family="Cormorant Garamond,serif" font-weight="600" font-size="20" fill="#3a2716">EDICTVM</text><circle cx="52" cy="34" r="12" fill="#8a2a1e"/></g>` + building(690, 564, 260, 150, { awn: '#c08a2a', wins: 1, jars: 1 }) + palm(1070, 574, .9, 7),
+    figs: () => F(200, 604, 156, { helmet: 1, spear: 1, robe: '#8a2a1e', belt: '#b8893a', look: 4 }) + F(430, 606, 132, { beard: 1, robe: '#b39670', mantle: '#56633a', dir: -1, pose: 'gesture' }) + F(500, 610, 120, { veil: 1, long: 1, robe: '#d4c2a0', head: '#2f3d70', dir: -1 }) + F(1000, 612, 124, SHEP('#7a4a30', '#c4b088', { dir: -1, walk: [11, 260] })) + D(1110, 618, .6, { dir: -1, walk: [11, 260] }) },
+  journey: { mode: 'gold', sun: [1010, 390], motes: [300, 300, 800, 320], draw: k => sky(20) + rays(8, 1) + land(20) + road('M1000 482Q820 512 760 547T560 602T300 652') + village(990, 482, .55) + palm(240, 606, 1.05, 4) + olive(870, 574, .8, 8),
+    figs: () => D(560, 614, 1.1, { walk: [9, 220], rider: M(MARY, { pose: 'ride', preg: 1 }) }) + F(440, 610, 158, M(JOSEPH, { walk: [9, 220] })) },
+  manger: { mode: 'night', sun: [600, 520], draw: k => sky(21) + moon(140, 120) + star(600, 80, k) + wrap('nite', land(21) + village(160, 472, .55, { lit: 1 }) + caveStable(600, 602, 360, 340) + palm(1050, 614, .9, 2)) + lights() + manger(600, 590, .9) + lamp(840, 470, 1.2) + lights(),
+    figs: () => D(880, 600, .7, { dir: -1 }) + F(480, 596, 138, M(MARY, { pose: 'kneel', pray: 1 })) + F(728, 598, 178, M(JOSEPH, { dir: -1 })) },
+  angels: { mode: 'night', sun: [360, 520], draw: k => sky(22) + wrap('nite', land(22) + olive(1000, 566, 1.1, 9)) + fire(360, 604) + lights(),
+    figs: () => S(560, 594, 1.2) + S(640, 608, 1.1, 1) + S(740, 598, 1.2) + S(820, 614, 1.05, 1) + S(500, 622, 1) + A(600, 250, 1) + A(320, 300, .6) + A(880, 310, .6) + A(160, 210, .38) + A(1050, 210, .38) + F(270, 596, 158, SHEP('#6e4a30', null, { pose: 'raise', staff: 0 })) + F(440, 604, 136, SHEP('#56633a', '#8a2e22', { dir: -1, look: -10 })) + F(200, 612, 112, SHEP('#7a4a30', null, { pose: 'kneel', staff: 0, pray: 1 })) },
+  shepherds: { mode: 'night', sun: [930, 300], draw: k => sky(23) + moon(220, 100) + star(930, 110, k) + wrap('nite', land(23) + road('M940 477Q760 507 640 547T260 652') + village(930, 478, .75, { lit: 1 }) + olive(160, 566, .9, 1)) + lights(),
+    figs: () => F(470, 590, 156, SHEP('#6e4a30', null, { walk: [10, 240] })) + F(360, 606, 146, SHEP('#56633a', '#8a2e22', { walk: [10, 240] })) + F(270, 622, 136, SHEP('#7a4a30', null, { walk: [10, 240], staff: 0 })) + S(190, 634, 1) + S(120, 646, 1.05) },
+  ponder: { mode: 'cave', sun: [740, 560], draw: k => `<rect width="1200" height="640" fill="url(#cave)"/><path d="M0 0H1200V110Q900 40 600 80T0 120Z" fill="#3a2614" filter="url(#rock)"/><path d="M0 640V200Q70 110 140 170V640ZM1200 640V170Q1130 100 1060 150V640Z" fill="#5a3e22" filter="url(#rock)"/><circle cx="620" cy="470" r="560" fill="url(#warm)" opacity=".8" style="mix-blend-mode:screen"/><path d="M880 160Q960 100 1040 160V290H880Z" fill="#0a1236"/>` + `<g transform="translate(960 215) scale(.42)">${star(0, 0, k)}</g>` + `<path d="M880 160Q960 100 1040 160V290H880Z" fill="none" stroke="#3a2614" stroke-width="14"/><path d="M0 640H1200V596Q600 576 0 606Z" fill="#6a4a2a" filter="url(#sand)"/>` + manger(760, 612, 1.4) + lamp(260, 612, 2) + lights(),
+    figs: () => F(500, 636, 300, M(MARY, { pose: 'kneel', pray: 1, look: 6 })) },
+  nativity: { mode: 'night', sun: [600, 520], draw: k => sky(25) + star(600, 70, 1) + wrap('nite', land(25) + village(1060, 472, .5, { lit: 1 }) + village(150, 472, .5, { lit: 1 }) + caveStable(600, 602, 380, 340)) + lights() + manger(600, 590, .95),
+    figs: () => A(600, 220, .45) + D(250, 606, .7) + S(330, 616, 1.1) + S(1080, 618, 1.1, 1) + F(480, 598, 138, M(MARY, { pose: 'kneel', pray: 1 })) + F(728, 598, 178, M(JOSEPH, { dir: -1 })) + F(880, 608, 120, SHEP('#56633a', '#8a2e22', { dir: -1, pose: 'kneel', staff: 0, pray: 1 })) + F(985, 610, 148, SHEP('#6e4a30', null, { dir: -1 })) }
+};
+function compose(sc, k, seed) {
+  MODE = sc.mode; SUN = { x: sc.sun[0], y: sc.sun[1] }; LT = []; RIG = []; FID = 0;
+  FX = { glows: [], flames: [], embers: [], motes: sc.motes || null };
+  const bg = makeDefs(seed) + sc.draw(k) + grade();
+  const fg = sc.figs ? figDefs() + sc.figs() : '';
+  return [bg, fg];
+}
+function show(sc, k, seed) { const [bg, fg] = compose(sc, k, seed); $('#scene').innerHTML = bg; $('#figs').innerHTML = fg; bindRig(); T0 = performance.now() / 1000; }
+function drawScene(day) { show(SCENES[day.scene], .25 + (day.d - 14) / 11 * .75, day.d); }
+function drawLocked(d) { show({ mode: 'night', sun: [600, 400], draw: () => sky(d) + moon(200, 120) + star(600, 160, .15) + wrap('nite', land(d) + village(600, 482, .8, { lit: 1 })) + lights() }, 0, d); }
+
+/* ---------- moving light: flames, embers, dust in the sun, film grain ---------- */
+const fxc = $('#fx'), gx = fxc.getContext('2d'), grc = $('#grain'), gg = grc.getContext('2d');
+let motes = [], embers = [], lastG = 0;
+function fxSize() { const r = fxc.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2); fxc.width = r.width * dpr; fxc.height = r.height * dpr; gx.setTransform(dpr, 0, 0, dpr, 0, 0); grc.width = Math.ceil(r.width / 3); grc.height = Math.ceil(r.height / 3); }
+function mapPt(x, y) { const W = fxc.clientWidth, H = fxc.clientHeight, s = Math.max(W / 1200, H / 640); return [(W - 1200 * s) / 2 + x * s, H - 640 * s + y * s, s]; }
+function seedFx() {
+  motes = []; embers = [];
+  if (FX && FX.motes) { const [x, y, w, h] = FX.motes; for (let i = 0; i < 70; i++) motes.push({ x: x + Math.random() * w, y: y + Math.random() * h, r: .5 + Math.random() * 1.6, p: Math.random() * 6.28, v: .05 + Math.random() * .15 }); }
+}
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function tick(t) {
+  requestAnimationFrame(tick);
+  if (!FX || document.hidden) return;
+  poseRig(RM ? T0 + 2 : t / 1000);
+  const W = fxc.clientWidth, H = fxc.clientHeight; gx.clearRect(0, 0, W, H); const T = t / 1000;
+  gx.globalCompositeOperation = 'lighter';
+  for (const [x, y, r, k] of FX.glows) { const [px, py, s] = mapPt(x, y), a = .1 * k * (1 + .35 * Math.sin(T * 1.3 + x)); const g = gx.createRadialGradient(px, py, 0, px, py, r * s); g.addColorStop(0, `rgba(255,248,225,${a})`); g.addColorStop(1, 'rgba(255,230,180,0)'); gx.fillStyle = g; gx.fillRect(px - r * s, py - r * s, r * s * 2, r * s * 2); }
+  for (const [x, y, r] of FX.flames) { const [px, py, s] = mapPt(x, y), n = .75 + .15 * Math.sin(T * 9 + x) + .1 * Math.sin(T * 23 + y); const g = gx.createRadialGradient(px, py, 0, px, py, r * s * n); g.addColorStop(0, `rgba(255,200,110,${.35 * n})`); g.addColorStop(.4, `rgba(240,140,50,${.12 * n})`); g.addColorStop(1, 'rgba(200,80,20,0)'); gx.fillStyle = g; gx.fillRect(px - r * s, py - r * s, r * s * 2, r * s * 2); }
+  if (!RM) {
+    for (const e of FX.embers) if (Math.random() < .25) embers.push({ x: e[0] + (Math.random() - .5) * 20, y: e[1], vx: (Math.random() - .5) * 18, vy: -30 - Math.random() * 40, life: 1 });
+    embers = embers.filter(e => (e.life -= .012) > 0);
+    for (const e of embers) { e.x += e.vx / 60 + Math.sin(T * 3 + e.y * .05) * .4; e.y += e.vy / 60; const [px, py, s] = mapPt(e.x, e.y); gx.fillStyle = `rgba(255,${150 + e.life * 80 | 0},80,${e.life})`; gx.beginPath(); gx.arc(px, py, 1.4 * s + .4, 0, 6.28); gx.fill(); }
+    for (const m of motes) { m.p += .01; m.x += Math.sin(m.p) * m.v; m.y += Math.cos(m.p * .7) * m.v * .6 - .02; const [px, py, s] = mapPt(m.x, m.y), a = .25 + .3 * Math.sin(m.p * 2.3); gx.fillStyle = `rgba(255,246,220,${a})`; gx.beginPath(); gx.arc(px, py, m.r * s + .3, 0, 6.28); gx.fill(); }
+  }
+  gx.globalCompositeOperation = 'source-over';
+  if (t - lastG > 70) { lastG = t; const img = gg.createImageData(grc.width, grc.height), d = img.data; for (let i = 0; i < d.length; i += 4) { const v = Math.random() * 255; d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = 255; } gg.putImageData(img, 0, 0); }
+}
+new ResizeObserver(fxSize).observe(fxc);
+requestAnimationFrame(tick);
+
+function drawWreath(d) {
+  const lit = d >= 25 ? 5 : d >= 20 ? 4 : 3, cols = ['#7a5bb3', '#7a5bb3', '#e9a2bb', '#7a5bb3'], pos = [[22, 58], [46, 64], [74, 64], [98, 58]];
+  let s = `<ellipse cx="60" cy="68" rx="52" ry="14" fill="none" stroke="#2f6b46" stroke-width="10"/><ellipse cx="60" cy="68" rx="52" ry="14" fill="none" stroke="#3f8a5a" stroke-width="3" stroke-dasharray="3 5"/>`;
+  [[30, 74], [60, 82], [90, 74]].forEach(([x, y]) => s += `<circle cx="${x}" cy="${y}" r="3" fill="#c8323a"/>`);
+  const cand = (x, y, h, c, on) => `<rect x="${x - 4.5}" y="${y - h}" width="9" height="${h}" rx="1.5" fill="${c}"/>${on ? `<circle cx="${x}" cy="${y - h - 6}" r="12" fill="url(#wg)"/><path class="flick" d="M${x} ${y - h - 13}c4 5 4 9 0 11c-4 -2 -4 -6 0 -11z" fill="#f7d27a"/>` : ''}`;
+  s = `<defs><radialGradient id="wg"><stop offset="0" stop-color="#ffe7a8" stop-opacity=".8"/><stop offset="1" stop-color="#f2c75c" stop-opacity="0"/></radialGradient></defs>` + s;
+  pos.forEach(([x, y], i) => s += cand(x, y, 26, cols[i], i < lit));
+  s += cand(60, 60, 34, '#f4efe2', lit === 5);
+  $('#wreath').innerHTML = s;
+  $('#week').innerHTML = d >= 25 ? 'Christmas Day · <b>Christ is born</b>' : d >= 20 ? 'Fourth week of Advent · <b>Love</b>' : 'Third week of Advent · <b>Joy</b>';
+}
+
+/* ---------- captions ---------- */
+function showLine() {
+  const L = $('#line'), words = cur.lines[li].split(' ');
+  L.innerHTML = '<span>' + words.map(w => `<span class="w">${w} </span>`).join('') + '</span>';
+  const ws = L.querySelectorAll('.w');
+  ws.forEach((w, i) => setTimeout(() => w.classList.add('on'), 40 + i * 90));
+  $('#pips').innerHTML = cur.lines.map((_, i) => `<i class="${i <= li ? 'on' : ''}"></i>`).join('');
+  const last = li === cur.lines.length - 1;
+  $('#cue').textContent = last ? "Scroll down for today's devotion" : 'Tap to continue';
+  $('#prevL').disabled = li === 0;
+  $('#nextL').setAttribute('aria-label', last ? "Go to today's devotion" : 'Next line');
+}
+function step(dir) {
+  if (!cur || !isOpen(cur.d)) return;
+  if (dir > 0 && li === cur.lines.length - 1) { $('main').scrollIntoView({ behavior: 'smooth' }); return; }
+  li = Math.max(0, Math.min(cur.lines.length - 1, li + dir)); showLine();
+}
+
+/* ---------- days ---------- */
+function drawDoors() {
+  $('#doorrow').innerHTML = DAYS.map(x => {
+    const open = isOpen(x.d), c = ['door', x.d === cur.d ? 'cur' : '', open ? '' : 'lock', done[x.d] ? 'done' : '', x.d === 25 ? 'xmas' : ''].join(' ');
+    return `<button type="button" class="${c}" data-d="${x.d}" aria-label="December ${x.d}${open ? ', ' + x.title : ', opens later'}"><span class="n">${x.d}</span>${done[x.d] ? '<svg class="fl" viewBox="0 0 14 22"><path d="M7 1c4 5 5 9 3 13c-1 2-5 2-6 0C2 10 3 6 7 1z" fill="#f6b54a"/><path d="M7 8c1.5 2 2 4 1 6c-.5 1-1.5 1-2 0c-1-2-.5-4 1-6z" fill="#fff4d0"/><rect x="4.5" y="15" width="5" height="7" rx="1" fill="#efe6d2"/></svg>' : ''}<span class="t">${open ? x.title : 'Opens Dec ' + x.d}</span></button>`;
+  }).join('');
+  const el = $('#doorrow .cur'), row = $('#doorrow'); if (el) { const to = el.offsetLeft - row.offsetLeft - (row.clientWidth - el.offsetWidth) / 2; row.scrollTo({ left: Math.max(0, to), behavior: 'smooth' }); }
+}
+function render() {
+  const open = isOpen(cur.d);
+  document.body.classList.toggle('locked', !open);
+  $('#date').textContent = cur.d === 25 ? 'Christmas Day' : 'December ' + cur.d;
+  drawWreath(cur.d);
+  const st = $('#stage'); st.classList.add('dip');
+  setTimeout(() => {
+    if (open) drawScene(cur); else drawLocked(cur.d);
+    seedFx();
+    for (const el of document.querySelectorAll('.kb')) { el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; }
+    st.classList.remove('dip');
+  }, 450);
+  li = 0;
+  if (open) showLine();
+  else { $('#line').textContent = 'This door opens on December ' + cur.d + '.'; $('#pips').innerHTML = ''; $('#cue').textContent = ''; $('#prevL').disabled = true; }
+  if (open) {
+    $('#ref').textContent = cur.ref; $('#title').textContent = cur.title; $('#means').textContent = cur.means;
+    $('#mv').innerHTML = ''; $('#mv').append(document.createTextNode('“' + cur.mv + '”'));
+    const ct = document.createElement('cite'); ct.textContent = cur.mvref + ' (ESV)'; $('#mv').append(ct);
+    const dbk = parseAny(cur.ref.split(/[–·]/)[0].trim().replace(/:.*$/, '')) ; const defBook = dbk ? dbk.book : 'Luke';
+    $('#bg').innerHTML = linkify(cur.bg, defBook);
+    $('#med').innerHTML = cur.med.map(p => '<p>' + linkify(p, defBook) + '</p>').join('');
+    $('#ask').textContent = cur.ask; $('#jt').value = drafts[cur.d] || ''; editing = null; drawPages(); renderWall();
+    $('#pray').textContent = cur.pray;
+    $('#stepTxt').innerHTML = '<b>Try this</b>'; $('#stepTxt').append(document.createTextNode(cur.step));
+    updDone();
+    const i = DAYS.indexOf(cur), p = DAYS[i - 1], n = DAYS[i + 1];
+    $('#prevD').textContent = p ? '‹ Dec ' + p.d + ': ' + p.title : ''; $('#prevD').hidden = !p;
+    $('#nextD').textContent = n ? 'Dec ' + n.d + ': ' + n.title + ' ›' : ''; $('#nextD').hidden = !n;
+  } else {
+    const left = cur.d - openTo;
+    $('#lockT').textContent = 'December ' + cur.d + ' is still wrapped';
+    $('#lockP').textContent = (left === 1 ? 'It opens tomorrow.' : 'It opens in ' + left + ' days.') + ' Advent is a season of waiting, so this door stays closed until its day. Go back to today, or use “Preview every day” below.';
+  }
+  drawDoors();
+}
+function updDone(anim) {
+  const b = $('#doneBtn'), on = !!done[cur.d], al = $('#altar');
+  b.classList.toggle('is', on);
+  al.classList.toggle('lit', on); al.classList.remove('ign', 'out');
+  if (anim) { void al.offsetWidth; al.classList.add(on ? 'ign' : 'out'); }
+  b.textContent = on ? 'Candle lit for today' : 'Light today’s candle';
+  $('#donep').textContent = on ? 'You spent time with God today. Its light now shines on your Advent calendar.' : 'When you have spent time with today’s meditation, light the candle.';
+}
+const fmt = t => new Date(t).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+let editing = null;
+let penTimer = null;
+const QUILL = '<svg class="quill" viewBox="0 0 38 54" aria-hidden="true"><path d="M36 1C22 6 10 20 6 40l4 2C16 24 26 12 36 1z" fill="#f4efe4" stroke="#8a7a62" stroke-width=".8"/><path d="M36 1C26 10 16 24 9 41" stroke="#8a7a62" stroke-width=".7" fill="none"/><path d="M6 40l-2 10l3 2l3-10z" fill="#2a1a10"/></svg>';
+function writeOut(hw, text) {
+  clearTimeout(hw._t); hw.textContent = ''; const page = hw.closest('.page,.post'); page.classList.add('writing');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { hw.textContent = text; page.classList.remove('writing'); return; }
+  hw.insertAdjacentHTML('beforeend', QUILL); const q = hw.querySelector('.quill');
+  const chars = [...text], per = Math.max(18, Math.min(70, 5200 / chars.length)); let i = 0;
+  const step = () => {
+    if (i >= chars.length) { q.remove(); page.classList.remove('writing'); return; }
+    const ch = chars[i++], sp = document.createElement('span'); sp.className = 'c'; sp.textContent = ch; hw.insertBefore(sp, q);
+    const r = sp.getBoundingClientRect(), h = hw.getBoundingClientRect();
+    q.style.left = (r.right - h.left) + 'px'; q.style.top = (r.bottom - h.top - 8) + 'px';
+    hw._t = setTimeout(step, ch === ' ' ? per * .6 : /[.,!?;:\n]/.test(ch) ? per * 5 : per * (.7 + Math.random() * .6));
+  };
+  step();
+}
+function drawPages(anim) {
+  const list = jour[cur.d] || [], P = $('#pages'); P.querySelectorAll('.hw').forEach(h => clearTimeout(h._t)); P.innerHTML = '';
+  list.forEach((e, i) => {
+    const d = document.createElement('article'); d.className = 'page';
+    const tm = document.createElement('time'); tm.textContent = fmt(e.t) + (e.e ? ' · edited' : ''); d.append(tm);
+    const hw = document.createElement('div'); hw.className = 'hw'; d.append(hw);
+    if (i === anim) requestAnimationFrame(() => writeOut(hw, e.text)); else hw.textContent = e.text;
+    const pa = document.createElement('div'); pa.className = 'pa'; pa.innerHTML = `<button type="button" data-a="edit" data-i="${i}">Edit</button><button type="button" data-a="del" data-i="${i}">Remove</button>`; d.append(pa);
+    P.append(d);
+  });
+  $('#jsave').textContent = editing != null ? 'Save changes' : 'Save';
+  updJ();
+}
+function updJ() { if (typeof grow === 'function') grow(); const v = $('#jt').value.trim(); $('#jsave').disabled = !v; $('#jshare').disabled = !v || posting; $('#jstat').textContent = v ? (editing != null ? 'Editing a saved page' : 'Draft kept') : ((jour[cur.d] || []).length ? 'Add another page' : ''); }
+function go(d, push) {
+  if (!document.querySelector('#rd').hidden) { document.querySelector('#rd').hidden = true; document.body.style.overflow = ''; }
+  cur = DAYS.find(x => x.d === d) || DAYS[0];
+  if (push !== false && location.hash !== '#dec-' + cur.d) { try { history.replaceState(null, '', '#dec-' + cur.d); } catch (e) { location.hash = 'dec-' + cur.d; } }
+  render();
+}
+function fromHash() { const m = /^#dec-(\d+)$/.exec(location.hash); const d = m ? +m[1] : null; return DAYS.some(x => x.d === d) ? d : Math.max(14, Math.min(25, openTo)); }
+
+/* ---------- events ---------- */
+$('#film').addEventListener('click', e => { if (e.target.closest('button')) return; step(1); });
+$('#nextL').addEventListener('click', () => step(1));
+$('#prevL').addEventListener('click', () => step(-1));
+document.addEventListener('keydown', e => {
+  if (e.target.closest('input,textarea')) return;
+  if (e.key === 'ArrowRight' || (e.key === ' ' && window.scrollY < 200)) { e.preventDefault(); step(1); }
+  if (e.key === 'ArrowLeft') step(-1);
+});
+$('#doorrow').addEventListener('click', e => { const b = e.target.closest('.door'); if (b) { go(+b.dataset.d); window.scrollTo({ top: 0, behavior: 'smooth' }); } });
+$('#prevD').addEventListener('click', () => { go(DAYS[DAYS.indexOf(cur) - 1].d); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+$('#nextD').addEventListener('click', () => { go(DAYS[DAYS.indexOf(cur) + 1].d); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+const toggleDone = () => { if (done[cur.d]) delete done[cur.d]; else done[cur.d] = Date.now(); store.set('advent26-done', done); updDone(true); drawDoors(); };
+$('#doneBtn').addEventListener('click', toggleDone); $('#candle').addEventListener('click', toggleDone);
+const grow = () => { const t = $('#jt'); t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight, 320) + 'px'; t.style.overflow = t.scrollHeight > 320 ? 'auto' : 'hidden'; };
+$('#jt').addEventListener('input', grow);
+$('#jt').addEventListener('input', e => { if (editing == null) { drafts[cur.d] = e.target.value; store.set('advent26-draft', drafts); } updJ(); });
+$('#jsave').addEventListener('click', () => {
+  const v = $('#jt').value.trim(); if (!v) return;
+  const list = jour[cur.d] = jour[cur.d] || [];
+  let at;
+  if (editing != null && list[editing]) { list[editing].text = v; list[editing].e = Date.now(); at = editing; } else { list.push({ t: Date.now(), text: v }); at = list.length - 1; }
+  editing = null; delete drafts[cur.d]; store.set('advent26-draft', drafts); store.set('advent26-journal', jour);
+  $('#jt').value = ''; drawPages(at);
+});
+$('#pages').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; const i = +b.dataset.i, list = jour[cur.d] || [];
+  if (b.dataset.a === 'edit') { editing = i; $('#jt').value = list[i].text; $('#jt').focus(); drawPages(); }
+  else if (b.dataset.a === 'del') { if (b.dataset.sure) { list.splice(i, 1); if (editing === i) { editing = null; $('#jt').value = ''; } store.set('advent26-journal', jour); drawPages(); } else { b.dataset.sure = 1; b.textContent = 'Tap again to remove'; } }
+});
+/* ---------- chapter reader (World English Bible, public domain) ---------- */
+let BIB = null, bibP = null, rd = { b: 0, c: 1, hl: null };
+const esc = t => t.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[m]);
+function loadBible() {
+  if (bibP) return bibP;
+  bibP = (async () => {
+    const r = await fetch('bible.json'); if (!r.ok) throw new Error(r.status);
+    const rdr = r.body && r.body.getReader ? r.body.getReader() : null;
+    if (!rdr) return r.json();
+    const parts = []; let got = 0;
+    for (;;) { const { done: dn, value } = await rdr.read(); if (dn) break; parts.push(value); got += value.length; const el = $('#rdb .ld'); if (el) el.textContent = 'Opening the Bible… ' + (got / 1048576).toFixed(1) + ' MB'; }
+    const all = new Uint8Array(got); let o = 0; for (const p of parts) { all.set(p, o); o += p.length; }
+    return JSON.parse(new TextDecoder().decode(all));
+  })().then(b => (BIB = b)).catch(e => { bibP = null; throw e; });
+  return bibP;
+}
+function parseRef(ref) { const m = /^(.+?) (\d+):(\d+)(?:–(\d+))?/.exec(ref); return m ? { book: m[1], c: +m[2], v1: +m[3], v2: +(m[4] || m[3]) } : null; }
+function drawChapter(scrollHl) {
+  const [name, chs] = BIB[rd.b], vs = chs[rd.c - 1] || [];
+  $('#rdt').textContent = name + ' ' + rd.c;
+  $('#rdprev').disabled = rd.b === 0 && rd.c === 1; $('#rdnext').disabled = rd.b === BIB.length - 1 && rd.c === chs.length;
+  $('#rdesv').href = 'https://www.esv.org/' + encodeURIComponent(name + ' ' + rd.c).replace(/%20/g, '+') + '/';
+  const hl = rd.hl && rd.hl.b === rd.b && rd.hl.c === rd.c ? rd.hl : null;
+  let html = '<p>';
+  vs.forEach((t, i) => { if (!t) return; const n = i + 1; let x = t;
+    if (x[0] === '¶') { x = x.slice(1); if (i) html += '</p><p>'; }
+    const on = hl && n >= hl.v1 && n <= hl.v2;
+    html += `<span id="v${n}"${on ? ' class="hl"' : ''}><sup>${n}</sup>${esc(x).replace(/\n/g, '<br>')}</span> `; });
+  $('#rdb').innerHTML = html + '</p>';
+  const tgt = scrollHl && hl ? $('#v' + hl.v1) : null;
+  if (tgt) $('#rdb').scrollTop = Math.max(0, tgt.offsetTop - $('#rdb').offsetTop - 80); else $('#rdb').scrollTop = 0;
+}
+const BOOKS = ["Genesis","Exodus","Leviticus","Numbers","Deuteronomy","Joshua","Judges","Ruth","1 Samuel","2 Samuel","1 Kings","2 Kings","1 Chronicles","2 Chronicles","Ezra","Nehemiah","Esther","Job","Psalms","Psalm","Proverbs","Ecclesiastes","Song of Songs","Isaiah","Jeremiah","Lamentations","Ezekiel","Daniel","Hosea","Joel","Amos","Obadiah","Jonah","Micah","Nahum","Habakkuk","Zephaniah","Haggai","Zechariah","Malachi","Matthew","Mark","Luke","John","Acts","Romans","1 Corinthians","2 Corinthians","Galatians","Ephesians","Philippians","Colossians","1 Thessalonians","2 Thessalonians","1 Timothy","2 Timothy","Titus","Philemon","Hebrews","James","1 Peter","2 Peter","1 John","2 John","3 John","Jude","Revelation"];
+const REF_RE = new RegExp('(?:(' + BOOKS.slice().sort((a, b) => b.length - a.length).map(b => b.replace(/ /g, '\\s')).join('|') + ')\\s)?(\\d{1,3})(?::(\\d{1,3})(?:[–-](\\d{1,3}))?|[–-]\\d{1,3}(?!:))?', 'g');
+function linkify(text, defBook) {
+  let out = '', last = 0, lastBook = null, lastEnd = -1, m;
+  REF_RE.lastIndex = 0;
+  while ((m = REF_RE.exec(text))) {
+    const [all, bk, c, v1, v2] = m, i = m.index;
+    let book = bk || null;
+    if (!book) {
+      if (!v1) continue;                                  /* a bare number is not a reference */
+      const gap = text.slice(lastEnd, i);
+      if (lastBook && lastEnd >= 0 && /^[;,]\s*$/.test(gap)) book = lastBook; else book = defBook;
+      if (/\d$/.test(text.slice(0, i))) continue;
+    }
+    if (book === 'Psalm') book = 'Psalms';
+    const ref = book + ' ' + c + (v1 ? ':' + v1 + (v2 ? '–' + v2 : '') : '');
+    out += esc(text.slice(last, i)) + `<button type="button" class="ref" data-r="${esc(ref)}">${esc(all)}</button>`;
+    last = i + all.length; lastBook = book; lastEnd = last;
+  }
+  return out + esc(text.slice(last));
+}
+function parseAny(ref) { const m = /^(.+?) (\d+)(?::(\d+)(?:–(\d+))?)?$/.exec(ref); return m ? { book: m[1], c: +m[2], v1: m[3] ? +m[3] : 0, v2: m[3] ? +(m[4] || m[3]) : 0 } : null; }
+async function openReader(refStr) {
+  const r = typeof refStr === 'string' ? parseAny(refStr) : parseRef(cur.mvref); if (!r) return;
+  const home = parseRef(cur.mvref);
+  $('#rd').hidden = false; document.body.style.overflow = 'hidden';
+  if (!BIB) { $('#rdt').textContent = r.book + ' ' + r.c; $('#rdb').innerHTML = '<p class="ld">Opening the Bible…</p>'; }
+  try { await loadBible(); } catch (e) { $('#rdb').innerHTML = '<p class="ld">The chapter could not be loaded. Please check your connection and try again.</p>'; return; }
+  const idx = n => BIB.findIndex(x => x[0] === n);
+  const b = idx(r.book); if (b < 0) return;
+  const hb = home ? idx(home.book) : -1;
+  rd = { b, c: Math.min(r.c, BIB[b][1].length), hl: r.v1 ? { b, c: r.c, v1: r.v1, v2: r.v2 } : null, home: hb >= 0 ? { b: hb, c: home.c, v1: home.v1, v2: home.v2 } : null };
+  drawChapter(true); $('#rdx').focus();
+}
+function stepCh(d) {
+  if (!BIB) return; let { b, c } = rd; c += d;
+  if (c < 1) { if (b === 0) return; b--; c = BIB[b][1].length; } else if (c > BIB[b][1].length) { if (b === BIB.length - 1) return; b++; c = 1; }
+  rd.b = b; rd.c = c; drawChapter(false);
+}
+function closeReader() { $('#rd').hidden = true; document.body.style.overflow = ''; $('#mvb').focus(); }
+$('#mvb').addEventListener('click', () => openReader());
+$('main').addEventListener('click', e => { const b = e.target.closest('.ref'); if (b) openReader(b.dataset.r); });
+$('#rdx').addEventListener('click', closeReader); $('#rdbk').addEventListener('click', closeReader);
+$('#rdprev').addEventListener('click', () => stepCh(-1)); $('#rdnext').addEventListener('click', () => stepCh(1));
+$('#rdtoday').addEventListener('click', () => { if (rd.home) { rd.hl = rd.home; rd.b = rd.home.b; rd.c = rd.home.c; drawChapter(true); } });
+document.addEventListener('keydown', e => { if ($('#rd').hidden) return; if (e.key === 'Escape') closeReader(); if (e.key === 'ArrowLeft') { e.stopImmediatePropagation(); stepCh(-1); } if (e.key === 'ArrowRight') { e.stopImmediatePropagation(); stepCh(1); } }, true);
+/* ---------- shared reflections wall ---------- */
+let wasLocked = {}, lastShared = null;
+let DB = null, USR = null, ME = null, posting = false, wallDocs = [], wallReady = false, seenPosts = new Set(), firstWall = true, isOwn = false;
+const uidKey = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+async function initWall() {
+  if (!window.claude || !claude.use) return;
+  try { [DB, USR] = await Promise.all([claude.use('db'), claude.use('user')]); } catch (e) { return; }
+  if (!DB) return;
+  $('#wallsec').hidden = false; $('#wallstat').textContent = 'Loading reflections…';
+  try { ME = USR ? await USR.id() : null; isOwn = USR ? !!(await USR.isOwner()) : false; } catch (e) {}
+  let canW = null; try { canW = USR ? await USR.can('data.write') : null; } catch (e) {}
+  if (ME && canW !== false) { $('#jshare').hidden = false; $('#anonl').hidden = false; $('#sharenote').hidden = false; $('#sharenote').textContent = 'Save keeps it in your private journal on this device. Share posts it for friends who have shared theirs today.'; }
+  else if (ME) { $('#sharenote').hidden = false; $('#sharenote').textContent = 'You can read everyone’s reflections. To share your own, ask the page owner for Contributor access.'; }
+  const tmr = setTimeout(() => { if (!wallReady) $('#wallstat').textContent = 'Reflections can’t be reached yet. They will appear when the connection returns.'; }, 10000);
+  DB.collection('wall').onSnapshot(snap => {
+    if (!snap.metadata.fromCache) { wallReady = true; clearTimeout(tmr); }
+    wallDocs = snap.docs.map(d => ({ uid: d.id, items: (d.data() && Array.isArray(d.data().items)) ? d.data().items : [] }));
+    renderWall();
+  }, err => { clearTimeout(tmr); $('#wallstat').textContent = 'Reflections are not available right now.'; });
+}
+async function renderWall() {
+  if (!DB || !cur) return;
+  const posts = [];
+  for (const w of wallDocs) for (const it of w.items) if (it && it.d === cur.d && typeof it.text === 'string') posts.push(Object.assign({ uid: w.uid }, it));
+  posts.sort((a, b) => (b.t || 0) - (a.t || 0));
+  const mine = !!ME && posts.some(p => p.uid === ME);
+  if (!mine) {
+    const W0 = $('#wall'); W0.querySelectorAll('.hw').forEach(h => clearTimeout(h._t)); W0.innerHTML = '';
+    const n = posts.length;
+    $('#wallstat').textContent = wallReady ? '' : 'Loading reflections…';
+    $('#wlock').hidden = !wallReady;
+    $('#wlt').textContent = n ? (n === 1 ? '1 person has shared a reflection for today.' : n + ' people have shared reflections for today.') : 'No one has shared a reflection for today yet.';
+    $('#wls').textContent = ME && !$('#jshare').hidden ? 'Write and share your own reflection above, and theirs will open here.' : 'Reflections open here once you have shared your own.';
+    wasLocked[cur.d] = true; return;
+  }
+  $('#wlock').hidden = true; $('#wallstat').textContent = '';
+  if (wasLocked[cur.d]) { for (const p of posts) if (p.k !== lastShared) seenPosts.add(p.uid + '/' + p.k); wasLocked[cur.d] = false; firstWall = false; }
+  let names = {};
+  try { const ids = [...new Set(posts.filter(p => !p.anon).map(p => p.uid))]; if (USR && ids.length) names = await USR.profiles(ids) || {}; } catch (e) {}
+  const W = $('#wall'); W.querySelectorAll('.hw').forEach(h => clearTimeout(h._t)); W.innerHTML = '';
+  for (const p of posts) {
+    const el = document.createElement('article'); el.className = 'post';
+    const who = document.createElement('div'); who.className = 'who';
+    const pr = p.anon ? null : names[p.uid], nm = p.anon ? 'A friend' : ((pr && pr.name) || 'Someone');
+    const av = document.createElement('span'); av.className = 'av';
+    if (pr && pr.avatarUrl && /^https:\/\//.test(pr.avatarUrl)) { const im = document.createElement('img'); im.src = pr.avatarUrl; im.alt = ''; av.append(im); } else av.textContent = nm.trim().charAt(0).toUpperCase() || '·';
+    const n = document.createElement('span'); n.textContent = nm + (p.uid === ME ? ' (you)' : '');
+    const tm = document.createElement('time'); tm.textContent = p.t ? fmt(p.t) : '';
+    who.append(av, n, tm); el.append(who);
+    const hw = document.createElement('div'); hw.className = 'hw'; el.append(hw);
+    if ((p.uid === ME || isOwn) && ME) { const pa = document.createElement('div'); pa.className = 'pa'; const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Remove'; b.dataset.u = p.uid; b.dataset.k = p.k; pa.append(b); el.append(pa); }
+    W.append(el);
+    const key = p.uid + '/' + p.k;
+    if (!firstWall && !seenPosts.has(key)) requestAnimationFrame(() => writeOut(hw, p.text)); else hw.textContent = p.text;
+    seenPosts.add(key);
+  }
+  if (wallReady) firstWall = false;
+}
+async function writeMine(uid, fn) {
+  const ref = DB.doc('wall/' + uid), snap = await ref.get();
+  const items = snap.exists && Array.isArray(snap.data().items) ? snap.data().items.map(x => Object.assign({}, x)) : [];
+  await ref.set({ items: fn(items) });
+}
+$('#anonl').addEventListener('click', () => { const on = !$('#anon').checked; $('#anon').checked = on; $('#anonl').setAttribute('aria-pressed', String(on)); $('#anonn').textContent = on ? 'a friend' : 'you'; });
+$('#jshare').addEventListener('click', async () => {
+  const v = $('#jt').value.trim(); if (!v || !DB || !ME || posting) return;
+  posting = true; updJ(); $('#jshare').textContent = '…';
+  const item = { k: uidKey(), d: cur.d, text: v.slice(0, 4000), t: Date.now(), anon: $('#anon').checked }; lastShared = item.k;
+  try {
+    await writeMine(ME, items => items.concat(item));
+    const list = jour[cur.d] = jour[cur.d] || []; list.push({ t: item.t, text: v, shared: 1 }); store.set('advent26-journal', jour);
+    delete drafts[cur.d]; store.set('advent26-draft', drafts); $('#jt').value = ''; editing = null; drawPages(list.length - 1);
+    $('#jshare').textContent = 'Shared'; setTimeout(() => $('#jshare').textContent = 'Share', 1600);
+  } catch (e) {
+    $('#jshare').textContent = 'Share';
+    $('#sharenote').textContent = e && e.code === 'invalid_argument' ? 'Sharing is not allowed with your access. Ask the page owner for Contributor access.' : 'Could not share right now. Your text is still here, so please try again.';
+  }
+  posting = false; updJ();
+});
+$('#wall').addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Tap again to remove'; return; }
+  b.disabled = true;
+  try { await writeMine(b.dataset.u, items => items.filter(x => x.k !== b.dataset.k)); } catch (err) { b.textContent = 'Could not remove'; }
+});
+initWall();
+const peekBtn = $('#peek');
+const setPeekTxt = () => peekBtn.textContent = peek ? 'Keep future days wrapped' : 'Preview every day';
+setPeekTxt();
+peekBtn.addEventListener('click', () => { peek = !peek; store.set('advent26-peek', peek); setPeekTxt(); render(); });
+window.addEventListener('hashchange', () => { const d = fromHash(); if (!cur || d !== cur.d) go(d, false); });
+
+go(fromHash(), false);
+}
+</script>
+</body>
+</html>
