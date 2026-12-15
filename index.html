@@ -95,7 +95,7 @@ p{margin:0 0 14px}
 #jname{width:120px;min-height:32px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:16px var(--sans);font-size:16px}
 #jname:focus{outline:none;border-color:var(--gold)}#jname.off{opacity:.35}#jname[hidden]{display:none}
 #anonl{font-size:.8rem;color:var(--dim);min-height:32px;padding:0 10px;border-radius:999px;border:1px solid var(--line)}
-#anonl b{color:var(--gold);font-weight:600}
+#anonl{display:inline-flex;align-items:center;gap:6px}#anonl b{color:var(--gold);font-weight:600}#anonl svg{width:16px;height:16px;color:var(--gold)}#anonl[aria-pressed="true"] b,#anonl[aria-pressed="true"] svg{color:var(--dim)}
 #anonl:hover{border-color:var(--gold)}
 #anonl[hidden],#sharenote[hidden]{display:none}
 #jbtns{display:flex;gap:6px}
@@ -236,7 +236,7 @@ html[lang=ko] .page .hw,html[lang=ko] .post .hw{font-family:"Nanum Pen Script","
         <div id="jbar">
           <span id="jstat"></span>
           <input id="jname" type="text" maxlength="40" placeholder="Your name" autocomplete="name" hidden>
-          <button id="anonl" type="button" hidden aria-pressed="false">as <b id="anonn">you</b></button>
+          <button id="anonl" type="button" hidden aria-pressed="false"><b>Reveal name</b></button>
           <span id="jbtns"><button id="jsave" type="button">Save</button><button id="jshare" type="button" hidden>Share</button></span>
         </div>
         <input type="checkbox" id="anon" hidden>
@@ -1166,7 +1166,7 @@ async function renderWall() {
   for (const p of posts) {
     const el = document.createElement('article'); el.className = 'post';
     const who = document.createElement('div'); who.className = 'who';
-    const pr = p.anon ? null : names[p.uid], nm = p.anon ? L('A friend', '한 친구') : ((p.name || (pr && pr.name)) || L('Someone', '누군가'));
+    const pr = p.anon ? null : names[p.uid], nm = p.anon ? L('Anonymous', '익명') : ((p.name || (pr && pr.name)) || L('Someone', '누군가'));
     const av = document.createElement('span'); av.className = 'av';
     if (pr && pr.avatar && /^https:\/\//.test(pr.avatar)) { const im = document.createElement('img'); im.src = pr.avatar; im.alt = ''; av.append(im); } else av.textContent = nm.trim().charAt(0).toUpperCase() || '·';
     const n = document.createElement('span'); n.textContent = nm + (p.uid === ME ? L(' (you)', ' (나)') : '');
@@ -1182,12 +1182,14 @@ async function renderWall() {
   if (wallReady) firstWall = false;
 }
 $('#anonl').addEventListener('click', () => { const on = !$('#anon').checked; $('#anon').checked = on; $('#anonl').setAttribute('aria-pressed', String(on)); setAnon(); $('#jname').classList.toggle('off', on); });
-function setAnon() { const on = $('#anon').checked; $('#anonl').innerHTML = lang === 'ko' ? '<b>' + (on ? '익명' : '내 이름') + '</b>으로' : 'as <b>' + (on ? 'a friend' : 'you') + '</b>'; }
+const EYE = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1.5 10S5 4 10 4s8.5 6 8.5 6-3.5 6-8.5 6S1.5 10 1.5 10z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.6" fill="currentColor"/></svg>';
+const MASK = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1.5 10S5 4 10 4s8.5 6 8.5 6-3.5 6-8.5 6S1.5 10 1.5 10z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 17L17 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+function setAnon() { const on = $('#anon').checked; $('#anonl').innerHTML = (on ? MASK : EYE) + '<b>' + (on ? L('Anonymous', '익명') : L('Reveal name', '이름 공개')) + '</b>'; $('#anonl').title = on ? L('Tap to show your name', '눌러서 이름 공개') : L('Tap to share anonymously', '눌러서 익명으로'); }
 $('#jname').addEventListener('input', e => store.set('advent26-name', e.target.value.trim()));
 $('#jshare').addEventListener('click', async () => {
   const v = $('#jt').value.trim(); if (!v || !BK || !ME || posting) return;
   const anon = $('#anon').checked, name = $('#jname').hidden ? '' : $('#jname').value.trim();
-  if (!$('#jname').hidden && !anon && !name) { $('#jname').focus(); $('#sharenote').textContent = L('Please type your name, or tap “as you” to share as a friend.', '이름을 입력하거나, ‘내 이름으로’를 눌러 익명으로 나누세요.'); return; }
+  if (!$('#jname').hidden && !anon && !name) { $('#jname').focus(); $('#sharenote').textContent = L('Please type your name, or tap “Reveal name” to share anonymously.', '이름을 입력하거나, ‘이름 공개’를 눌러 익명으로 나누세요.'); return; }
   posting = true; updJ(); $('#jshare').textContent = '…';
   const item = { k: uidKey(), d: cur.d, text: v.slice(0, 4000), t: Date.now(), anon, name }; lastShared = item.k;
   try {
