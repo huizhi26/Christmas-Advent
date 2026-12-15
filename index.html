@@ -6,10 +6,20 @@
 <title>Advent: The Road to Bethlehem</title>
 <meta name="claude:search" content="A daily Bible devotion for the last days of Advent, December 14 to Christmas Day. Each day opens an animated, film-like scene set in a sunlit first-century Judean village, with people walking, praying and gesturing of the Christmas story that you tap through like a short film, followed by a memory verse, historical background, a meditation drawing on the original words of Scripture, a tap-to-open reader for the whole Bible chapter, a reflection question with a private journal and a shared wall where everyone's reflections stack up, prayer and an application. Limestone houses, palms, dusty roads, lamplit nights, a growing star and an Advent wreath that lights as the days pass. Also known as an Advent calendar, nativity storybook or Christmas devotional.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Nunito+Sans:wght@400;600;700&family=Great+Vibes&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Nunito+Sans:wght@400;600;700&family=Great+Vibes&family=Nanum+Pen+Script&family=Noto+Serif+KR:wght@500;600&family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#1b140e;--panel:#2a2018;--line:rgba(243,234,216,.14);--ink:#f3ead8;--dim:#c4b59c;--gold:#e8b45a;--rose:#e9a2bb;--plum:#7a5bb3;
---serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;--sans:"Nunito Sans",system-ui,-apple-system,sans-serif}
+--serif:"Cormorant Garamond","Noto Serif KR",Georgia,"Times New Roman",serif;--sans:"Nunito Sans","Noto Sans KR",system-ui,-apple-system,sans-serif}
+html[lang=ko]{--serif:"Noto Serif KR","Cormorant Garamond",Georgia,serif;--sans:"Noto Sans KR","Nunito Sans",system-ui,sans-serif}
+html[lang=ko] #line{font-size:clamp(1.3rem,3.8vw,2rem);line-height:1.35;word-break:keep-all}
+html[lang=ko] h1{font-size:clamp(1.9rem,5.4vw,2.8rem);line-height:1.2;word-break:keep-all}
+html[lang=ko] blockquote{font-size:clamp(1.15rem,3.2vw,1.45rem);line-height:1.6;word-break:keep-all}
+html[lang=ko] main p,html[lang=ko] #med p{word-break:keep-all;line-height:1.75}
+html[lang=ko] .card.pr{font-size:1.1rem;line-height:1.7}
+html[lang=ko] #rdb{font-size:1.1rem;line-height:1.9}
+#langb{pointer-events:auto;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid rgba(243,234,216,.35);background:rgba(22,15,9,.55);color:var(--ink);font:600 .82rem var(--sans);backdrop-filter:blur(4px)}
+#langb:hover{border-color:var(--gold);color:var(--gold)}
+#topr{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -99,7 +109,7 @@ p{margin:0 0 14px}
 .page{position:relative;background:linear-gradient(#0000 41px,rgba(120,90,50,.16) 42px) 0 20px/100% 42px,radial-gradient(120% 90% at 30% 20%,#f6ecd4,#e6d4ac);color:#2e2216;border-radius:6px 14px 10px 8px;padding:20px 22px 16px;box-shadow:0 10px 24px rgba(0,0,0,.35),inset 0 0 40px rgba(140,100,40,.25);transform:rotate(-.6deg);animation:inkin .7s ease}
 .page:nth-child(even){transform:rotate(.5deg)}
 .page time{display:block;font:600 .78rem var(--sans);color:#8a6a3a;margin-bottom:4px}
-.page .hw{position:relative;font:400 clamp(1.7rem,4.6vw,2.05rem)/42px "Great Vibes","Snell Roundhand","Apple Chancery",cursive;color:#24160c;white-space:pre-wrap;overflow-wrap:anywhere;text-shadow:0 0 .6px rgba(36,22,12,.6);padding-bottom:2px}
+.page .hw{position:relative;font:400 clamp(1.7rem,4.6vw,2.05rem)/42px "Great Vibes","Nanum Pen Script","Snell Roundhand","Apple Chancery",cursive;color:#24160c;white-space:pre-wrap;overflow-wrap:anywhere;text-shadow:0 0 .6px rgba(36,22,12,.6);padding-bottom:2px}
 .page .hw .c{display:inline;animation:ink .55s ease-out both}
 @keyframes ink{0%{opacity:0;filter:blur(2.5px);color:#6a4a2a}60%{opacity:1;filter:blur(.3px);color:#1a0d05}100%{opacity:1;filter:none}}
 .quill{position:absolute;width:38px;height:54px;pointer-events:none;transform:translate(-4px,-44px) rotate(-8deg);transform-origin:4px 52px;transition:left .07s linear,top .12s ease;animation:nib .28s ease-in-out infinite alternate;z-index:2}
@@ -148,7 +158,7 @@ p{margin:0 0 14px}
 #rdb .ld{font:16px var(--sans);color:#8a6a3a;text-align:center;padding:40px 0;text-indent:0}
 #rdf{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 18px calc(env(safe-area-inset-bottom,0px) + 12px);border-top:1px solid rgba(80,55,30,.18);font-size:.88rem}
 #rdf button,#rdf a{color:#8a5a22;min-height:44px;display:inline-flex;align-items:center}
-#rdf a{text-decoration:underline;text-underline-offset:3px}
+#rdf a{text-decoration:underline;text-underline-offset:3px}#rdf a[hidden]{display:none}
 .ref{font:inherit;color:var(--gold);text-decoration:underline;text-decoration-color:rgba(232,180,90,.45);text-underline-offset:3px;padding:0;cursor:pointer;display:inline;white-space:nowrap}
 .ref:hover{text-decoration-color:var(--gold)}
 #wallstat{font-size:.85rem;color:var(--dim);margin:6px 0 0}
@@ -165,7 +175,7 @@ p{margin:0 0 14px}
 .post .av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#8a6a3a;color:#f6ecd4;font:700 .8rem var(--sans);flex:none;overflow:hidden}
 .post .av img{width:100%;height:100%;object-fit:cover}
 .post time{font:600 .74rem var(--sans);color:#8a6a3a;margin-left:auto}
-.post .hw{font:400 clamp(1.6rem,4.4vw,1.9rem)/40px "Great Vibes","Snell Roundhand","Apple Chancery",cursive;color:#24160c;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:6px;position:relative}
+.post .hw{font:400 clamp(1.6rem,4.4vw,1.9rem)/40px "Great Vibes","Nanum Pen Script","Snell Roundhand","Apple Chancery",cursive;color:#24160c;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:6px;position:relative}
 .post .pa{display:flex;justify-content:flex-end}
 .post .pa button{font:600 .8rem var(--sans);color:#8a6a3a;min-height:36px;padding:0 10px;border-radius:8px}
 .post .pa button:hover{background:rgba(138,106,58,.15)}
@@ -185,6 +195,7 @@ footer button{color:var(--gold);text-decoration:underline;text-underline-offset:
 /* scene motion */
 @media (min-width:800px){#cap{padding-left:44px;padding-right:44px;padding-bottom:24px}#top{left:44px;right:44px;top:30px}#wreath{width:120px;height:90px}}
 @media (prefers-reduced-motion:reduce){.kb,#altar #flame,#altar #halo,.page{animation:none!important}#line .w{transition:none}html{scroll-behavior:auto}}
+html[lang=ko] .page .hw,html[lang=ko] .post .hw{font-family:"Nanum Pen Script","Great Vibes",cursive;font-size:clamp(1.75rem,5vw,2.1rem)}
 </style>
 </head>
 <body>
@@ -193,7 +204,7 @@ footer button{color:var(--gold);text-decoration:underline;text-underline-offset:
   <div id="stage"><svg id="scene" class="kb" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg><svg id="figs" class="kb" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg><canvas id="fx" class="kb" aria-hidden="true"></canvas><canvas id="grain" aria-hidden="true"></canvas><i class="bar t"></i><i class="bar b"></i></div>
   <div id="top">
     <div><div id="date">December 14</div><div id="week">Third week of Advent · <b>Joy</b></div></div>
-    <svg id="wreath" viewBox="0 0 120 90" aria-label="Advent wreath"></svg>
+    <div id="topr"><button id="langb" type="button" aria-label="Language">한국어</button><svg id="wreath" viewBox="0 0 120 90" aria-label="Advent wreath"></svg></div>
   </div>
   <div id="cap">
     <p id="line" aria-live="polite"></p>
@@ -210,13 +221,13 @@ footer button{color:var(--gold);text-decoration:underline;text-underline-offset:
     <p id="ref">Luke 1:39–45</p>
     <h1 id="title">Elizabeth's Joy</h1>
     <p id="means"></p>
-    <h2>Verse of the day</h2>
-    <button id="mvb" type="button" aria-label="Read the whole chapter"><blockquote id="mv"></blockquote><span id="mvhint">Read the whole chapter ›</span></button>
-    <h2>Background</h2>
+    <h2 data-en="Verse of the day" data-ko="오늘의 말씀">Verse of the day</h2>
+    <button id="mvb" type="button" aria-label="Read the whole chapter"><blockquote id="mv"></blockquote><span id="mvhint" data-en="Read the whole chapter ›" data-ko="장 전체 읽기 ›">Read the whole chapter ›</span></button>
+    <h2 data-en="Background" data-ko="배경">Background</h2>
     <p id="bg"></p>
-    <h2>Meditation</h2>
+    <h2 data-en="Meditation" data-ko="묵상">Meditation</h2>
     <div id="med"></div>
-    <h2>Reflect</h2>
+    <h2 data-en="Reflect" data-ko="돌아보기">Reflect</h2>
     <p class="card" id="ask"></p>
     <div id="jr">
       <div id="pages"></div>
@@ -232,9 +243,9 @@ footer button{color:var(--gold);text-decoration:underline;text-underline-offset:
       </div>
       <p id="sharenote" hidden></p>
     </div>
-    <h2>Pray</h2>
+    <h2 data-en="Pray" data-ko="기도">Pray</h2>
     <p class="card pr" id="pray"></p>
-    <h2>Application this week</h2>
+    <h2 data-en="Application this week" data-ko="이번 주 적용">Application this week</h2>
     <div class="step"><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="17" y="18" width="10" height="22" rx="2" fill="#efe6cf"/><path d="M22 4c5 6 5 10 0 13c-5-3-5-7 0-13z" fill="#f2c75c"/><circle cx="22" cy="12" r="9" fill="#f2c75c" opacity=".18"/></svg><p id="stepTxt"></p></div>
     <div id="altar">
       <svg id="candle" viewBox="0 0 120 200" aria-hidden="true">
@@ -262,11 +273,11 @@ footer button{color:var(--gold);text-decoration:underline;text-underline-offset:
 </main>
 
 <footer>
-  <p>Verses of the day are quoted from the ESV® Bible (The Holy Bible, English Standard Version®), © 2001 by Crossway, a publishing ministry of Good News Publishers. Used by permission. All rights reserved. Whole chapters in the reader are from the World English Bible, which is in the public domain. The dates follow a devotional arrangement, not the historical dates of these events. In 2026, Advent began on November 29; the third candle (rose, for joy) is lit from December 13 and the fourth (love) from December 20.</p>
+  <p id="foot">Verses of the day are quoted from the ESV® Bible (The Holy Bible, English Standard Version®), © 2001 by Crossway, a publishing ministry of Good News Publishers. Used by permission. All rights reserved. Whole chapters in the reader are from the World English Bible, which is in the public domain. The dates follow a devotional arrangement, not the historical dates of these events. In 2026, Advent began on November 29; the third candle (rose, for joy) is lit from December 13 and the fourth (love) from December 20.</p>
   <button id="peek" type="button">Preview every day</button>
 </footer>
 <section id="wallsec" hidden>
-      <h2>Reflections from everyone</h2>
+      <h2 data-en="Reflections from everyone" data-ko="함께 나눈 묵상">Reflections from everyone</h2>
       <p id="wallstat"></p>
   <div id="wlock" hidden><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="7" y="15" width="20" height="15" rx="3" fill="#e8b45a"/><path d="M11 15v-4a6 6 0 0 1 12 0v4" stroke="#e8b45a" stroke-width="3" fill="none"/></svg><div><b id="wlt"></b><span id="wls"></span></div></div>
       <div id="wall"></div>
@@ -278,12 +289,12 @@ footer button{color:var(--gold);text-decoration:underline;text-underline-offset:
   <section id="rdp">
     <header id="rdh">
       <button class="round" id="rdprev" type="button" aria-label="Previous chapter">&#8249;</button>
-      <div id="rdtw"><h2 id="rdt">Luke 1</h2><span id="rdv">World English Bible</span></div>
+      <div id="rdtw"><h2 id="rdt">Luke 1</h2><span id="rdv" data-en="World English Bible" data-ko="개역한글">World English Bible</span></div>
       <button class="round" id="rdnext" type="button" aria-label="Next chapter">&#8250;</button>
       <button class="round" id="rdx" type="button" aria-label="Close">&#215;</button>
     </header>
     <div id="rdb"></div>
-    <footer id="rdf"><button id="rdtoday" type="button">Back to today's verse</button><a id="rdesv" href="https://www.esv.org/" target="_blank" rel="noopener">Read this chapter in the ESV ›</a></footer>
+    <footer id="rdf"><button id="rdtoday" type="button" data-en="Back to today's verse" data-ko="오늘의 말씀으로">Back to today's verse</button><a id="rdesv" href="https://www.esv.org/" target="_blank" rel="noopener">Read this chapter in the ESV ›</a></footer>
   </section>
 </div>
 
@@ -388,6 +399,11 @@ const DAYS = [
   step:"Read Luke 2:1–20 aloud with family or friends today, then share one thing you learned in this study."}
 ];
 
+const KO = {"14": {"title": "엘리사벳의 기쁨", "ref": "누가복음 1:39–45", "means": "엘리사벳이 마리아에게 임한 하나님의 복을 알아봅니다.", "lines": ["마리아가 서둘러 유대 산골로 갑니다.", "사촌의 집 문 앞에서 문안합니다.", "엘리사벳의 태중에서 아기 요한이 기뻐 뜁니다."], "mv": "믿은 여자에게 복이 있도다 주께서 그에게 하신 말씀이 반드시 이루리라", "mvref": "누가복음 1:45", "bg": "가브리엘의 수태고지(1:26–38) 후, 마리아는 나사렛에서 유대 산골의 한 동네까지 며칠 걸리는 길을 “빨리” 갑니다. 엘리사벳은 임신 여섯째 달이었습니다(1:36). 누가는 두 임신을 일부러 나란히 놓습니다. 아이를 갖지 못하던 나이 든 여인과 젊은 처녀, 길을 예비할 자와 메시아, 옛 언약에서 새 언약으로 넘어가는 순간입니다.", "med": ["마리아는 인류 역사상 가장 놀라운 소식을 들었고, 가장 먼저 한 일은 그 마음을 이해해 줄 사람에게 가는 것이었습니다. 하나님은 마리아가 그 말씀을 혼자 품고 있도록 내버려 두지 않으셨습니다. 마리아가 천사 이야기를 한마디도 꺼내기 전에 엘리사벳은 이미 알고 있었습니다. 성령께서 마리아에게 하신 말씀을 엘리사벳 안에서 확증해 주신 것입니다.", "이 본문에서 누가는 “복”을 두 가지 단어로 씁니다. 42절에서 엘리사벳은 마리아를 율로게메네(eulogēmenē), 곧 하나님께서 좋게 말씀하신 사람이라고 부릅니다. 45절에서는 마카리아(makaria), 곧 행복한 사람이라고 부르는데, 예수님이 팔복에서 쓰실 단어입니다. 앞의 것은 마리아 위에 머문 하나님의 은총이고, 뒤의 것은 믿는 사람이 누리는 기쁨입니다. 마리아가 복된 이유는 남보다 나아서가 아니라, 하나님이 말씀하신 대로 이루실 것을 믿었기 때문입니다.", "엘리사벳의 겸손을 보십시오. 나이도 많고 제사장의 아내이며 자신도 기적을 품고 있었지만, 그녀는 어찌 이런 일이 자신에게 있느냐고 묻습니다. 시기는 비교하고, 믿음은 함께 기뻐합니다. 다른 사람의 삶에 일하시는 하나님을 볼 때 우리는 자신을 그와 견줄 수도 있고, 함께 기뻐할 수도 있습니다. 엘리사벳은 두 번째 길을 보여 주었고, 그 기쁨이 얼마나 깊었던지 태중의 아이까지 뛰놀았습니다."], "ask": "함께 기뻐하기보다 나와 비교하며 바라보던 다른 사람의 복이 있습니까?", "pray": "주님, 다른 사람의 삶 속에 일하시는 주님의 손길을 빨리 알아보게 하소서. 제 말이 비교가 아니라 축복이 되게 하소서. 아멘.", "step": "누가복음 1:39–45에서 한 구절을 골라 이번 주에 마음에 품고, 하나님께서 누군가의 삶에 일하시는 모습 한 가지를 짧은 메시지로 그 사람에게 전해 보세요."}, "15": {"title": "마리아의 찬가", "ref": "누가복음 1:46–55", "means": "마리아가 하나님의 긍휼과 신실하심을 찬양합니다.", "lines": ["마리아의 마음은 잠잠할 수 없을 만큼 가득합니다.", "비천한 자를 높이시는 하나님을 노래하고,", "주린 자를 좋은 것으로 배불리시는 분을 찬양합니다."], "mv": "내 영혼이 주를 찬양하며 내 마음이 하나님 내 구주를 기뻐하였음은", "mvref": "누가복음 1:46–47", "bg": "마리아의 노래는 라틴어 번역의 첫 단어를 따라 전통적으로 ‘마그니피카트(Magnificat)’라고 불립니다. 거의 모든 구절이 구약을 울리며, 특히 사무엘상 2:1–10 한나의 기도와 닮았습니다. 작은 마을의 십대 소녀였을 마리아는 마음이 말씀으로 가득한 사람으로서 노래합니다.", "med": ["마리아의 노래는 거의 전부가 옛 말씀으로 이루어져 있습니다. 한나의 기도(사무엘상 2장), 시편, 아브라함에게 주신 약속이 그 안에 울립니다. 인생에서 가장 큰 순간이 왔을 때 마리아의 입에서 나온 것은 하나님의 말씀이었습니다. 오랫동안 말씀을 마음에 쌓아 두었기 때문입니다. 찬양은 그 순간에 지어내는 것이 아니라, 채워진 마음에서 흘러나옵니다.", "“내 영혼이 주를 찬양하며.” 여기서 ‘찬양하다’로 번역된 메갈뤼네이(megalynei)는 ‘크게 하다’라는 뜻입니다. 우리는 하나님을 지금보다 더 크게 만들 수 없습니다. 그러나 우리 눈에 그분을 더 크게 보이게 할 수는 있습니다. 확대경이 별의 크기를 바꾸지는 않지만 가까이 보이게 하듯이 말입니다. 마리아의 영혼은 하나님을 향해 온전히 돌아서 있었고, 그분이 시야를 가득 채우자 자신의 작은 형편은 하나님의 큰 이야기의 일부가 되었습니다.", "마리아는 아직 일어나지 않은 일을 이미 이루어진 것처럼 노래합니다. 교만한 자들을 흩으셨고, 주린 자를 배불리셨다고요. 아기는 아직 태어나지도 않았지만, 하나님의 신실하심을 확신했기에 과거형으로 말합니다. 이것이 믿음입니다. 약속하신 분은 실패하지 않으시기에, 믿음은 하나님의 약속을 이미 정해진 일로 봅니다."], "ask": "올해 나만의 찬양을 쓴다면 첫 줄은 무엇이겠습니까?", "pray": "능하신 하나님, 주의 이름은 거룩합니다. 주께서 행하신 일로 찬양하고, 약속하신 일을 신뢰하도록 제 마음을 가르쳐 주소서. 아멘.", "step": "이번 주에 누가복음 1:46–47을 암송하고, 매일 아침 일이나 공부를 시작하기 전에 이 말씀으로 기도하세요."}, "16": {"title": "요셉의 순종", "ref": "마태복음 1:18–24", "means": "요셉이 하나님의 말씀을 믿고 마리아를 아내로 맞습니다.", "lines": ["요셉은 조용히 마리아와 끊으려 합니다.", "꿈에 천사가 말합니다. 무서워 말라.", "그는 잠에서 깨어 주의 분부대로 행합니다."], "mv": "아들을 낳으리니 이름을 예수라 하라 이는 그가 자기 백성을 저희 죄에서 구원할 자이심이라 하니라", "mvref": "마태복음 1:21", "bg": "유대인의 혼인은 두 단계였습니다. 약혼은 법적인 구속력이 있어서 남편과 아내로 불릴 수 있었고(1:19–20), 끝내려면 이혼 절차가 필요했습니다. 약 1년 뒤 신부가 신랑의 집으로 들어가는 혼례가 있었습니다. 약혼 기간에 마리아가 잉태한 것이 드러났습니다. 요셉에게 이것은 공개적인 수치였고, 율법으로는 간음으로 다루어질 수도 있는 일이었습니다(신명기 22:23–24).", "med": ["당시 기준으로 요셉은 떠날 권리가 충분했습니다. 마태는 그를 “의로운 사람”이라 부르는데, 그의 첫 결정은 자기 체면을 지키는 것이 아니라 마리아를 수치에서 지키는 것이었습니다. 천사가 말하기 전부터 그의 마음에는 의로움과 자비가 함께 있었습니다. 하나님은 이 순간보다 훨씬 전에 빚어진 성품을 가진 사람을 택하셨습니다.", "그리고 가장 어려운 말씀이 왔습니다. “무서워 말라.” 순종은 작은 마을에서 그의 좋은 이름을 잃게 할 것이었습니다. 사람들은 달수를 세며 마리아와 그를 두고 수군거렸을 것입니다. 천사는 그 일이 사라지리라고 약속하지 않았습니다. 대신 더 큰 것을 붙들게 했습니다. 이 아이의 이름은 예수, 곧 예슈아, ‘여호와께서 구원하신다’입니다. 그가 자기 백성을 죄에서 구원하실 것이기 때문입니다.", "복음서에는 요셉이 한 말이 단 한마디도 기록되어 있지 않습니다. 그의 믿음은 전부 그가 행한 일로 쓰여 있습니다. “요셉이 잠을 깨어 일어나서 주의 사자의 분부대로 행하여.” 마태복음 1–2장에서 하나님은 네 번 꿈으로 요셉에게 말씀하시고, 그는 매번 곧바로 순종합니다. 조용한 순종은 주목받지 못하지만, 하나님의 아들을 이 세상에 안전하게 모셔 왔습니다."], "ask": "평판이나 편안함을 잃을 수 있어도 하나님께서 순종하라고 하시는 일은 무엇입니까?", "pray": "아버지, 요셉의 조용한 용기를 주소서. 주께서 말씀하실 때, 모든 것을 이해하기 전이라도 일어나 순종하게 하소서. 아멘.", "step": "하나님께서 원하신다고 알고 있는 일 하나를 이번 주에 실천하고, 무슨 일이 있었는지 적어 그룹과 나누세요."}, "17": {"title": "요한의 탄생", "ref": "누가복음 1:57–66", "means": "약속된 예수님의 선구자가 태어납니다.", "lines": ["엘리사벳이 아들을 낳습니다.", "이웃들은 아기 이름을 사가랴라 하려 합니다.", "아버지가 서판에 씁니다. “그 이름은 요한이라.”"], "mv": "이에 그 입이 곧 열리고 혀가 풀리며 말을 하여 하나님을 찬송하니", "mvref": "누가복음 1:64", "bg": "유대인 남자아이는 팔 일째에 할례를 받고 이름을 받았습니다(창세기 17:12; 레위기 12:3). 맏아들은 흔히 아버지나 친척의 이름을 따랐습니다. 요한(히브리어 요하난)이라는 이름은 ‘여호와께서 은혜를 베푸셨다’라는 뜻입니다. 사가랴는 가브리엘의 말을 믿지 않아 약 아홉 달 동안 말을 할 수 없었습니다(1:20).", "med": ["아홉 달 동안 사가랴는 말을 할 수 없었습니다. 평생 성전에서 섬겼던 그가, 마침내 하나님이 기도에 응답하시자 증거를 요구했습니다. 침묵이 그의 스승이 되었습니다. 그는 엘리사벳의 몸이 변해 가는 것을 보았고, 천사의 말이 하나하나 이루어지는 것을 보았고, 말하는 대신 듣는 시간을 가졌습니다.", "아기 이름을 지을 날, 모두가 익숙한 선택을 기대했습니다. 아버지의 이름을 따르는 것입니다. 그러나 사가랴는 “그 이름은 요한이라”고 썼습니다. ‘요한이 될 것이다’가 아니라 ‘요한이다’입니다. 하나님이 이미 정하셨기에 그의 마음에서도 이미 정해진 일이었습니다. 요한, 요하난은 ‘여호와께서 은혜를 베푸셨다’는 뜻입니다. 이 가정의 이야기 전체가 그 이름 하나에 담겨 있었습니다.", "그가 이름을 쓰는 순간 입이 열렸고, 가장 먼저 한 일은 하나님을 찬송하는 것이었습니다. 아홉 달 전 그의 마지막 말은 의심이었습니다. “내가 이것을 어떻게 알리요.” 이제 그의 첫 말은 찬송입니다. 하나님은 때로 우리를 침묵 가운데 두십니다. 벌하시려는 것이 아니라, 그분께 드리는 첫 반응이 예배가 되는 자리로 데려가시려는 것입니다."], "ask": "기다림이나 침묵의 시간이 하나님에 대해 무엇을 가르쳐 주었습니까?", "pray": "은혜로우신 주님, 주님을 의심했던 부분을 용서하소서. 다시 주님을 찬송하도록 제 입을 열어 주소서. 아멘.", "step": "내 이름의 뜻을 찾아보고, 내 삶에 베푸신 하나님의 은혜에 감사하는 짧은 기도를 적어 보세요."}, "18": {"title": "사가랴의 예언", "ref": "누가복음 1:67–79", "means": "하나님께서 자기 백성을 돌아보사 속량하십니다.", "lines": ["성령이 충만하여 사가랴가 예언합니다.", "하나님은 아브라함에게 하신 약속을 기억하셨습니다.", "위로부터 돋는 해가 우리에게 임하려 합니다."], "mv": "찬송하리로다 주 이스라엘의 하나님이여 그 백성을 돌아보사 속량하시며", "mvref": "누가복음 1:68", "bg": "사가랴의 예언은 라틴어 첫 단어를 따라 ‘베네딕투스(Benedictus)’라고 불립니다. 성전에서 섬기던 제사장이 이제 선지자로 말합니다. 예언은 두 부분으로 되어 있습니다. 다윗의 집에서 오실 메시아를 통해 하나님이 하시는 일에 대한 찬송(1:68–75)과, 아들 요한에게 하는 말(1:76–79)입니다.", "med": ["성령이 충만한 사가랴는 놀라운 일을 합니다. 자기 아들에 대해 한마디 하기 전에, 다윗의 집에서 오실 메시아로 인해 하나님을 찬송합니다. 요한의 탄생은 기적이었지만, 사가랴는 자기 아들이 이야기의 중심이 아님을 알았습니다. 하나님이 주시는 모든 선물은 그 너머에 계신 예수님을 가리킵니다.", "그는 메시아를 “위로부터 돋는 해”라고 부릅니다. 헬라어 아나톨레(anatolē)는 하늘에 빛이 떠오르는 것을 뜻합니다. 헬라어 구약에서는 같은 단어가 메시아의 칭호인 ‘가지’를 가리키는 데도 쓰였습니다(예레미야 23:5; 스가랴 6:12). 두 그림이 예수님 안에서 만납니다. 다윗의 가문에서 돋아나는 살아 있는 싹, 그리고 오랫동안 어둠에 앉아 있던 사람들 위로 비추는 빛입니다.", "아무도 해돋이를 얻어 내지 못하고, 앞당기지도 못합니다. 해는 위에서 떠올라 아직 어둠에 앉아 있는 이들에게 닿습니다. 지친 이, 슬픔에 잠긴 이, 두려워하는 이에게요. 사가랴는 그것이 “우리 하나님의 긍휼을 인함이라”고 말합니다. 대림절은 정직한 절기입니다. 우리가 아직 그늘에 앉아 있는 곳을 인정하게 하고, 아침이 약속되었기에 동쪽을 바라보며 기다리게 가르칩니다."], "ask": "내 삶이나 사랑하는 이의 삶에서 위로부터 돋는 해가 가장 간절히 필요한 곳은 어디입니까?", "pray": "긍휼이 많으신 하나님, 제 안과 우리 세상의 어두운 곳을 비추시고, 우리 발을 평강의 길로 인도하소서. 아멘.", "step": "이번 주 어느 아침에 해 뜰 무렵 밖에 나가, 어려운 시기를 지나는 누군가를 위해 누가복음 1:78–79로 천천히 기도하세요."}, "19": {"title": "호적 명령", "ref": "누가복음 2:1–3", "means": "로마의 칙령이 베들레헴으로 가는 여정을 움직입니다.", "lines": ["로마에서 가이사 아구스도가 명령을 내립니다.", "온 제국의 가족들이 짐을 싸서 길을 떠납니다.", "황제의 명령이 한 목수를 베들레헴으로 움직입니다."], "mv": "베들레헴 에브라다야 너는 유다 족속 중에 작을지라도 이스라엘을 다스릴 자가 네게서 내게로 나올 것이라 그의 근본은 상고에 태초에니라", "mvref": "미가 5:2", "bg": "가이사 아구스도(옥타비아누스)는 주전 27년부터 주후 14년까지 로마 제국을 다스렸습니다. 그는 ‘신의 아들’, ‘구원자’로 불렸고 세상에 평화(팍스 로마나)를 가져온 자로 칭송받았습니다. 소아시아 프리에네의 비문(주전 9년)은 그의 생일을 세상을 위한 ‘좋은 소식’의 시작이라고 부릅니다. 누가는 바로 이 세상 속에 또 다른 왕의 탄생을 놓습니다.", "med": ["가이사 아구스도는 제국 전역에서 ‘신의 아들’, ‘구원자’라고 불렸습니다. 주전 9년의 한 비문은 그의 생일을 세상을 위한 ‘좋은 소식’의 시작이라고까지 했습니다. 그가 명령하면 온 세상이 움직였습니다. 그는 자신의 호적 명령이 젊은 목수와 잉태한 약혼녀를 유대의 작은 마을로 움직이고 있다는 것을 전혀 몰랐습니다.", "칠백 년 전, 선지자 미가는 이스라엘을 다스릴 자가 날 곳으로 베들레헴을 지목했습니다. 마리아와 요셉은 나사렛에 살았습니다. 사람의 눈으로 보면 메시아가 베들레헴에서 태어날 이유가 없었습니다. 그러나 로마의 황제가 문서에 서명했고, 하나님의 말씀은 한 글자도 틀림없이 이루어졌습니다. 세상에서 가장 강한 사람이 자기도 모르게 하나님의 계획을 섬기는 종이 되었습니다.", "이것은 우리에게 조용한 위로가 됩니다. 우리도 내가 내리지 않은 결정들 아래 살아갑니다. 비자 규정, 연구실 방침, 마감, 정부. 그것들이 내 삶을 쥐고 있는 것처럼 느껴질 때가 있습니다. 누가는 그렇지 않다고 일깨워 줍니다. 참된 왕은 세상 황제의 그늘 아래 태어나셨고, 결국 아구스도는 주로 그의 통치 때 태어나신 아기 때문에 기억됩니다."], "ask": "지금 다른 사람의 결정 때문에 마음이 무거운 일이 있습니까? 그것을 하나님 손에 맡길 수 있습니까?", "pray": "주권자이신 주님, 이 세상의 권세도 주님의 손 밖에 있지 않습니다. 계획이 제 뜻대로 되지 않을 때 평안을 주소서. 아멘.", "step": "이번 주에 내 삶에 영향을 주는 결정을 내리는 지도자 한 사람을 위해 이름을 불러 기도하세요."}, "20": {"title": "베들레헴으로 가는 길", "ref": "누가복음 2:4–5", "means": "마리아와 요셉이 다윗의 동네로 갑니다.", "lines": ["요셉과 마리아가 나사렛을 떠납니다.", "며칠 길이 남았고, 해산할 때가 가까웠습니다.", "다윗의 집 족속이기에 그들은 길을 떠납니다."], "mv": "요셉도 다윗의 집 족속인고로 갈릴리 나사렛 동네에서 유대를 향하여 베들레헴이라 하는 다윗의 동네로…", "mvref": "누가복음 2:4", "bg": "나사렛에서 베들레헴까지는 사마리아를 피해 요단 계곡으로 내려갔다가 여리고를 지나 올라가는 일반적인 길로 약 150km입니다. 걸어서 나흘에서 이레가 걸렸습니다. 요셉은 방향으로도 높이로도 ‘올라갔습니다.’ 베들레헴은 해발 약 750m의 유대 산지에 있기 때문입니다.", "med": ["나사렛에서 베들레헴까지는 약 150킬로미터, 걸어서 며칠이 걸리는 길이었고 대부분 오르막이었습니다. 마리아는 해산이 가까웠습니다. 순종했다고 길이 짧아지거나 평탄해지지는 않았습니다. 우리는 하나님 뜻 안에 있으면 모든 일이 쉽게 풀릴 거라고 생각하곤 합니다. 베들레헴으로 가는 길은 다른 이야기를 들려줍니다.", "베들레헴은 ‘떡집’이라는 뜻입니다. 한때 이방인으로 그곳까지 걸어갔던 룻의 고향이었고, 왕이 된 목동 다윗의 고향이었습니다. 이제 생명의 떡이신 분이 그곳에서 태어나시려고 오고 계셨습니다. 하나님은 수 세기의 작은 이야기들을 엮어 하나의 큰 이야기를 만들고 계셨고, 요셉과 마리아는 먼지 나는 길을 한 걸음씩 그 이야기를 걸어갔습니다.", "이제 대림절 넷째 주, 사랑의 주간입니다. 사랑은 감정만이 아닙니다. 베들레헴으로 가는 길에서 사랑은 나귀 곁을 걸으며 마리아를 지키고 약속을 지키는 요셉의 모습이었습니다. 요셉을 믿고 하나님을 믿는 마리아의 모습이었습니다. 신실한 사랑은 많은 경우, 그저 먼 길을 누군가의 곁에 머무는 것입니다."], "ask": "이번 성탄에 내 가까이에서 먼 길을 걷고 있는 사람은 누구이며, 어떻게 그 곁을 함께 걸을 수 있을까요?", "pray": "주님, 오늘 밤 먼 길을 가는 모든 이와 함께 걸어 주소서. 지친 발에 힘을, 지친 마음에 소망을 주소서. 아멘.", "step": "이번 주에 산책하며, 유학생과 외국인 근로자를 비롯해 이번 성탄에 고향을 떠나 있는 사람들을 위해 기도하세요."}, "21": {"title": "낮고 천한 구유", "ref": "누가복음 2:6–7", "means": "예수님의 낮은 탄생이 하나님의 놀라운 은혜를 보여 줍니다.", "lines": ["베들레헴에 있을 때 해산할 날이 찹니다.", "여관에는 그들이 있을 곳이 없습니다.", "하나님의 아들이 구유에 누이십니다."], "mv": "우리 주 예수 그리스도의 은혜를 너희가 알거니와 부요하신 자로서 너희를 위하여 가난하게 되심은 그의 가난함을 인하여 너희로 부요케 하려 하심이니라", "mvref": "고린도후서 8:9", "bg": "구유는 짐승의 먹이통으로, 그 지역에서는 흔히 돌을 깎아 만들었습니다. 마을 집에는 보통 가족이 지내는 방 한쪽에 밤이면 짐승을 들이는 낮은 공간이 있었고, 때로는 손님방이 있었습니다. 2세기 순교자 유스티누스까지 거슬러 올라가는 전승은 예수님이 베들레헴 근처 마구간으로 쓰이던 동굴에서 나셨다고 전합니다.", "med": ["누가는 하나님의 아들의 탄생을 단 한 문장으로 기록합니다. 팡파르도, 궁전도, 군중도 없습니다. 젊은 어머니가 맏아들을 강보로 싸서 짐승의 먹이통에 누입니다. 그들이 있을 곳이 없었기 때문입니다. 우주를 지으신 분이 자기 세상에 오셨는데 머물 방이 없었습니다.", "누가가 ‘여관’으로 쓴 단어는 카탈뤼마(katalyma)인데, 나중에 예수님이 마지막 만찬을 드신 ‘객실’에도 같은 단어를 씁니다(누가복음 22:11). 태어나실 때 객실이 없었던 아기가 훗날 친구들을 위해 방과 식탁을 준비하시고, 자기 몸과 피를 내어 주십니다. 구유와 십자가는 같은 이야기에 속해 있습니다.", "바울은 “부요하신 자로서 너희를 위하여 가난하게 되심은 그의 가난함을 인하여 너희로 부요케 하려 하심이니라”고 말합니다(고린도후서 8:9). 구유는 하나님이 어떤 분이신지 보여 줍니다. 그분은 우리가 그분께 올라가기를 기다리지 않으십니다. 가장 낮은 곳까지 내려오십니다. 그래서 누구도 자신이 너무 가난하거나, 너무 평범하거나, 너무 멀리 있어서 그분이 닿지 못한다고 말할 수 없습니다."], "ask": "예수님이 들어오실 자리 없이 가득 채워 둔 내 삶의 영역이 있습니까?", "pray": "주 예수님, 주님은 구유에 누이셨습니다. 제 마음에 자리를 마련하게 하시고, 다른 이들을 위한 자리도 내어 주게 하소서. 아멘.", "step": "이번 주에 집이나 머물 곳이 없는 이들을 돕는 사람이나 단체에 무언가를 나누어 주세요."}, "22": {"title": "큰 기쁨의 좋은 소식", "ref": "누가복음 2:8–14", "means": "천사들이 구주의 탄생을 알립니다.", "lines": ["목자들이 밤에 양 떼를 지킵니다.", "주의 영광이 그들을 두루 비춥니다.", "허다한 천군이 하늘을 찬송으로 가득 채웁니다."], "mv": "무서워 말라 보라 내가 온 백성에게 미칠 큰 기쁨의 좋은 소식을 너희에게 전하노라 오늘날 다윗의 동네에 너희를 위하여 구주가 나셨으니 곧 그리스도 주시니라", "mvref": "누가복음 2:10–11", "bg": "목자들은 사회의 가장 낮은 자리에 있었습니다. 늘 들에서 일했기에 정결 규례를 지키기 어려웠고, 후대 랍비 문헌은 그들을 증언을 믿을 수 없는 사람들 가운데 꼽습니다. 그러나 베들레헴의 들판은 다윗의 들판이었고, 하나님 자신이 이스라엘의 목자로 불리십니다(시편 23편; 80:1).", "med": ["구주의 탄생 소식을 처음 들은 사람은 제사장이나 왕이 아니라 밤에 일하던 목자들이었습니다. 사람들이 업신여기고, 법정에서 말을 믿어 주지 않던 사람들이었습니다. 하나님은 일부러 그들을 택하셨습니다. 좋은 소식은 그것이 자신을 위한 것임을 가장 들어야 할 사람들에게 먼저 전해졌습니다.", "그때 주의 영광이 그들을 두루 비췄습니다. 구약에서 이 영광은 성막과 성전을 가득 채웠고, 선지자 에스겔은 이스라엘의 죄 때문에 그 영광이 성전을 떠나는 것을 보았습니다. 이제 수 세기가 지나 영광이 돌아옵니다. 예루살렘 성전이 아니라 베들레헴 바깥 들판으로, 평범한 일꾼들 곁으로요. 하나님의 임재가 돌아왔고, 한 아기로 싸여 왔습니다.", "천사의 첫마디는 “무서워 말라”였습니다. 그의 소식은 “온 백성에게 미칠 큰 기쁨의 좋은 소식”이었고, 그 중심에는 세 칭호가 있었습니다. 구주, 그리스도, 주. 천사들은 평화, 에이레네, 샬롬을 노래했습니다. 단지 전쟁이 없는 상태가 아니라 하나님과 화목할 때 오는 깊은 온전함입니다. 그 평화가 몇 분 거리의 구유에 누워 있었습니다."], "ask": "내 주변에서 스스로 외부인이라 느끼며, 이 좋은 소식이 자신을 위한 것임을 들어야 할 사람은 누구입니까?", "pray": "지극히 높은 곳에서 하나님께 영광을. 이번 성탄에 우리 가정과 도시와 세상에 주의 평화가 머물게 하소서. 아멘.", "step": "이번 주 매일 캐럴 한 곡을 부르거나 듣고, 예수님에 대한 참된 진리를 담은 가사 한 줄을 적어 보세요."}, "23": {"title": "목자들의 믿음", "ref": "누가복음 2:15–20", "means": "목자들이 예수님을 찾아가고 소식을 전합니다.", "lines": ["천사들이 하늘로 돌아갑니다.", "“이제 베들레헴까지 가서 보자” 하고 목자들이 말합니다.", "그들은 아기를 찾고, 들은 것을 모두에게 알립니다."], "mv": "목자가 자기들에게 이르던 바와 같이 듣고 본 그 모든 것을 인하여 하나님께 영광을 돌리고 찬송하며 돌아가니라", "mvref": "누가복음 2:20", "bg": "천사들을 본 목자들은 이제 자신들에게 주어진 표적을 확인하러 갑니다. 그 표적은 아주 평범하고 확인하기 쉬운 것이었습니다. 구유에 누인 갓난아기였습니다. 누가는 그들의 소식에 대한 세 가지 반응을 기록합니다. 놀람(2:18), 마음에 새김(2:19), 찬송(2:20)입니다.", "med": ["목자들은 아침까지 기다리지 않았습니다. 회의를 하거나 더 많은 증거를 구하지도 않았습니다. “이제 베들레헴까지 가서 보자” 하고 빨리 갔습니다. 마리아도 엘리사벳에게 ‘빨리’ 갔습니다. 누가복음에서 하나님의 말씀을 들은 사람들은 그 말씀을 향해 서둘러 움직입니다.", "그들이 말한 “이루어진 일”에서 ‘일’로 번역된 헬라어 레마(rhēma)는 ‘말씀’과 ‘사건’을 함께 뜻합니다. 하나님께는 말씀하신 것과 일어나는 것 사이에 간격이 없습니다. 그분의 말씀이 곧 현실이 됩니다. 목자들은 모든 것을 “자기들에게 이르던 바와 같이” 발견했습니다. 표적은 단순하고 소박했으며, 참이었습니다.", "그리고 그들은 들판으로 돌아갔습니다. 제사장이 되거나 양 떼를 떠나지 않았습니다. 같은 일, 같은 언덕, 같은 추운 밤으로 돌아갔지만, 이제는 하나님께 영광을 돌리며 찬송했습니다. 예수님을 만나는 일이 늘 우리가 있는 곳을 바꾸지는 않습니다. 그곳에서 사는 방식을 바꿉니다. 나의 연구실, 강의실, 사무실도 찬양의 자리가 될 수 있습니다."], "ask": "이번 주 평범한 일상의 일이 어떻게 하나님께 영광을 돌리고 찬송하는 자리가 될 수 있을까요?", "pray": "주님, 목자들의 열심을 주소서. 주께 빨리 나아가고, 주님을 기쁘게 전하게 하소서. 아멘.", "step": "이번 주에 한 사람을 성탄 예배에 초대하거나, 한 사람에게 성탄이 내게 어떤 의미인지 이야기해 보세요."}, "24": {"title": "마음에 새긴 하나님의 일", "ref": "누가복음 2:19", "means": "마리아가 하나님께서 행하신 모든 일을 마음에 새깁니다.", "lines": ["목자들이 하나님을 찬송하며 돌아갑니다.", "마구간은 다시 고요해집니다.", "마리아는 이 모든 말을 마음에 지키어 생각합니다."], "mv": "마리아는 이 모든 말을 마음에 지키어 생각하니라", "mvref": "누가복음 2:19", "bg": "누가는 ‘목격자’들이 전해 준 것을 ‘자세히 미루어 살폈다’고 말합니다(1:1–4). 많은 학자들은 마리아 자신이 누가복음 1–2장의 출처 가운데 하나였을 것으로 봅니다. 이 장들은 마리아만 알 수 있는 일들을 담고 있기 때문입니다. 누가복음 2:19는 그녀의 내면을 들여다보게 해 줍니다.", "med": ["천사와 목자들과 온갖 소란이 지나간 뒤, 누가는 조용히 마리아에게로 시선을 돌립니다. “마리아는 이 모든 말을 마음에 지키어 생각하니라.” ‘지키다’로 번역된 단어는 소중한 것을 안전하게 간직하는 것을 뜻합니다. ‘생각하다’로 번역된 쉼발로(symballō)는 문자적으로 ‘함께 던지다’, 곧 여러 조각을 나란히 놓고 어떻게 맞는지 보는 것입니다.", "마리아에게는 맞추어 볼 조각이 많았습니다. 천사의 말, 엘리사벳의 축복, 요셉의 꿈, 먼 여정, 마구간, 하늘 가득한 천사를 이야기하는 목자들. 그 모든 것이 아직 다 이해되지는 않았습니다. 열두 해 뒤에도 그녀는 여전히 다 깨닫지 못했다고 누가는 전합니다(2:50–51). 그러나 그녀는 설명할 수 없는 것을 버리지 않았습니다. 간직했고, 하나님 앞에서 계속 생각했습니다.", "믿음은 그렇게 자랍니다. 우리는 늘 전체 그림을 보지 못하지만, 하나님이 보여 주신 것을 간직하고 그분이 밝히 보여 주실 때를 기다릴 수 있습니다. 성탄 전야, 축하가 시작되기 전에 마리아처럼 해 보세요. 올 한 해를 돌아보세요. 기쁨과 상실의 순간들을 나란히 놓고, 그 모든 순간에 하나님이 어떻게 함께하셨는지 보여 달라고 구하세요."], "ask": "올해의 어떤 순간을 마음에 간직하고 하나님 앞에서 계속 생각하고 싶습니까?", "pray": "신실하신 하나님, 오늘 밤 제 마음을 고요하게 하소서. 주님의 선하심을 기억하고, 제 삶에 행하신 일을 소중히 간직하게 하소서. 아멘.", "step": "오늘 밤 10분 동안 조용히 앉아, 올해 하나님께서 내게 행하신 일 세 가지를 적어 보세요."}, "25": {"title": "말씀이 육신이 되어", "ref": "요한복음 1:1–18 · 누가복음 2:1–20", "means": "하나님의 아들 예수 그리스도께서 우리 가운데 거하시려고 세상에 오십니다.", "lines": ["동산에서 하신 약속이 마구간에서 이루어집니다.", "하나님의 아들이 우리 가운데 사시려고 오셨습니다.", "메리 크리스마스. 임마누엘, 하나님이 우리와 함께하십니다."], "mv": "말씀이 육신이 되어 우리 가운데 거하시매 우리가 그 영광을 보니 아버지의 독생자의 영광이요 은혜와 진리가 충만하더라", "mvref": "요한복음 1:14", "bg": "누가는 성탄 이야기를 땅에서부터 들려줍니다. 황제, 호적, 구유, 목자들. 요한은 영원에서부터 들려줍니다. “태초에 말씀이 계시니라.” 함께 읽으면 성육신의 두 면, 곧 영원하신 아들과 갓 태어난 아기를 보게 됩니다.", "med": ["누가는 땅에서 이야기를 들려주었습니다. 황제, 호적, 구유, 목자들. 요한은 같은 이야기를 영원에서 들려줍니다. “태초에 말씀이 계시니라.” 구유에 누운 아기는 만물을 지으신 바로 그 말씀입니다. 별들을 붙들고 계신 분이 마리아의 품에 안기셨습니다.", "“말씀이 육신이 되어 우리 가운데 거하시매.” 요한이 쓴 동사 스케노오(skēnoō)는 ‘장막을 치다’라는 뜻입니다. 하나님의 영광이 내려와 백성 가운데 머물던 광야의 성막을 떠올리게 합니다. 이제 하나님은 사람의 몸에 장막을 치셨습니다. 멀리서 인간을 방문하신 것이 아니라, 배고프고 지치고 고난받고 죽을 수 있는 우리 중 하나가 되셨습니다.", "오래전 모세는 하나님의 영광을 보여 달라고 구했고, 하나님은 지나가시며 자신이 “인자와 진실이 많은” 분이라고 선포하셨습니다(출애굽기 34:6). 요한은 예수님 안에서 우리가 마침내 그 영광을 보았다고 말합니다. “은혜와 진리가 충만하더라.” 동산에서부터 아브라함과 다윗을 지나 베들레헴까지, 이번 대림절의 모든 약속이 이곳을 가리켰습니다. 성탄은 아름다운 추억만이 아닙니다. 우리의 가장 깊은 필요에 대한 하나님의 응답, 하나님이 우리와 함께하심입니다."], "ask": "오늘 예수님을 이야기로만이 아니라 나와 함께하시는 하나님으로 어떻게 맞이하겠습니까?", "pray": "육신이 되신 말씀 예수님, 우리 가운데 오셔서 거하심을 감사합니다. 오늘 제 마음에 나시고, 이 날을 주님의 은혜와 진리로 채워 주소서. 아멘.", "step": "오늘 선물을 열기 전에 가족이나 친구와 함께 누가복음 2:1–20을 소리 내어 읽고, 이번 묵상에서 배운 한 가지를 나누세요."}};
+const KO66 = ["창세기","출애굽기","레위기","민수기","신명기","여호수아","사사기","룻기","사무엘상","사무엘하","열왕기상","열왕기하","역대상","역대하","에스라","느헤미야","에스더","욥기","시편","잠언","전도서","아가","이사야","예레미야","예레미야애가","에스겔","다니엘","호세아","요엘","아모스","오바댜","요나","미가","나훔","하박국","스바냐","학개","스가랴","말라기","마태복음","마가복음","누가복음","요한복음","사도행전","로마서","고린도전서","고린도후서","갈라디아서","에베소서","빌립보서","골로새서","데살로니가전서","데살로니가후서","디모데전서","디모데후서","디도서","빌레몬서","히브리서","야고보서","베드로전서","베드로후서","요한일서","요한이서","요한삼서","유다서","요한계시록"];
+let lang = (() => { try { const v = JSON.parse(localStorage.getItem('advent26-lang')); if (v === 'ko' || v === 'en') return v; } catch (e) {} return /^ko/i.test(navigator.language || '') ? 'ko' : 'en'; })();
+const L = (en, ko) => lang === 'ko' ? ko : en;
+const TX = d => lang === 'ko' && KO[d.d] ? Object.assign({}, d, KO[d.d], { mvrefEN: d.mvref, refEN: d.ref }) : Object.assign({}, d, { mvrefEN: d.mvref, refEN: d.ref });
 /* ---------- state ---------- */
 const $ = s => document.querySelector(s);
 const store = { get(k, f) { try { const v = localStorage.getItem(k); return v == null ? f : JSON.parse(v); } catch (e) { return f; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
@@ -618,7 +634,7 @@ function F(x, y, h, o) {
   g += `<g id="${id}b"><g transform="translate(0 ${dy})">`;
   const arm = (k, sx) => {
     const sl = k ? tun : C(o.robe2 || o.robe || '#c9b38c'), dk = k ? '' : `<path d="M-3.2 0L3.2 0L2.6 16L-2.6 16Z" fill="#000" opacity=".22"/>`;
-    return `<g id="${id}a${k}" transform="translate(${sx} -81) rotate(0)"><path d="M-3.4 0L3.4 0L2.8 16.5L-2.8 16.5Z" fill="${sl}"/>${dk}<g id="${id}f${k}" transform="translate(0 16) rotate(0)"><path d="M-2.8 0L2.8 0L2.4 8L-2.4 8Z" fill="${sl}"/><path d="M-2.4 8L-1.8 8.4M2.4 8" stroke="#000" stroke-opacity=".2"/><path d="M-1.9 8L1.9 8L1.5 14.5L-1.5 14.5Z" fill="${skin}"/><path d="M-2 14C-2.4 18 -.5 19.5 .4 19.4C2.2 19.2 2.6 16 1.8 14Z" fill="${skin}"/><path d="M1.6 14.6l1.8 2.4" stroke="${skin}" stroke-width="1.2" stroke-linecap="round"/>${k && o.staff ? `<g id="${id}s"><path d="M1 -22V96" stroke="${C('#5a3e22')}" stroke-width="2.1" stroke-linecap="round"/><path d="M1 -22q.4 -6 5 -6" stroke="${C('#5a3e22')}" stroke-width="2.1" fill="none"/></g>` : ''}${k && o.tablet ? `<g transform="translate(4 8) rotate(-8)"><rect x="-1" y="-15" width="30" height="20" rx="1" fill="${C('#e2d3ae')}" stroke="${C('#6a4e2e')}" stroke-width="1.2"/><text x="14" y="-6.5" text-anchor="middle" font-family="Cormorant Garamond,serif" font-style="italic" font-size="5.6" fill="#3a2716">His name</text><text x="14" y="-.5" text-anchor="middle" font-family="Cormorant Garamond,serif" font-style="italic" font-size="5.6" fill="#3a2716">is John</text></g>` : ''}${k && o.spear ? `<g id="${id}s"><path d="M1 -40V96" stroke="${C('#4a3220')}" stroke-width="1.6"/><path d="M1 -52l2.4 11h-4.8z" fill="${C('#cfcfcf')}"/></g>` : ''}</g></g>`;
+    return `<g id="${id}a${k}" transform="translate(${sx} -81) rotate(0)"><path d="M-3.4 0L3.4 0L2.8 16.5L-2.8 16.5Z" fill="${sl}"/>${dk}<g id="${id}f${k}" transform="translate(0 16) rotate(0)"><path d="M-2.8 0L2.8 0L2.4 8L-2.4 8Z" fill="${sl}"/><path d="M-2.4 8L-1.8 8.4M2.4 8" stroke="#000" stroke-opacity=".2"/><path d="M-1.9 8L1.9 8L1.5 14.5L-1.5 14.5Z" fill="${skin}"/><path d="M-2 14C-2.4 18 -.5 19.5 .4 19.4C2.2 19.2 2.6 16 1.8 14Z" fill="${skin}"/><path d="M1.6 14.6l1.8 2.4" stroke="${skin}" stroke-width="1.2" stroke-linecap="round"/>${k && o.staff ? `<g id="${id}s"><path d="M1 -22V96" stroke="${C('#5a3e22')}" stroke-width="2.1" stroke-linecap="round"/><path d="M1 -22q.4 -6 5 -6" stroke="${C('#5a3e22')}" stroke-width="2.1" fill="none"/></g>` : ''}${k && o.tablet ? `<g transform="translate(4 8) rotate(-8)"><rect x="-1" y="-15" width="30" height="20" rx="1" fill="${C('#e2d3ae')}" stroke="${C('#6a4e2e')}" stroke-width="1.2"/><text x="14" y="-6.5" text-anchor="middle" font-family="Cormorant Garamond,serif" font-style="italic" font-size="5.6" fill="#3a2716">${L('His name', '그 이름은')}</text><text x="14" y="-.5" text-anchor="middle" font-family="Cormorant Garamond,serif" font-style="italic" font-size="5.6" fill="#3a2716">${L('is John', '요한이라')}</text></g>` : ''}${k && o.spear ? `<g id="${id}s"><path d="M1 -40V96" stroke="${C('#4a3220')}" stroke-width="1.6"/><path d="M1 -52l2.4 11h-4.8z" fill="${C('#cfcfcf')}"/></g>` : ''}</g></g>`;
   };
   g += arm(0, -9 * 1);
   /* skirt */
@@ -841,18 +857,18 @@ function drawWreath(d) {
   pos.forEach(([x, y], i) => s += cand(x, y, 26, cols[i], i < lit));
   s += cand(60, 60, 34, '#f4efe2', lit === 5);
   $('#wreath').innerHTML = s;
-  $('#week').innerHTML = d >= 25 ? 'Christmas Day · <b>Christ is born</b>' : d >= 20 ? 'Fourth week of Advent · <b>Love</b>' : 'Third week of Advent · <b>Joy</b>';
+  $('#week').innerHTML = d >= 25 ? L('Christmas Day · <b>Christ is born</b>', '성탄절 · <b>그리스도 나심</b>') : d >= 20 ? L('Fourth week of Advent · <b>Love</b>', '대림절 넷째 주 · <b>사랑</b>') : L('Third week of Advent · <b>Joy</b>', '대림절 셋째 주 · <b>기쁨</b>');
 }
 
 /* ---------- captions ---------- */
 function showLine() {
-  const L = $('#line'), words = cur.lines[li].split(' ');
-  L.innerHTML = '<span>' + words.map(w => `<span class="w">${w} </span>`).join('') + '</span>';
-  const ws = L.querySelectorAll('.w');
+  const LN = $('#line'), words = TX(cur).lines[li].split(' ');
+  LN.innerHTML = '<span>' + words.map(w => `<span class="w">${esc(w)} </span>`).join('') + '</span>';
+  const ws = LN.querySelectorAll('.w');
   ws.forEach((w, i) => setTimeout(() => w.classList.add('on'), 40 + i * 90));
   $('#pips').innerHTML = cur.lines.map((_, i) => `<i class="${i <= li ? 'on' : ''}"></i>`).join('');
   const last = li === cur.lines.length - 1;
-  $('#cue').textContent = last ? "Scroll down for today's devotion" : 'Tap to continue';
+  $('#cue').textContent = last ? L("Scroll down for today's devotion", '아래로 내려 오늘의 묵상 보기') : L('Tap to continue', '탭하여 계속');
   $('#prevL').disabled = li === 0;
   $('#nextL').setAttribute('aria-label', last ? "Go to today's devotion" : 'Next line');
 }
@@ -866,14 +882,14 @@ function step(dir) {
 function drawDoors() {
   $('#doorrow').innerHTML = DAYS.map(x => {
     const open = isOpen(x.d), c = ['door', x.d === cur.d ? 'cur' : '', open ? '' : 'lock', done[x.d] ? 'done' : '', x.d === 25 ? 'xmas' : ''].join(' ');
-    return `<button type="button" class="${c}" data-d="${x.d}" aria-label="December ${x.d}${open ? ', ' + x.title : ', opens later'}"><span class="n">${x.d}</span>${done[x.d] ? '<svg class="fl" viewBox="0 0 14 22"><path d="M7 1c4 5 5 9 3 13c-1 2-5 2-6 0C2 10 3 6 7 1z" fill="#f6b54a"/><path d="M7 8c1.5 2 2 4 1 6c-.5 1-1.5 1-2 0c-1-2-.5-4 1-6z" fill="#fff4d0"/><rect x="4.5" y="15" width="5" height="7" rx="1" fill="#efe6d2"/></svg>' : ''}<span class="t">${open ? x.title : 'Opens Dec ' + x.d}</span></button>`;
+    return `<button type="button" class="${c}" data-d="${x.d}" aria-label="${L('December ' + x.d, '12월 ' + x.d + '일')}${open ? ', ' + TX(x).title : ''}"><span class="n">${x.d}</span>${done[x.d] ? '<svg class="fl" viewBox="0 0 14 22"><path d="M7 1c4 5 5 9 3 13c-1 2-5 2-6 0C2 10 3 6 7 1z" fill="#f6b54a"/><path d="M7 8c1.5 2 2 4 1 6c-.5 1-1.5 1-2 0c-1-2-.5-4 1-6z" fill="#fff4d0"/><rect x="4.5" y="15" width="5" height="7" rx="1" fill="#efe6d2"/></svg>' : ''}<span class="t">${open ? esc(TX(x).title) : L('Opens Dec ' + x.d, x.d + '일에 열림')}</span></button>`;
   }).join('');
   const el = $('#doorrow .cur'), row = $('#doorrow'); if (el) { const to = el.offsetLeft - row.offsetLeft - (row.clientWidth - el.offsetWidth) / 2; row.scrollTo({ left: Math.max(0, to), behavior: 'smooth' }); }
 }
 function render() {
   const open = isOpen(cur.d);
   document.body.classList.toggle('locked', !open);
-  $('#date').textContent = cur.d === 25 ? 'Christmas Day' : 'December ' + cur.d;
+  $('#date').textContent = cur.d === 25 ? L('Christmas Day', '성탄절') : L('December ' + cur.d, '12월 ' + cur.d + '일');
   drawWreath(cur.d);
   const st = $('#stage'); st.classList.add('dip');
   setTimeout(() => {
@@ -884,25 +900,26 @@ function render() {
   }, 450);
   li = 0;
   if (open) showLine();
-  else { $('#line').textContent = 'This door opens on December ' + cur.d + '.'; $('#pips').innerHTML = ''; $('#cue').textContent = ''; $('#prevL').disabled = true; }
+  else { $('#line').textContent = L('This door opens on December ' + cur.d + '.', '이 문은 12월 ' + cur.d + '일에 열립니다.'); $('#pips').innerHTML = ''; $('#cue').textContent = ''; $('#prevL').disabled = true; }
   if (open) {
-    $('#ref').textContent = cur.ref; $('#title').textContent = cur.title; $('#means').textContent = cur.means;
-    $('#mv').innerHTML = ''; $('#mv').append(document.createTextNode('“' + cur.mv + '”'));
-    const ct = document.createElement('cite'); ct.textContent = cur.mvref + ' (ESV)'; $('#mv').append(ct);
+    const C = TX(cur);
+    $('#ref').textContent = C.ref; $('#title').textContent = C.title; $('#means').textContent = C.means;
+    $('#mv').innerHTML = ''; $('#mv').append(document.createTextNode('“' + C.mv + '”'));
+    const ct = document.createElement('cite'); ct.textContent = C.mvref + L(' (ESV)', ' (개역한글)'); $('#mv').append(ct);
     const dbk = parseAny(cur.ref.split(/[–·]/)[0].trim().replace(/:.*$/, '')) ; const defBook = dbk ? dbk.book : 'Luke';
-    $('#bg').innerHTML = linkify(cur.bg, defBook);
-    $('#med').innerHTML = cur.med.map(p => '<p>' + linkify(p, defBook) + '</p>').join('');
-    $('#ask').textContent = cur.ask; $('#jt').value = drafts[cur.d] || ''; editing = null; drawPages(); renderWall();
-    $('#pray').textContent = cur.pray;
-    $('#stepTxt').innerHTML = '<b>Try this</b>'; $('#stepTxt').append(document.createTextNode(cur.step));
+    $('#bg').innerHTML = linkify(C.bg, defBook);
+    $('#med').innerHTML = C.med.map(p => '<p>' + linkify(p, defBook) + '</p>').join('');
+    $('#ask').textContent = C.ask; $('#jt').value = drafts[cur.d] || ''; editing = null; drawPages(); renderWall();
+    $('#pray').textContent = C.pray;
+    $('#stepTxt').innerHTML = '<b>' + L('Try this', '실천해 보기') + '</b>'; $('#stepTxt').append(document.createTextNode(C.step));
     updDone();
     const i = DAYS.indexOf(cur), p = DAYS[i - 1], n = DAYS[i + 1];
-    $('#prevD').textContent = p ? '‹ Dec ' + p.d + ': ' + p.title : ''; $('#prevD').hidden = !p;
-    $('#nextD').textContent = n ? 'Dec ' + n.d + ': ' + n.title + ' ›' : ''; $('#nextD').hidden = !n;
+    $('#prevD').textContent = p ? '‹ ' + L('Dec ' + p.d, '12월 ' + p.d + '일') + ': ' + TX(p).title : ''; $('#prevD').hidden = !p;
+    $('#nextD').textContent = n ? L('Dec ' + n.d, '12월 ' + n.d + '일') + ': ' + TX(n).title + ' ›' : ''; $('#nextD').hidden = !n;
   } else {
     const left = cur.d - openTo;
-    $('#lockT').textContent = 'December ' + cur.d + ' is still wrapped';
-    $('#lockP').textContent = (left === 1 ? 'It opens tomorrow.' : 'It opens in ' + left + ' days.') + ' Advent is a season of waiting, so this door stays closed until its day. Go back to today, or use “Preview every day” below.';
+    $('#lockT').textContent = L('December ' + cur.d + ' is still wrapped', '12월 ' + cur.d + '일은 아직 열리지 않았습니다');
+    $('#lockP').textContent = L((left === 1 ? 'It opens tomorrow.' : 'It opens in ' + left + ' days.') + ' Advent is a season of waiting, so this door stays closed until its day. Go back to today, or use “Preview every day” below.', (left === 1 ? '내일 열립니다.' : left + '일 후에 열립니다.') + ' 대림절은 기다림의 절기이기에 이 문은 그날까지 닫혀 있습니다. 오늘로 돌아가거나 아래의 ‘모든 날 미리 보기’를 사용하세요.');
   }
   drawDoors();
 }
@@ -911,10 +928,10 @@ function updDone(anim) {
   b.classList.toggle('is', on);
   al.classList.toggle('lit', on); al.classList.remove('ign', 'out');
   if (anim) { void al.offsetWidth; al.classList.add(on ? 'ign' : 'out'); }
-  b.textContent = on ? 'Candle lit for today' : 'Light today’s candle';
-  $('#donep').textContent = on ? 'You spent time with God today. Its light now shines on your Advent calendar.' : 'When you have spent time with today’s meditation, light the candle.';
+  b.textContent = on ? L('Candle lit for today', '오늘의 촛불이 켜졌습니다') : L('Light today’s candle', '오늘의 촛불 켜기');
+  $('#donep').textContent = on ? L('You spent time with God today. Its light now shines on your Advent calendar.', '오늘 하나님과 함께한 시간이 대림절 달력에 빛으로 남았습니다.') : L('When you have spent time with today’s meditation, light the candle.', '오늘의 묵상을 마쳤다면 촛불을 켜세요.');
 }
-const fmt = t => new Date(t).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+const fmt = t => new Date(t).toLocaleString(lang === 'ko' ? 'ko-KR' : undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
 let editing = null;
 let penTimer = null;
 const QUILL = '<svg class="quill" viewBox="0 0 38 54" aria-hidden="true"><path d="M36 1C22 6 10 20 6 40l4 2C16 24 26 12 36 1z" fill="#f4efe4" stroke="#8a7a62" stroke-width=".8"/><path d="M36 1C26 10 16 24 9 41" stroke="#8a7a62" stroke-width=".7" fill="none"/><path d="M6 40l-2 10l3 2l3-10z" fill="#2a1a10"/></svg>';
@@ -936,16 +953,16 @@ function drawPages(anim) {
   const list = jour[cur.d] || [], P = $('#pages'); P.querySelectorAll('.hw').forEach(h => clearTimeout(h._t)); P.innerHTML = '';
   list.forEach((e, i) => {
     const d = document.createElement('article'); d.className = 'page';
-    const tm = document.createElement('time'); tm.textContent = fmt(e.t) + (e.e ? ' · edited' : ''); d.append(tm);
+    const tm = document.createElement('time'); tm.textContent = fmt(e.t) + (e.e ? L(' · edited', ' · 수정됨') : ''); d.append(tm);
     const hw = document.createElement('div'); hw.className = 'hw'; d.append(hw);
     if (i === anim) requestAnimationFrame(() => writeOut(hw, e.text)); else hw.textContent = e.text;
-    const pa = document.createElement('div'); pa.className = 'pa'; pa.innerHTML = `<button type="button" data-a="edit" data-i="${i}">Edit</button><button type="button" data-a="del" data-i="${i}">Remove</button>`; d.append(pa);
+    const pa = document.createElement('div'); pa.className = 'pa'; pa.innerHTML = `<button type="button" data-a="edit" data-i="${i}">${L('Edit', '수정')}</button><button type="button" data-a="del" data-i="${i}">${L('Remove', '삭제')}</button>`; d.append(pa);
     P.append(d);
   });
-  $('#jsave').textContent = editing != null ? 'Save changes' : 'Save';
+  $('#jsave').textContent = editing != null ? L('Save changes', '수정 저장') : L('Save', '저장');
   updJ();
 }
-function updJ() { if (typeof grow === 'function') grow(); const v = $('#jt').value.trim(); $('#jsave').disabled = !v; $('#jshare').disabled = !v || posting; $('#jstat').textContent = v ? (editing != null ? 'Editing a saved page' : 'Draft kept') : ((jour[cur.d] || []).length ? 'Add another page' : ''); }
+function updJ() { if (typeof grow === 'function') grow(); const v = $('#jt').value.trim(); $('#jsave').disabled = !v; $('#jshare').disabled = !v || posting; $('#jstat').textContent = v ? (editing != null ? L('Editing a saved page', '저장된 페이지 수정 중') : L('Draft kept', '임시 저장됨')) : ((jour[cur.d] || []).length ? L('Add another page', '새 페이지 쓰기') : ''); }
 function go(d, push) {
   if (!document.querySelector('#rd').hidden) { document.querySelector('#rd').hidden = true; document.body.style.overflow = ''; }
   cur = DAYS.find(x => x.d === d) || DAYS[0];
@@ -982,11 +999,18 @@ $('#jsave').addEventListener('click', () => {
 $('#pages').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return; const i = +b.dataset.i, list = jour[cur.d] || [];
   if (b.dataset.a === 'edit') { editing = i; $('#jt').value = list[i].text; $('#jt').focus(); drawPages(); }
-  else if (b.dataset.a === 'del') { if (b.dataset.sure) { list.splice(i, 1); if (editing === i) { editing = null; $('#jt').value = ''; } store.set('advent26-journal', jour); drawPages(); } else { b.dataset.sure = 1; b.textContent = 'Tap again to remove'; } }
+  else if (b.dataset.a === 'del') { if (b.dataset.sure) { list.splice(i, 1); if (editing === i) { editing = null; $('#jt').value = ''; } store.set('advent26-journal', jour); drawPages(); } else { b.dataset.sure = 1; b.textContent = L('Tap again to remove', '한 번 더 누르면 삭제'); } }
 });
 /* ---------- chapter reader (World English Bible, public domain) ---------- */
 let BIB = null, bibP = null, rd = { b: 0, c: 1, hl: null };
 const esc = t => t.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[m]);
+let BIBK = null, bibKP = null;
+function loadBibleKo() {
+  if (bibKP) return bibKP;
+  bibKP = fetch('bible-ko.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(b => (BIBK = b)).catch(e => { bibKP = null; throw e; });
+  return bibKP;
+}
+const CHS = b => lang === 'ko' && BIBK ? BIBK[b] : BIB[b][1];
 function loadBible() {
   if (bibP) return bibP;
   bibP = (async () => {
@@ -994,7 +1018,7 @@ function loadBible() {
     const rdr = r.body && r.body.getReader ? r.body.getReader() : null;
     if (!rdr) return r.json();
     const parts = []; let got = 0;
-    for (;;) { const { done: dn, value } = await rdr.read(); if (dn) break; parts.push(value); got += value.length; const el = $('#rdb .ld'); if (el) el.textContent = 'Opening the Bible… ' + (got / 1048576).toFixed(1) + ' MB'; }
+    for (;;) { const { done: dn, value } = await rdr.read(); if (dn) break; parts.push(value); got += value.length; const el = $('#rdb .ld'); if (el) el.textContent = L('Opening the Bible… ', '성경을 여는 중… ') + (got / 1048576).toFixed(1) + ' MB'; }
     const all = new Uint8Array(got); let o = 0; for (const p of parts) { all.set(p, o); o += p.length; }
     return JSON.parse(new TextDecoder().decode(all));
   })().then(b => (BIB = b)).catch(e => { bibP = null; throw e; });
@@ -1002,10 +1026,10 @@ function loadBible() {
 }
 function parseRef(ref) { const m = /^(.+?) (\d+):(\d+)(?:–(\d+))?/.exec(ref); return m ? { book: m[1], c: +m[2], v1: +m[3], v2: +(m[4] || m[3]) } : null; }
 function drawChapter(scrollHl) {
-  const [name, chs] = BIB[rd.b], vs = chs[rd.c - 1] || [];
-  $('#rdt').textContent = name + ' ' + rd.c;
+  const name = BIB[rd.b][0], chs = CHS(rd.b), vs = chs[rd.c - 1] || [];
+  $('#rdt').textContent = lang === 'ko' ? KO66[rd.b] + ' ' + rd.c + '장' : name + ' ' + rd.c;
   $('#rdprev').disabled = rd.b === 0 && rd.c === 1; $('#rdnext').disabled = rd.b === BIB.length - 1 && rd.c === chs.length;
-  $('#rdesv').href = 'https://www.esv.org/' + encodeURIComponent(name + ' ' + rd.c).replace(/%20/g, '+') + '/';
+  $('#rdesv').hidden = lang === 'ko'; $('#rdesv').href = 'https://www.esv.org/' + encodeURIComponent(name + ' ' + rd.c).replace(/%20/g, '+') + '/';
   const hl = rd.hl && rd.hl.b === rd.b && rd.hl.c === rd.c ? rd.hl : null;
   let html = '<p>';
   vs.forEach((t, i) => { if (!t) return; const n = i + 1; let x = t;
@@ -1017,7 +1041,8 @@ function drawChapter(scrollHl) {
   if (tgt) $('#rdb').scrollTop = Math.max(0, tgt.offsetTop - $('#rdb').offsetTop - 80); else $('#rdb').scrollTop = 0;
 }
 const BOOKS = ["Genesis","Exodus","Leviticus","Numbers","Deuteronomy","Joshua","Judges","Ruth","1 Samuel","2 Samuel","1 Kings","2 Kings","1 Chronicles","2 Chronicles","Ezra","Nehemiah","Esther","Job","Psalms","Psalm","Proverbs","Ecclesiastes","Song of Songs","Isaiah","Jeremiah","Lamentations","Ezekiel","Daniel","Hosea","Joel","Amos","Obadiah","Jonah","Micah","Nahum","Habakkuk","Zephaniah","Haggai","Zechariah","Malachi","Matthew","Mark","Luke","John","Acts","Romans","1 Corinthians","2 Corinthians","Galatians","Ephesians","Philippians","Colossians","1 Thessalonians","2 Thessalonians","1 Timothy","2 Timothy","Titus","Philemon","Hebrews","James","1 Peter","2 Peter","1 John","2 John","3 John","Jude","Revelation"];
-const REF_RE = new RegExp('(?:(' + BOOKS.slice().sort((a, b) => b.length - a.length).map(b => b.replace(/ /g, '\\s')).join('|') + ')\\s)?(\\d{1,3})(?::(\\d{1,3})(?:[–-](\\d{1,3}))?|[–-]\\d{1,3}(?!:))?', 'g');
+const EN66 = BOOKS.filter(b => b !== 'Psalm');
+const REF_RE = new RegExp('(?:(' + BOOKS.concat(KO66).slice().sort((a, b) => b.length - a.length).map(b => b.replace(/ /g, '\\s')).join('|') + ')\\s)?(\\d{1,3})(?::(\\d{1,3})(?:[–-](\\d{1,3}))?|[–-]\\d{1,3}(?!:))?', 'g');
 function linkify(text, defBook) {
   let out = '', last = 0, lastBook = null, lastEnd = -1, m;
   REF_RE.lastIndex = 0;
@@ -1027,10 +1052,11 @@ function linkify(text, defBook) {
     if (!book) {
       if (!v1) continue;                                  /* a bare number is not a reference */
       const gap = text.slice(lastEnd, i);
-      if (lastBook && lastEnd >= 0 && /^[;,]\s*$/.test(gap)) book = lastBook; else book = defBook;
+      if (lastBook && lastEnd >= 0 && /^(?:편|장)?[;,]\s*$/.test(gap)) book = lastBook; else book = defBook;
       if (/\d$/.test(text.slice(0, i))) continue;
     }
     if (book === 'Psalm') book = 'Psalms';
+    if (KO66.includes(book)) book = EN66[KO66.indexOf(book)];
     const ref = book + ' ' + c + (v1 ? ':' + v1 + (v2 ? '–' + v2 : '') : '');
     out += esc(text.slice(last, i)) + `<button type="button" class="ref" data-r="${esc(ref)}">${esc(all)}</button>`;
     last = i + all.length; lastBook = book; lastEnd = last;
@@ -1042,17 +1068,17 @@ async function openReader(refStr) {
   const r = typeof refStr === 'string' ? parseAny(refStr) : parseRef(cur.mvref); if (!r) return;
   const home = parseRef(cur.mvref);
   $('#rd').hidden = false; document.body.style.overflow = 'hidden';
-  if (!BIB) { $('#rdt').textContent = r.book + ' ' + r.c; $('#rdb').innerHTML = '<p class="ld">Opening the Bible…</p>'; }
-  try { await loadBible(); } catch (e) { $('#rdb').innerHTML = '<p class="ld">The chapter could not be loaded. Please check your connection and try again.</p>'; return; }
+  if (!BIB) { $('#rdt').textContent = r.book + ' ' + r.c; $('#rdb').innerHTML = '<p class="ld">' + L('Opening the Bible…', '성경을 여는 중…') + '</p>'; }
+  try { await loadBible(); if (lang === 'ko') await loadBibleKo(); } catch (e) { $('#rdb').innerHTML = '<p class="ld">' + L('The chapter could not be loaded. Please check your connection and try again.', '장을 불러오지 못했습니다. 연결을 확인한 뒤 다시 시도해 주세요.') + '</p>'; return; }
   const idx = n => BIB.findIndex(x => x[0] === n);
   const b = idx(r.book); if (b < 0) return;
   const hb = home ? idx(home.book) : -1;
-  rd = { b, c: Math.min(r.c, BIB[b][1].length), hl: r.v1 ? { b, c: r.c, v1: r.v1, v2: r.v2 } : null, home: hb >= 0 ? { b: hb, c: home.c, v1: home.v1, v2: home.v2 } : null };
+  rd = { b, c: Math.min(r.c, CHS(b).length), hl: r.v1 ? { b, c: r.c, v1: r.v1, v2: r.v2 } : null, home: hb >= 0 ? { b: hb, c: home.c, v1: home.v1, v2: home.v2 } : null };
   drawChapter(true); $('#rdx').focus();
 }
 function stepCh(d) {
   if (!BIB) return; let { b, c } = rd; c += d;
-  if (c < 1) { if (b === 0) return; b--; c = BIB[b][1].length; } else if (c > BIB[b][1].length) { if (b === BIB.length - 1) return; b++; c = 1; }
+  if (c < 1) { if (b === 0) return; b--; c = CHS(b).length; } else if (c > CHS(b).length) { if (b === BIB.length - 1) return; b++; c = 1; }
   rd.b = b; rd.c = c; drawChapter(false);
 }
 function closeReader() { $('#rd').hidden = true; document.body.style.overflow = ''; $('#mvb').focus(); }
@@ -1070,8 +1096,8 @@ let BK = null, USR = null, ME = null, posting = false, allPosts = [], wallReady 
 const uidKey = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
 const loadScript = src => new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = src; sc.onload = ok; sc.onerror = no; document.head.append(sc); });
 function showShareUI(canPost, needName) {
-  if (canPost) { $('#jshare').hidden = false; $('#anonl').hidden = false; $('#sharenote').hidden = false; $('#sharenote').textContent = 'Save keeps it in your private journal on this device. Share posts it for friends who have shared theirs today.'; $('#jname').hidden = !needName; }
-  else { $('#sharenote').hidden = false; $('#sharenote').textContent = 'You can read everyone’s reflections. To share your own, ask the page owner for Contributor access.'; }
+  if (canPost) { $('#jshare').hidden = false; $('#anonl').hidden = false; $('#sharenote').hidden = false; $('#sharenote').textContent = L('Save keeps it in your private journal on this device. Share posts it for friends who have shared theirs today.', '저장은 이 기기의 개인 노트에만 남고, 나누기는 오늘 묵상을 나눈 친구들에게 보여 줍니다.'); $('#jname').hidden = !needName; }
+  else { $('#sharenote').hidden = false; $('#sharenote').textContent = L('You can read everyone’s reflections. To share your own, ask the page owner for Contributor access.', '모두의 묵상을 읽을 수 있습니다. 직접 나누려면 페이지 주인에게 Contributor 권한을 요청하세요.'); }
 }
 async function claudeBackend() {
   let DB, U; try { [DB, U] = await Promise.all([claude.use('db'), claude.use('user')]); } catch (e) { return null; }
@@ -1106,12 +1132,19 @@ async function initWall() {
   try {
     if (window.claude && claude.use) BK = await claudeBackend();
     else if (FIREBASE_CONFIG) BK = await firebaseBackend();
-  } catch (e) { BK = null; }
+  } catch (e) {
+    BK = null;
+    if (FIREBASE_CONFIG && !(window.claude && claude.use)) {
+      const c = String((e && (e.code || e.message)) || e);
+      $('#wallsec').hidden = false;
+      $('#wallstat').textContent = /admin-restricted|operation-not-allowed|ADMIN_ONLY/i.test(c) ? 'Sharing is not switched on yet: in Firebase, turn on Anonymous sign-in (Security → Authentication → Sign-in method).' : 'Reflections could not connect (' + c + ').';
+    }
+  }
   if (!BK) return;
-  $('#wallsec').hidden = false; $('#wallstat').textContent = 'Loading reflections…';
-  const tmr = setTimeout(() => { if (!wallReady) $('#wallstat').textContent = 'Reflections can’t be reached yet. They will appear when the connection returns.'; }, 10000);
+  $('#wallsec').hidden = false; $('#wallstat').textContent = L('Loading reflections…', '묵상을 불러오는 중…');
+  const tmr = setTimeout(() => { if (!wallReady) $('#wallstat').textContent = L('Reflections can’t be reached yet. They will appear when the connection returns.', '아직 묵상을 불러올 수 없습니다. 연결되면 나타납니다.'); }, 10000);
   BK.listen((posts, fresh) => { if (fresh) { wallReady = true; clearTimeout(tmr); } allPosts = posts; renderWall(); },
-    () => { clearTimeout(tmr); $('#wallstat').textContent = 'Reflections are not available right now.'; });
+    e => { clearTimeout(tmr); $('#wallstat').textContent = /permission/i.test(String(e && (e.code || e.message))) ? 'Reflections are blocked by the database rules: publish the rules from firestore.rules in Firebase (Firestore → Rules).' : 'Reflections are not available right now.'; });
 }
 async function renderWall() {
   if (!BK || !cur) return;
@@ -1120,10 +1153,10 @@ async function renderWall() {
   if (!mine) {
     const W0 = $('#wall'); W0.querySelectorAll('.hw').forEach(h => clearTimeout(h._t)); W0.innerHTML = '';
     const n = posts.length;
-    $('#wallstat').textContent = wallReady ? '' : 'Loading reflections…';
+    $('#wallstat').textContent = wallReady ? '' : L('Loading reflections…', '묵상을 불러오는 중…');
     $('#wlock').hidden = !wallReady;
-    $('#wlt').textContent = n ? (n === 1 ? '1 person has shared a reflection for today.' : n + ' people have shared reflections for today.') : 'No one has shared a reflection for today yet.';
-    $('#wls').textContent = ME && !$('#jshare').hidden ? 'Write and share your own reflection above, and theirs will open here.' : 'Reflections open here once you have shared your own.';
+    $('#wlt').textContent = n ? L(n === 1 ? '1 person has shared a reflection for today.' : n + ' people have shared reflections for today.', '오늘 ' + n + '명이 묵상을 나누었습니다.') : L('No one has shared a reflection for today yet.', '오늘은 아직 아무도 묵상을 나누지 않았습니다.');
+    $('#wls').textContent = ME && !$('#jshare').hidden ? L('Write and share your own reflection above, and theirs will open here.', '위에서 내 묵상을 쓰고 나누면 다른 사람들의 묵상이 여기에 열립니다.') : L('Reflections open here once you have shared your own.', '내 묵상을 나누면 여기에 열립니다.');
     wasLocked[cur.d] = true; return;
   }
   $('#wlock').hidden = true; $('#wallstat').textContent = '';
@@ -1133,14 +1166,14 @@ async function renderWall() {
   for (const p of posts) {
     const el = document.createElement('article'); el.className = 'post';
     const who = document.createElement('div'); who.className = 'who';
-    const pr = p.anon ? null : names[p.uid], nm = p.anon ? 'A friend' : ((p.name || (pr && pr.name)) || 'Someone');
+    const pr = p.anon ? null : names[p.uid], nm = p.anon ? L('A friend', '한 친구') : ((p.name || (pr && pr.name)) || L('Someone', '누군가'));
     const av = document.createElement('span'); av.className = 'av';
     if (pr && pr.avatar && /^https:\/\//.test(pr.avatar)) { const im = document.createElement('img'); im.src = pr.avatar; im.alt = ''; av.append(im); } else av.textContent = nm.trim().charAt(0).toUpperCase() || '·';
-    const n = document.createElement('span'); n.textContent = nm + (p.uid === ME ? ' (you)' : '');
+    const n = document.createElement('span'); n.textContent = nm + (p.uid === ME ? L(' (you)', ' (나)') : '');
     const tm = document.createElement('time'); tm.textContent = p.t ? fmt(p.t) : '';
     who.append(av, n, tm); el.append(who);
     const hw = document.createElement('div'); hw.className = 'hw'; el.append(hw);
-    if ((p.uid === ME || isOwn) && ME) { const pa = document.createElement('div'); pa.className = 'pa'; const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Remove'; b.dataset.u = p.uid; b.dataset.k = p.k; pa.append(b); el.append(pa); }
+    if ((p.uid === ME || isOwn) && ME) { const pa = document.createElement('div'); pa.className = 'pa'; const b = document.createElement('button'); b.type = 'button'; b.textContent = L('Remove', '삭제'); b.dataset.u = p.uid; b.dataset.k = p.k; pa.append(b); el.append(pa); }
     W.append(el);
     const key = p.uid + '/' + p.k;
     if (!firstWall && !seenPosts.has(key)) requestAnimationFrame(() => writeOut(hw, p.text)); else hw.textContent = p.text;
@@ -1148,35 +1181,50 @@ async function renderWall() {
   }
   if (wallReady) firstWall = false;
 }
-$('#anonl').addEventListener('click', () => { const on = !$('#anon').checked; $('#anon').checked = on; $('#anonl').setAttribute('aria-pressed', String(on)); $('#anonn').textContent = on ? 'a friend' : 'you'; $('#jname').classList.toggle('off', on); });
+$('#anonl').addEventListener('click', () => { const on = !$('#anon').checked; $('#anon').checked = on; $('#anonl').setAttribute('aria-pressed', String(on)); setAnon(); $('#jname').classList.toggle('off', on); });
+function setAnon() { const on = $('#anon').checked; $('#anonl').innerHTML = lang === 'ko' ? '<b>' + (on ? '익명' : '내 이름') + '</b>으로' : 'as <b>' + (on ? 'a friend' : 'you') + '</b>'; }
 $('#jname').addEventListener('input', e => store.set('advent26-name', e.target.value.trim()));
 $('#jshare').addEventListener('click', async () => {
   const v = $('#jt').value.trim(); if (!v || !BK || !ME || posting) return;
   const anon = $('#anon').checked, name = $('#jname').hidden ? '' : $('#jname').value.trim();
-  if (!$('#jname').hidden && !anon && !name) { $('#jname').focus(); $('#sharenote').textContent = 'Please type your name, or tap “as you” to share as a friend.'; return; }
+  if (!$('#jname').hidden && !anon && !name) { $('#jname').focus(); $('#sharenote').textContent = L('Please type your name, or tap “as you” to share as a friend.', '이름을 입력하거나, ‘내 이름으로’를 눌러 익명으로 나누세요.'); return; }
   posting = true; updJ(); $('#jshare').textContent = '…';
   const item = { k: uidKey(), d: cur.d, text: v.slice(0, 4000), t: Date.now(), anon, name }; lastShared = item.k;
   try {
     await BK.post(item);
     const list = jour[cur.d] = jour[cur.d] || []; list.push({ t: item.t, text: v, shared: 1 }); store.set('advent26-journal', jour);
     delete drafts[cur.d]; store.set('advent26-draft', drafts); $('#jt').value = ''; editing = null; drawPages(list.length - 1);
-    $('#jshare').textContent = 'Shared'; setTimeout(() => $('#jshare').textContent = 'Share', 1600);
+    $('#jshare').textContent = L('Shared', '나눔 완료'); setTimeout(() => $('#jshare').textContent = L('Share', '나누기'), 1600);
   } catch (e) {
-    $('#jshare').textContent = 'Share';
-    $('#sharenote').textContent = e && e.code === 'invalid_argument' ? 'Sharing is not allowed with your access. Ask the page owner for Contributor access.' : 'Could not share right now. Your text is still here, so please try again.';
+    $('#jshare').textContent = L('Share', '나누기');
+    $('#sharenote').textContent = e && e.code === 'invalid_argument' ? L('Sharing is not allowed with your access. Ask the page owner for Contributor access.', '현재 권한으로는 나눌 수 없습니다. 페이지 주인에게 Contributor 권한을 요청하세요.') : L('Could not share right now. Your text is still here, so please try again.', '지금은 나눌 수 없습니다. 글은 그대로 있으니 다시 시도해 주세요.');
   }
   posting = false; updJ();
 });
 $('#wall').addEventListener('click', async e => {
   const b = e.target.closest('button'); if (!b) return;
-  if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Tap again to remove'; return; }
+  if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = L('Tap again to remove', '한 번 더 누르면 삭제'); return; }
   b.disabled = true;
-  try { await BK.remove({ uid: b.dataset.u, k: b.dataset.k }); } catch (err) { b.textContent = 'Could not remove'; }
+  try { await BK.remove({ uid: b.dataset.u, k: b.dataset.k }); } catch (err) { b.textContent = L('Could not remove', '삭제하지 못했습니다'); }
 });
 initWall();
 const peekBtn = $('#peek');
-const setPeekTxt = () => peekBtn.textContent = peek ? 'Keep future days wrapped' : 'Preview every day';
+const setPeekTxt = () => peekBtn.textContent = peek ? L('Keep future days wrapped', '앞으로의 날 닫아 두기') : L('Preview every day', '모든 날 미리 보기');
 setPeekTxt();
+const FOOT = { en: "Verses of the day are quoted from the ESV\u00ae Bible (The Holy Bible, English Standard Version\u00ae), \u00a9 2001 by Crossway, a publishing ministry of Good News Publishers. Used by permission. All rights reserved. Whole chapters in the reader are from the World English Bible, which is in the public domain. The dates follow a devotional arrangement, not the historical dates of these events. In 2026, Advent began on November 29; the third candle (rose, for joy) is lit from December 13 and the fourth (love) from December 20.", ko: '오늘의 말씀과 장 전체 읽기는 개역한글 성경(공용)을 사용합니다. 날짜는 묵상을 위한 배열이며 실제 사건의 날짜가 아닙니다. 2026년 대림절은 11월 29일에 시작되었고, 셋째 촛불(장미색, 기쁨)은 12월 13일부터, 넷째 촛불(사랑)은 12월 20일부터 켭니다.' };
+function applyLang() {
+  document.documentElement.lang = lang;
+  for (const el of document.querySelectorAll('[data-en]')) el.textContent = lang === 'ko' ? el.dataset.ko : el.dataset.en;
+  $('#langb').textContent = lang === 'ko' ? 'English' : '한국어';
+  $('#jt').placeholder = L('Write your thoughts and prayers here', '생각과 기도를 적어 보세요');
+  $('#jname').placeholder = L('Your name', '이름');
+  $('#foot').textContent = FOOT[lang];
+  setAnon(); setPeekTxt();
+  if (!$('#jshare').hidden && $('#jshare').textContent.length < 8) $('#jshare').textContent = L('Share', '나누기');
+  if (!$('#sharenote').hidden && BK) $('#sharenote').textContent = L('Save keeps it in your private journal on this device. Share posts it for friends who have shared theirs today.', '저장은 이 기기의 개인 노트에만 남고, 나누기는 오늘 묵상을 나눈 친구들에게 보여 줍니다.');
+}
+$('#langb').addEventListener('click', () => { lang = lang === 'ko' ? 'en' : 'ko'; store.set('advent26-lang', lang); applyLang(); render(); renderWall(); if (!$('#rd').hidden) openReader(); });
+applyLang();
 peekBtn.addEventListener('click', () => { peek = !peek; store.set('advent26-peek', peek); setPeekTxt(); render(); });
 window.addEventListener('hashchange', () => { const d = fromHash(); if (!cur || d !== cur.d) go(d, false); });
 
